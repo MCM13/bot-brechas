@@ -80,8 +80,8 @@ export const Icono = ({ texto, color }: { texto: string; color: string }) => {
   const nombre = REGLAS.find(([regla]) => regla.test(texto.toLowerCase()))?.[1] ?? "documento";
   return (
     <svg
-      width="56"
-      height="56"
+      width="76"
+      height="76"
       viewBox="0 0 24 24"
       fill="none"
       stroke={color}

@@ -14,9 +14,9 @@ const EJEMPLO: ClipProps = {
   como_entraron: "Alguien accedió sin permiso a su tienda online.",
   sin_confirmar: true,
   datos: [
-    { texto: "Contraseñas cifradas", segundo: 5 },
-    { texto: "Direcciones", segundo: 6 },
-    { texto: "Cuenta bancaria", segundo: 7 },
+    "Contraseñas cifradas",
+    "Direcciones",
+    "Cuenta bancaria",
   ],
   consejos: [
     { texto: "Cambia tu contraseña", segundo: 9.500 },

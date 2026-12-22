@@ -19,7 +19,10 @@ export const MONO = "JetBrains Mono";
 // Zona segura: TikTok tapa los 320 px de abajo y los 144 px de la derecha.
 export const IZQUIERDA = 72;
 export const ANCHO = 1080 - IZQUIERDA - 144;
-export const FIN_SEGURO = 1920 - 320;
+
+// Reparto vertical: cabecera, contenido y subtítulos. Los subtítulos acaban antes de 1600 (zona segura).
+export const CONTENIDO = { arriba: 250, alto: 980 };
+export const CENTRO_SUBTITULOS = 1370;
 
 const fuente = (family: string, archivo: string, weight: string) =>
   loadFont({ family, weight, url: staticFile(`fonts/${archivo}-latin-${weight}-normal.woff2`) });

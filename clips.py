@@ -13,6 +13,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 import montaje
+import pausas
 import revision
 import telegram_api
 import voz
@@ -73,10 +74,13 @@ def compress(path, duration):
 def build_clip(script):
     """Genera la voz y el vídeo. Devuelve (ruta del MP4, duración en segundos)."""
     audio, words = voz.generate_voice(script["texto_locucion"], VOICE_DIR)
-    props = montaje.build_props(script, words, f"voz/{audio}")
-
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     name = Path(audio).stem
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    original, voice = OUTPUT_DIR / f"{name}-original.wav", VOICE_DIR / f"{name}.wav"
+    run_remotion("ffmpeg", "-y", "-i", str(VOICE_DIR / audio), "-ac", "1", "-c:a", "pcm_s16le", str(original))
+    words = pausas.shorten_pauses(original, voice, words)
+    props = montaje.build_props(script, words, f"voz/{voice.name}")
+
     props_file, video = OUTPUT_DIR / f"{name}.json", OUTPUT_DIR / f"{name}.mp4"
     props_file.write_text(json.dumps(props, ensure_ascii=False, indent=1), encoding="utf-8")
     run_remotion(

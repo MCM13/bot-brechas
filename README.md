@@ -101,7 +101,8 @@ El bot solo hace caso al chat de `TELEGRAM_CHAT_ID`.
 Cuando apruebas un guion, `clips.py` genera la voz con ElevenLabs, monta el vídeo con Remotion (1080x1920, sin música) y te lo envía como respuesta al guion.
 
 - **Voz:** necesita `ELEVENLABS_API_KEY` y `ELEVENLABS_VOICE_ID`. A la clave le basta el permiso de texto a voz. Las voces de la biblioteca de ElevenLabs no funcionan por API con el plan gratuito, y ese plan tampoco permite uso comercial. Cada clip gasta unos 800 créditos.
-- **Modelo:** por defecto `eleven_multilingual_v2`; se cambia con `ELEVENLABS_MODEL`. La estabilidad está en `voz.py`.
+- **Modelo:** por defecto `eleven_multilingual_v2`; se cambia con `ELEVENLABS_MODEL`. La velocidad (`SPEED`, de 0.7 a 1.2) y la estabilidad están en `voz.py`; los modelos v3 ignoran la velocidad.
+- **Pausas:** `pausas.py` recorta los silencios de más de 0,25 s (`PAUSA_MAXIMA`) y ajusta los subtítulos.
 - **Límites:** 2 clips por ejecución y 3 intentos por guion. Si algo falla, te avisa por Telegram y lo reintenta; cada reintento en GitHub vuelve a gastar créditos si la voz ya se había generado. Tras el tercer fallo, pulsa ✅ otra vez para volver a ponerlo en cola.
 - **Diseño:** está en `video/src`. Los colores y la zona segura, en `tema.ts`.
 

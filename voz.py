@@ -9,6 +9,7 @@ import requests
 
 DEFAULT_MODEL = "eleven_multilingual_v2"
 STABILITY = 0.65  # por encima del 0.5 habitual: suena más uniforme
+SPEED = 1.1  # de 0.7 a 1.2; los modelos v3 no lo tienen en cuenta
 API_TIMEOUT = 180  # segundos
 
 
@@ -42,7 +43,7 @@ def request_voice(text, api_key, voice_id, model):
             json={
                 "text": text,
                 "model_id": model,
-                "voice_settings": {"stability": stability, "similarity_boost": 0.75, "style": 0},
+                "voice_settings": {"stability": stability, "similarity_boost": 0.75, "style": 0, "speed": SPEED},
             },
             timeout=API_TIMEOUT,
         )
@@ -69,7 +70,7 @@ def generate_voice(text, folder):
     if not api_key or not voice_id:
         raise RuntimeError("faltan ELEVENLABS_API_KEY o ELEVENLABS_VOICE_ID")
 
-    name = hashlib.sha256(f"{voice_id}|{model}|{STABILITY}|{text}".encode()).hexdigest()[:16]
+    name = hashlib.sha256(f"{voice_id}|{model}|{STABILITY}|{SPEED}|{text}".encode()).hexdigest()[:16]
     audio_file, words_file = folder / f"{name}.mp3", folder / f"{name}.json"
     if not words_file.exists():
         data = request_voice(text, api_key, voice_id, model)

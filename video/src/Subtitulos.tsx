@@ -1,10 +1,6 @@
-import { measureText } from "@remotion/layout-utils";
 import { useCurrentFrame, useVideoConfig } from "remotion";
-import { ANCHO, COLOR, FIN_SEGURO, IZQUIERDA, SANS } from "./tema";
+import { ANCHO, CENTRO_SUBTITULOS, COLOR, IZQUIERDA, SANS } from "./tema";
 import type { Palabra } from "./tipos";
-
-const TAMANO = 62;
-const MARGEN = 30;
 
 export const Subtitulos = ({ bloques }: { bloques: Palabra[][] }) => {
   const { fps } = useVideoConfig();
@@ -15,14 +11,7 @@ export const Subtitulos = ({ bloques }: { bloques: Palabra[][] }) => {
   if (!bloque || segundo > bloque[bloque.length - 1].fin + 0.6) {
     return null;
   }
-
-  const { width } = measureText({
-    text: bloque.map((palabra) => palabra.texto).join(" "),
-    fontFamily: SANS,
-    fontSize: TAMANO,
-    fontWeight: 700,
-  });
-  const fontSize = Math.min(TAMANO, (TAMANO * (ANCHO - MARGEN * 2)) / width);
+  const actual = bloque.filter((palabra) => palabra.inicio <= segundo).length - 1;
 
   return (
     <div
@@ -30,27 +19,37 @@ export const Subtitulos = ({ bloques }: { bloques: Palabra[][] }) => {
         position: "absolute",
         left: IZQUIERDA,
         width: ANCHO,
-        bottom: 1920 - FIN_SEGURO + 40,
+        top: CENTRO_SUBTITULOS,
+        transform: "translateY(-50%)",
         display: "flex",
         justifyContent: "center",
       }}
     >
       <div
         style={{
+          display: "flex",
+          flexWrap: "wrap",
+          justifyContent: "center",
           backgroundColor: COLOR.texto,
           color: COLOR.fondo,
-          borderRadius: 18,
-          padding: `16px ${MARGEN - 2}px`,
+          borderRadius: 24,
+          padding: "14px 16px",
           fontFamily: SANS,
           fontWeight: 700,
-          fontSize,
+          fontSize: 70,
           lineHeight: 1.15,
-          whiteSpace: "pre",
         }}
       >
         {bloque.map((palabra, i) => (
-          <span key={i} style={{ opacity: palabra.inicio <= segundo ? 1 : 0.35 }}>
-            {i > 0 ? " " : ""}
+          // Texto oscuro sobre acento: se lee mejor que el acento sobre la caja clara.
+          <span
+            key={i}
+            style={{
+              padding: "2px 11px",
+              borderRadius: 14,
+              backgroundColor: i === actual ? COLOR.acento : "transparent",
+            }}
+          >
             {palabra.texto}
           </span>
         ))}
