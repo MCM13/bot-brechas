@@ -15,6 +15,8 @@ import requests
 from dotenv import load_dotenv
 
 FEED_URL = "https://brechas.es/rss.xml"
+# Identifica al bot ante brechas.es, con un enlace para saber quién hace las peticiones.
+USER_AGENT = "bot-brechas/1.0 (+https://github.com/MCM13/bot-brechas)"
 CHECK_INTERVAL = 15 * 60  # segundos
 REQUEST_TIMEOUT = 30  # segundos
 BASE_DIR = Path(__file__).resolve().parent
@@ -47,7 +49,13 @@ def entry_id(entry):
 
 def fetch_entries():
     # Se descarga con requests porque feedparser no permite fijar un timeout.
-    response = requests.get(FEED_URL, timeout=REQUEST_TIMEOUT)
+    response = requests.get(FEED_URL, timeout=REQUEST_TIMEOUT, headers={"User-Agent": USER_AGENT})
+    if response.status_code == 403:
+        # CF-Ray identifica la petición bloqueada; sirve para reclamar al dueño de la web.
+        raise RuntimeError(
+            "403 Forbidden: brechas.es está BLOQUEANDO las peticiones del bot desde este servidor "
+            f"(User-Agent: {USER_AGENT}; CF-Ray: {response.headers.get('CF-Ray', 'no disponible')})"
+        )
     response.raise_for_status()
     entries = feedparser.parse(response.content).entries
     if not entries:
