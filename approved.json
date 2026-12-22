@@ -4,8 +4,8 @@
     "titulo": "Acceso a la base de datos de clientes de la tienda de muebles Procomobel",
     "fecha": "2026-12-22T21:15:57+00:00",
     "mensaje": 31,
-    "estado": "en_cola",
-    "intentos": 0,
+    "estado": "clip_enviado",
+    "intentos": 1,
     "guion": {
       "gancho": "Tu contraseña repetida puede poner en riesgo varias cuentas.",
       "empresa": "Procomobel",
