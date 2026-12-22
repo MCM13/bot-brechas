@@ -1,0 +1,39 @@
+[
+  {
+    "enlace": "https://brechas.es/brecha/procomobel-2026-12-22/",
+    "titulo": "Acceso a la base de datos de clientes de la tienda de muebles Procomobel",
+    "fecha": "2026-12-22T21:15:57+00:00",
+    "mensaje": 31,
+    "estado": "en_cola",
+    "intentos": 0,
+    "guion": {
+      "gancho": "Tu contraseña repetida puede poner en riesgo varias cuentas.",
+      "empresa": "Procomobel",
+      "como_entraron": "Alguien accedió a los sistemas de su tienda en línea.",
+      "datos": [
+        "Contraseña cifrada",
+        "Datos de financiación",
+        "Dirección postal"
+      ],
+      "estado": "sin confirmar",
+      "consejos": [
+        "Cambia tu contraseña de Procomobel.",
+        "Cámbiala también donde la repitas.",
+        "Desconfía de mensajes sobre entregas, devoluciones o financiación."
+      ],
+      "texto_locucion": "Tu contraseña repetida puede poner en riesgo varias cuentas.\n\nAlguien accedió a los sistemas de la tienda de muebles Procomobel. También a su base de datos de clientes. Fue entre el 19 de octubre y el 3 de diciembre. No consta que copiaran datos, pero la empresa no lo descarta. Pudo quedar expuesta la contraseña cifrada de quien tuviera cuenta. También datos de financiación, si se usó, y la dirección postal.\n\nSi te afecta, cambia tu contraseña de Procomobel. Cámbiala también en cualquier web donde la repitas. Y desconfía de mensajes sobre entregas, devoluciones o financiación. Aunque citen un pedido real, no te fíes.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+      "textos_pantalla": [
+        "UNA CONTRASEÑA REPETIDA ES UN RIESGO",
+        "CAMBIA LA CONTRASEÑA QUE REPITES",
+        "UN PEDIDO REAL PUEDE SER CEBO"
+      ],
+      "hashtags": [
+        "#Ciberseguridad",
+        "#Contraseñas",
+        "#BrechaDeDatos",
+        "#Phishing",
+        "#Procomobel"
+      ]
+    }
+  }
+]
