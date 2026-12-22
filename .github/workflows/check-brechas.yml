@@ -17,14 +17,14 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
         with:
           # Lo último de la rama (no el commit que lanzó la ejecución), para
-          # leer el seen.json que haya podido subir la ejecución anterior.
+          # leer el estado que haya podido subir la ejecución anterior.
           ref: ${{ github.ref }}
-          # Credencial que usará el git push del último paso.
+          # Credencial que usará el git push de los pasos que guardan el estado.
           token: ${{ secrets.GITHUB_TOKEN }}
 
       - uses: actions/setup-python@v7
@@ -34,8 +34,8 @@ jobs:
 
       - run: pip install -r requirements.txt
 
-      - name: Revisar el feed
-        # Si los guiones se alargan, se corta este paso y seen.json se guarda igualmente.
+      - name: Revisar el feed y las pulsaciones
+        # Si los guiones se alargan, se corta este paso y el estado se guarda igualmente.
         timeout-minutes: 10
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
@@ -45,19 +45,52 @@ jobs:
           ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL }}
         run: python bot.py --once
 
-      - name: Guardar el estado del bot
+      - name: Guardar el estado
         # También si falló algún envío, para no repetir los que sí salieron.
         if: ${{ !cancelled() }}
+        run: bash .github/guardar-estado.sh
+
+      # A partir de aquí solo se hace algo si hay guiones aprobados en cola.
+      - name: Mirar la cola de clips
+        id: cola
+        if: ${{ !cancelled() }}
         run: |
-          for file in seen.json state.json approved.json; do
-            if [ -f "$file" ]; then git add "$file"; fi
-          done
-          if git diff --cached --quiet; then
-            echo "Sin cambios en el estado"
-            exit 0
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore: actualizar estado del bot"
-          git pull --rebase
-          git push
+          pendientes=$(python clips.py --pendientes)
+          echo "Clips en cola: $pendientes"
+          echo "pendientes=$pendientes" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-node@v7
+        if: ${{ !cancelled() && steps.cola.outputs.pendientes > 0 }}
+        with:
+          node-version: "24"
+
+      - name: Caché de Remotion y su navegador
+        id: cache-video
+        if: ${{ !cancelled() && steps.cola.outputs.pendientes > 0 }}
+        uses: actions/cache@v6
+        with:
+          path: video/node_modules
+          key: video-${{ runner.os }}-node24-${{ hashFiles('video/package-lock.json') }}
+
+      - name: Instalar Remotion
+        if: ${{ !cancelled() && steps.cola.outputs.pendientes > 0 && steps.cache-video.outputs.cache-hit != 'true' }}
+        working-directory: video
+        run: |
+          npm ci --no-fund --no-audit
+          npx remotion browser ensure
+
+      - name: Montar y enviar los clips
+        if: ${{ !cancelled() && steps.cola.outputs.pendientes > 0 }}
+        timeout-minutes: 40
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+          # Variable opcional del repositorio (no es un secreto).
+          ELEVENLABS_MODEL: ${{ vars.ELEVENLABS_MODEL }}
+        run: python clips.py
+
+      - name: Guardar el estado de los clips
+        if: ${{ !cancelled() && steps.cola.outputs.pendientes > 0 }}
+        run: bash .github/guardar-estado.sh

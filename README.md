@@ -81,18 +81,42 @@ Cada guion llega con tres botones:
 
 | Acción | Qué hace |
 | --- | --- |
-| **✅ Hacer clip** | Lo guarda en `approved.json` (enlace, fecha y texto) y responde «Aprobado, en cola para montar el clip». |
+| **✅ Hacer clip** | Lo pone en la cola (`approved.json`) y responde «Aprobado, en cola para montar el clip». Después te llega el vídeo. |
 | **🔄 Otro guion** | Genera otra versión, con los mismos botones. |
 | **❌ Descartar** | Lo marca como descartado y responde «Descartado». |
-| **Responder con texto** | Tu texto sustituye al guion. Después pulsa ✅ para ponerlo en cola (si ya estaba aprobado, se actualiza solo). |
+| **Responder con texto** | Tu texto pasa a ser la locución. Después pulsa ✅ para ponerlo en cola (si ya estaba aprobado, se actualiza solo). |
 
 El bot solo hace caso al chat de `TELEGRAM_CHAT_ID`.
+
+**Al escribir tu propia locución:** separa con una línea en blanco el gancho, qué ha pasado, qué hacer y el cierre, para que el vídeo cambie de escena donde quieres. Sin párrafos, el bot reparte las frases de forma aproximada. Si no nombras a Brechazo en la última frase, añade el cierre habitual. El gancho, los datos y los consejos **que se ven en pantalla** no cambian: si hay un error en ellos, pide otro guion con 🔄.
 
 **No es instantáneo.** Las pulsaciones se leen en cada ejecución: como pronto tardan hasta 15 minutos, y más si GitHub se retrasa. Pulsa una vez y espera el mensaje de respuesta. Telegram solo guarda las pulsaciones 24 horas.
 
 **Usa un solo sitio a la vez.** Si ejecutas el bot en tu PC mientras está activo en GitHub, cada uno se queda con parte de las pulsaciones.
 
 **Privacidad:** si el repositorio es público, cualquiera puede leer `approved.json` y `state.json`, incluidos los textos que escribas.
+
+## Clips automáticos
+
+Cuando apruebas un guion, `clips.py` genera la voz con ElevenLabs, monta el vídeo con Remotion (1080x1920, sin música) y te lo envía como respuesta al guion.
+
+- **Voz:** necesita `ELEVENLABS_API_KEY` y `ELEVENLABS_VOICE_ID`. A la clave le basta el permiso de texto a voz. Las voces de la biblioteca de ElevenLabs no funcionan por API con el plan gratuito, y ese plan tampoco permite uso comercial. Cada clip gasta unos 800 créditos.
+- **Modelo:** por defecto `eleven_multilingual_v2`; se cambia con `ELEVENLABS_MODEL`. La estabilidad está en `voz.py`.
+- **Límites:** 2 clips por ejecución y 3 intentos por guion. Si algo falla, te avisa por Telegram y lo reintenta; cada reintento en GitHub vuelve a gastar créditos si la voz ya se había generado. Tras el tercer fallo, pulsa ✅ otra vez para volver a ponerlo en cola.
+- **Diseño:** está en `video/src`. Los colores y la zona segura, en `tema.ts`.
+
+Para montar en tu PC los clips en cola (hace falta [Node](https://nodejs.org)):
+
+```powershell
+cd video
+npm ci
+cd ..
+.\.venv\Scripts\python.exe clips.py
+```
+
+Para ver y retocar el diseño con datos de muestra: `npm run studio` dentro de `video`.
+
+Remotion es gratis para particulares y equipos de hasta 3 personas ([licencia](https://www.remotion.dev/docs/license)). Las fuentes incluidas son libres (licencia OFL, en `video/public/fonts`).
 
 ## Despliegue en GitHub Actions
 
@@ -147,8 +171,9 @@ En el repositorio: **Settings → Secrets and variables → Actions → New repo
 - `TELEGRAM_TOKEN`
 - `TELEGRAM_CHAT_ID`
 - `ANTHROPIC_API_KEY` (solo si quieres guiones)
+- `ELEVENLABS_API_KEY` y `ELEVENLABS_VOICE_ID` (solo si quieres clips)
 
-El token y la clave solo van en tu `.env` y en los Secrets: no los escribas en ningún otro archivo.
+El token y las claves solo van en tu `.env` y en los Secrets: no los escribas en ningún otro archivo.
 
 ### 4. Primera ejecución a mano
 

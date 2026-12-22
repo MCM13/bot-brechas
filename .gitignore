@@ -6,5 +6,18 @@
 __pycache__/
 *.tmp
 
+# Vídeo: dependencias, voces generadas, resultados y cachés
+node_modules/
+video/public/voz/
+out/
+build/
+dist/
+.remotion/
+.cache/
+*.mp4
+*.mp3
+*.wav
+*.tsbuildinfo
+
 # seen.json, state.json y approved.json NO se ignoran:
 # el repositorio los conserva entre ejecuciones de GitHub Actions.

@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import guion
+import montaje
 import telegram_api
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -53,10 +54,10 @@ def load_approved():
 
 def send_script(token, chat_id, state, link, title, reply_to=None, previous=None):
     """Genera un guion, lo envía con botones y lo apunta en state.json."""
-    text = guion.create_script(link, title, previous)
-    message = f"{text}\n\n⚠️ Contrástalo con la ficha antes de grabar: {link}"
+    script = guion.create_script(link, previous)
+    message = f"{guion.format_script(script, title)}\n\n⚠️ Contrástalo con la ficha antes de grabar: {link}"
     message_id = telegram_api.send_message(token, chat_id, message, reply_to, BUTTONS)
-    record = {"mensajes": [message_id], "enlace": link, "titulo": title, "texto": text, "estado": "pendiente"}
+    record = {"mensajes": [message_id], "enlace": link, "titulo": title, "guion": script, "estado": "pendiente"}
     state["guiones"] = (state["guiones"] + [record])[-MAX_RECORDS:]
     save_json(STATE_FILE, state)
 
@@ -65,8 +66,19 @@ def find_record(state, message_id):
     return next((r for r in state["guiones"] if message_id in r["mensajes"]), None)
 
 
-def is_queued(record):
-    return any(a["enlace"] == record["enlace"] and a["texto"] == record["texto"] for a in load_approved())
+def set_record_status(message_id, status):
+    state = load_state()
+    record = find_record(state, message_id)
+    if record:
+        record["estado"] = status
+        save_json(STATE_FILE, state)
+
+
+def approved_item(record):
+    """Entrada de approved.json con esta misma versión del guion, o None."""
+    return next(
+        (a for a in load_approved() if a["enlace"] == record["enlace"] and a.get("guion") == record["guion"]), None
+    )
 
 
 def approve(record):
@@ -76,7 +88,10 @@ def approve(record):
         "enlace": record["enlace"],
         "titulo": record["titulo"],
         "fecha": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "texto": record["texto"],
+        "mensaje": record["mensajes"][0],
+        "estado": "en_cola",  # después: clip_enviado o fallido
+        "intentos": 0,
+        "guion": record["guion"],
     })
     save_json(APPROVED_FILE, approved)
     record["estado"] = "aprobado"
@@ -84,7 +99,7 @@ def approve(record):
 
 def discard(record):
     # Solo sale de la cola si lo aprobado es justo esta versión.
-    if is_queued(record):
+    if approved_item(record):
         save_json(APPROVED_FILE, [a for a in load_approved() if a["enlace"] != record["enlace"]])
     record["estado"] = "descartado"
 
@@ -109,6 +124,13 @@ def handle_button(token, chat_id, state, query, budget):
     if record is None or action not in ("ok", "otro", "no"):
         answer_callback(token, query, "No encuentro ese guion")
         reply("No encuentro ese guion, así que no puedo procesar el botón.")
+    elif "guion" not in record and action != "otro":
+        answer_callback(token, query, "Guion antiguo")
+        reply("Este guion es anterior a los clips automáticos. Pulsa 🔄 para generar uno nuevo.")
+    elif action == "ok" and (item := approved_item(record)) and item["estado"] != "fallido":
+        already = "El clip de este guion ya está enviado" if item["estado"] == "clip_enviado" else "Ya estaba en cola"
+        answer_callback(token, query, already)
+        reply(already)
     elif action == "ok":
         approve(record)
         answer_callback(token, query, "Aprobado")
@@ -125,8 +147,9 @@ def handle_button(token, chat_id, state, query, budget):
     else:
         budget -= 1
         answer_callback(token, query, "Generando otro guion…")
+        previous = record["guion"]["texto_locucion"] if "guion" in record else None
         try:
-            send_script(token, chat_id, state, record["enlace"], record["titulo"], message_id, record["texto"])
+            send_script(token, chat_id, state, record["enlace"], record["titulo"], message_id, previous)
             log.info("Guion nuevo enviado: %s", record["titulo"])
         except Exception as error:
             log.error("No se pudo generar otro guion de '%s': %s", record["titulo"], error)
@@ -135,30 +158,43 @@ def handle_button(token, chat_id, state, query, budget):
 
 
 def handle_reply(token, chat_id, state, message):
-    """Si respondes con texto a un guion, ese texto pasa a ser el guion final."""
+    """Si respondes con texto a un guion, ese texto pasa a ser la locución."""
     original = message.get("reply_to_message")
     text = message.get("text", "").strip()
     if not original or not text or text.startswith("/"):
         return
 
+    def reply(text, buttons=None):
+        return telegram_api.send_message(token, chat_id, text, message["message_id"], buttons)
+
     record = find_record(state, original["message_id"])
     if record is None:
-        hint = "Para cambiar un guion, responde directamente al mensaje del guion."
-        telegram_api.send_message(token, chat_id, hint, reply_to=message["message_id"])
+        reply("Para cambiar un guion, responde directamente al mensaje del guion.")
+        return
+    if "guion" not in record:
+        reply("Este guion es anterior a los clips automáticos. Pulsa 🔄 para generar uno nuevo.")
+        return
+    try:
+        montaje.split_scenes(guion.with_closing(text))
+    except RuntimeError as error:
+        reply(f"No he cambiado el guion: {error}.")
         return
 
-    queued = is_queued(record)
-    record["texto"] = text
+    item = approved_item(record)
+    record["guion"] = {**record["guion"], "texto_locucion": guion.with_closing(text)}
     record["mensajes"].append(message["message_id"])
-    if queued:
+    if item and item["estado"] == "en_cola":
         approve(record)
-        confirmation = "✏️ Guardado como guion final. Ya estaba aprobado: he actualizado la cola."
+        confirmation = "✏️ Guardado como locución final. Ya estaba aprobado: he actualizado la cola."
     else:
         record["estado"] = "pendiente"
-        confirmation = "✏️ Guardado como guion final. Pulsa ✅ para ponerlo en cola."
-    sent = telegram_api.send_message(token, chat_id, confirmation, message["message_id"], BUTTONS)
-    record["mensajes"].append(sent)
-    log.info("Guion sustituido por tu texto: %s", record["titulo"])
+        confirmation = "✏️ Guardado como locución final. Pulsa ✅ para ponerlo en cola."
+    confirmation += (
+        "\n\nCambia la voz y los subtítulos. El gancho, los datos y los consejos que se ven en "
+        "pantalla siguen siendo los del guion original."
+    )
+    record["mensajes"].append(reply(confirmation, BUTTONS))
+    log.info("Locución sustituida por tu texto: %s", record["titulo"])
 
 
 def is_mine(update, chat_id):
