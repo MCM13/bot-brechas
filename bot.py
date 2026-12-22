@@ -14,11 +14,15 @@ import feedparser
 import requests
 from dotenv import load_dotenv
 
+import guion
+
 FEED_URL = "https://brechas.es/rss.xml"
 # Identifica al bot ante brechas.es, con un enlace para saber quién hace las peticiones.
 USER_AGENT = "bot-brechas/1.0 (+https://github.com/MCM13/bot-brechas)"
 CHECK_INTERVAL = 15 * 60  # segundos
 REQUEST_TIMEOUT = 30  # segundos
+HIGH_RISK = {"riesgo alto", "riesgo muy alto"}  # categorías del feed que llevan guion
+MAX_SCRIPTS = 5  # guiones por revisión, para limitar el gasto
 BASE_DIR = Path(__file__).resolve().parent
 SEEN_FILE = BASE_DIR / "seen.json"
 
@@ -78,11 +82,15 @@ def format_message(entry):
     return "\n".join(lines)
 
 
-def send_telegram(token, chat_id, text):
+def send_telegram(token, chat_id, text, reply_to=None):
+    """Envía un mensaje y devuelve su ID."""
+    payload = {"chat_id": chat_id, "text": text}
+    if reply_to:
+        payload["reply_parameters"] = {"message_id": reply_to, "allow_sending_without_reply": True}
     try:
         response = requests.post(
             f"https://api.telegram.org/bot{token}/sendMessage",
-            json={"chat_id": chat_id, "text": text},
+            json=payload,
             timeout=REQUEST_TIMEOUT,
         )
         data = response.json()
@@ -93,6 +101,37 @@ def send_telegram(token, chat_id, text):
 
     if not data.get("ok"):
         raise RuntimeError(f"Telegram respondió {response.status_code}: {data.get('description')}")
+    return data.get("result", {}).get("message_id")
+
+
+def is_high_risk(entry):
+    return any(tag.get("term", "").strip().lower() in HIGH_RISK for tag in entry.get("tags", []))
+
+
+def send_scripts(token, chat_id, alerts):
+    """Envía el guion de cada aviso (entrada, ID del mensaje). Un fallo aquí solo se registra."""
+    if not alerts:
+        return
+    api_key = os.getenv("ANTHROPIC_API_KEY", "").strip()
+    if not api_key:
+        log.warning("Falta ANTHROPIC_API_KEY: no se generan guiones")
+        return
+    model = os.getenv("ANTHROPIC_MODEL", "").strip() or guion.DEFAULT_MODEL
+
+    if len(alerts) > MAX_SCRIPTS:
+        log.warning("Límite de %d guiones: %d brechas se quedan sin él", MAX_SCRIPTS, len(alerts) - MAX_SCRIPTS)
+
+    for entry, message_id in alerts[:MAX_SCRIPTS]:
+        title = entry.get("title", "Brecha sin título")
+        try:
+            ficha = guion.fetch_ficha(entry.get("link"), USER_AGENT, REQUEST_TIMEOUT)
+            data = guion.ask_claude(api_key, model, ficha)
+            text = guion.format_script(data, title, entry.get("link"))
+            send_telegram(token, chat_id, text, reply_to=message_id)
+        except Exception as error:
+            log.error("No se pudo generar o enviar el guion de '%s': %s", title, error)
+        else:
+            log.info("Guion enviado: %s", title)
 
 
 def check_feed(token, chat_id):
@@ -110,9 +149,10 @@ def check_feed(token, chat_id):
 
     # El feed va de más reciente a más antigua; se envían en orden cronológico.
     all_sent = True
+    high_risk_alerts = []
     for entry in reversed(new_entries):
         try:
-            send_telegram(token, chat_id, format_message(entry))
+            message_id = send_telegram(token, chat_id, format_message(entry))
         except RuntimeError as error:
             # No se marca como vista, así se reintenta en la siguiente revisión.
             log.error("No se pudo enviar '%s': %s", entry.get("title"), error)
@@ -121,7 +161,12 @@ def check_feed(token, chat_id):
             seen.add(entry_id(entry))
             save_seen(seen)
             log.info("Enviada: %s", entry.get("title"))
+            if is_high_risk(entry):
+                high_risk_alerts.append((entry, message_id))
         time.sleep(1)  # para no superar el límite de mensajes de Telegram
+
+    # Los guiones van al final: ningún aviso espera a Claude.
+    send_scripts(token, chat_id, high_risk_alerts)
     return all_sent
 
 
@@ -149,6 +194,9 @@ def main():
     )
     # urllib3 puede escribir en sus avisos la URL completa, que incluye el token.
     logging.getLogger("urllib3").setLevel(logging.CRITICAL)
+    # Sin el detalle de las peticiones a Claude.
+    for name in ("anthropic", "httpx2", "httpcore2"):
+        logging.getLogger(name).setLevel(logging.WARNING)
 
     load_dotenv(BASE_DIR / ".env")
     token = os.getenv("TELEGRAM_TOKEN", "").strip()

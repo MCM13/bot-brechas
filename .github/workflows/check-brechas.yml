@@ -35,9 +35,14 @@ jobs:
       - run: pip install -r requirements.txt
 
       - name: Revisar el feed
+        # Si los guiones se alargan, se corta este paso y seen.json se guarda igualmente.
+        timeout-minutes: 10
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          # Variable opcional del repositorio (no es un secreto).
+          ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL }}
         run: python bot.py --once
 
       - name: Guardar seen.json

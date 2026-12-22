@@ -46,6 +46,33 @@ Para hacer una sola revisión y terminar:
 .\.venv\Scripts\python.exe bot.py --once
 ```
 
+## Guiones de TikTok
+
+Cuando llega una brecha de riesgo **Alto** o **Muy alto**, el bot envía primero el aviso y después, como respuesta a ese mensaje, un guion de 45-60 segundos escrito por Claude a partir de la ficha.
+
+1. Crea una clave en [platform.claude.com](https://platform.claude.com/settings/keys). La API se paga aparte de la suscripción a Claude y necesita saldo.
+2. Añádela a tu `.env`:
+
+   ```
+   ANTHROPIC_API_KEY=tu-clave
+   ```
+
+3. Instala las librerías nuevas:
+
+   ```powershell
+   .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+   ```
+
+Para usarlo en GitHub Actions, añade también el Secret `ANTHROPIC_API_KEY`.
+
+**Modelo:** por defecto `claude-sonnet-5-6`. Para cambiarlo, usa `ANTHROPIC_MODEL` en `.env`; en GitHub, créalo en **Settings → Secrets and variables → Actions → Variables**.
+
+**Gasto:** como mucho 5 guiones por revisión, con 4.000 tokens de salida cada uno (unos céntimos por guion con el modelo por defecto). Conviene fijar además un límite mensual en la consola de Claude.
+
+**Si falla Claude**, el aviso ya está enviado: el error queda en el log (en GitHub la ejecución sigue en verde) y ese guion no se reintenta. Sin clave, el bot funciona igual, solo sin guiones.
+
+**Revisa cada guion con la ficha antes de grabar**: lo escribe una IA y puede equivocarse.
+
 ## Despliegue en GitHub Actions
 
 Así GitHub revisa el feed cada 15 minutos, aunque tu ordenador esté apagado.
@@ -94,12 +121,13 @@ El correo queda visible en los commits. Para ocultar el tuyo, usa la dirección 
 
 ### 3. Añadir los Secrets
 
-En el repositorio: **Settings → Secrets and variables → Actions → New repository secret**. Crea los dos, con los mismos valores que tienes en `.env` (sin comillas ni espacios):
+En el repositorio: **Settings → Secrets and variables → Actions → New repository secret**. Crea estos, con los mismos valores que tienes en `.env` (sin comillas ni espacios):
 
 - `TELEGRAM_TOKEN`
 - `TELEGRAM_CHAT_ID`
+- `ANTHROPIC_API_KEY` (solo si quieres guiones)
 
-El token solo va en tu `.env` y en los Secrets: no lo escribas en ningún otro archivo.
+El token y la clave solo van en tu `.env` y en los Secrets: no los escribas en ningún otro archivo.
 
 ### 4. Primera ejecución a mano
 
