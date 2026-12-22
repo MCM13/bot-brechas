@@ -65,6 +65,8 @@ Cuando llega una brecha de riesgo **Alto** o **Muy alto**, el bot envía primero
 
 Para usarlo en GitHub Actions, añade también el Secret `ANTHROPIC_API_KEY`.
 
+**Cierre del vídeo:** es la constante `CIERRE`, al principio de `guion.py`. Ahora invita a seguir a **Brechazo**; la versión para cuando haya vídeos en YouTube está comentada justo debajo.
+
 **Modelo:** por defecto `claude-sonnet-5-6`. Para cambiarlo, usa `ANTHROPIC_MODEL` en `.env`; en GitHub, créalo en **Settings → Secrets and variables → Actions → Variables**.
 
 **Gasto:** como mucho 5 guiones por revisión, con 4.000 tokens de salida cada uno (unos céntimos por guion con el modelo por defecto). Conviene fijar además un límite mensual en la consola de Claude.

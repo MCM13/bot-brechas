@@ -8,14 +8,18 @@ import anthropic
 import requests
 from bs4 import BeautifulSoup
 
+# CIERRE DEL VÍDEO. Lo añade el programa, así sale siempre literal.
+# Mientras no haya vídeos en YouTube:
+CIERRE = "Sígueme para enterarte de cada brecha en España. Esto es Brechazo."
+# Cuando haya YouTube, comenta la línea de arriba y quita el «#» de esta:
+# CIERRE = "Cada semana analizo a fondo las brechas más importantes en YouTube: Brechazo."
+
 # Identifica al bot ante brechas.es, con un enlace para saber quién hace las peticiones.
 USER_AGENT = "bot-brechas/1.0 (+https://github.com/MCM13/bot-brechas)"
 FICHA_TIMEOUT = 30  # segundos
 DEFAULT_MODEL = "claude-sonnet-5-6"
 MAX_TOKENS = 4000  # incluye el razonamiento del modelo, además del guion
 API_TIMEOUT = 90  # segundos
-# El cierre lo pone el programa para que salga siempre igual.
-CIERRE = "Cada semana analizo a fondo las brechas más importantes en YouTube: Brecha Abierta"
 
 INSTRUCCIONES = """\
 Eres guionista de vídeos cortos sobre ciberseguridad. Recibes la ficha de una brecha \
