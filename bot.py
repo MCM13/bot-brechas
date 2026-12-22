@@ -1,0 +1,165 @@
+"""Vigila el feed RSS de brechas.es y avisa por Telegram de las brechas nuevas."""
+
+import argparse
+import html
+import json
+import logging
+import os
+import re
+import sys
+import time
+from pathlib import Path
+
+import feedparser
+import requests
+from dotenv import load_dotenv
+
+FEED_URL = "https://brechas.es/rss.xml"
+CHECK_INTERVAL = 15 * 60  # segundos
+REQUEST_TIMEOUT = 30  # segundos
+BASE_DIR = Path(__file__).resolve().parent
+SEEN_FILE = BASE_DIR / "seen.json"
+
+log = logging.getLogger("bot-brechas")
+
+
+def load_seen():
+    """Devuelve los IDs ya vistos, o None si todavía no hay un seen.json válido."""
+    try:
+        return set(json.loads(SEEN_FILE.read_text(encoding="utf-8")))
+    except FileNotFoundError:
+        return None
+    except (ValueError, TypeError):
+        log.error("seen.json está dañado: se vuelve a crear sin enviar avisos")
+        return None
+
+
+def save_seen(seen):
+    # Se escribe en un temporal y se renombra para no dejar el archivo a medias.
+    tmp_file = SEEN_FILE.with_suffix(".tmp")
+    tmp_file.write_text(json.dumps(sorted(seen), indent=2), encoding="utf-8")
+    tmp_file.replace(SEEN_FILE)
+
+
+def entry_id(entry):
+    return entry.get("id") or entry.get("link")
+
+
+def fetch_entries():
+    # Se descarga con requests porque feedparser no permite fijar un timeout.
+    response = requests.get(FEED_URL, timeout=REQUEST_TIMEOUT)
+    response.raise_for_status()
+    entries = feedparser.parse(response.content).entries
+    if not entries:
+        raise RuntimeError("El feed no contiene entradas (¿respuesta no válida?)")
+    return entries
+
+
+def format_message(entry):
+    lines = [f"🚨 {entry.get('title', 'Brecha sin título')}"]
+
+    date = entry.get("published_parsed") or entry.get("updated_parsed")
+    if date:
+        lines.append(f"📅 {time.strftime('%d/%m/%Y', date)}")
+
+    summary = html.unescape(re.sub(r"<[^>]+>", "", entry.get("summary", ""))).strip()
+    if summary:
+        lines.append(f"\n{summary[:1000]}")
+
+    lines.append(f"\n🔗 {entry.get('link', '')}")
+    return "\n".join(lines)
+
+
+def send_telegram(token, chat_id, text):
+    try:
+        response = requests.post(
+            f"https://api.telegram.org/bot{token}/sendMessage",
+            json={"chat_id": chat_id, "text": text},
+            timeout=REQUEST_TIMEOUT,
+        )
+        data = response.json()
+    except Exception as error:
+        # El texto del error puede incluir la URL, y la URL incluye el token:
+        # solo se registra el tipo de error.
+        raise RuntimeError(f"fallo al conectar con Telegram ({type(error).__name__})") from None
+
+    if not data.get("ok"):
+        raise RuntimeError(f"Telegram respondió {response.status_code}: {data.get('description')}")
+
+
+def check_feed(token, chat_id):
+    """Revisa el feed y avisa de lo nuevo. Devuelve False si algún envío ha fallado."""
+    entries = fetch_entries()
+    seen = load_seen()
+
+    if seen is None:
+        save_seen({entry_id(entry) for entry in entries})
+        log.info("Primera ejecución: %d entradas marcadas como vistas sin enviar", len(entries))
+        return True
+
+    new_entries = [entry for entry in entries if entry_id(entry) not in seen]
+    log.info("Feed revisado: %d entradas, %d nuevas", len(entries), len(new_entries))
+
+    # El feed va de más reciente a más antigua; se envían en orden cronológico.
+    all_sent = True
+    for entry in reversed(new_entries):
+        try:
+            send_telegram(token, chat_id, format_message(entry))
+        except RuntimeError as error:
+            # No se marca como vista, así se reintenta en la siguiente revisión.
+            log.error("No se pudo enviar '%s': %s", entry.get("title"), error)
+            all_sent = False
+        else:
+            seen.add(entry_id(entry))
+            save_seen(seen)
+            log.info("Enviada: %s", entry.get("title"))
+        time.sleep(1)  # para no superar el límite de mensajes de Telegram
+    return all_sent
+
+
+def run_check(token, chat_id):
+    """Hace una revisión sin dejar que un error tumbe el bot. Devuelve True si todo fue bien."""
+    try:
+        return check_feed(token, chat_id)
+    except (requests.RequestException, RuntimeError) as error:
+        log.error("No se pudo revisar el feed: %s", error)
+    except Exception:
+        log.exception("Error inesperado")
+    return False
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--once", action="store_true", help="hace una sola revisión y termina")
+    args = parser.parse_args()
+
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(asctime)s %(levelname)s %(message)s",
+        datefmt="%Y-%m-%d %H:%M:%S",
+        stream=sys.stdout,
+    )
+    # urllib3 puede escribir en sus avisos la URL completa, que incluye el token.
+    logging.getLogger("urllib3").setLevel(logging.CRITICAL)
+
+    load_dotenv(BASE_DIR / ".env")
+    token = os.getenv("TELEGRAM_TOKEN", "").strip()
+    chat_id = os.getenv("TELEGRAM_CHAT_ID", "").strip()
+    if not token or not chat_id:
+        sys.exit("Faltan TELEGRAM_TOKEN o TELEGRAM_CHAT_ID (en .env o en los GitHub Secrets)")
+
+    if args.once:
+        # Código de salida 1 si algo falla, para que GitHub marque la ejecución en rojo.
+        sys.exit(0 if run_check(token, chat_id) else 1)
+
+    log.info("Bot en marcha: se revisa el feed cada %d minutos", CHECK_INTERVAL // 60)
+    while True:
+        run_check(token, chat_id)
+        time.sleep(CHECK_INTERVAL)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except KeyboardInterrupt:
+        log.info("Bot detenido")

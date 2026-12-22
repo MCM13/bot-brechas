@@ -1,0 +1,132 @@
+# bot-brechas
+
+Vigila el feed RSS de [brechas.es](https://brechas.es/rss.xml) y avisa por Telegram de cada brecha nueva. Revisa el feed cada 15 minutos.
+
+Todos los comandos son para PowerShell, desde la carpeta del proyecto. Necesitas Python 3.
+
+## 1. Instalar dependencias
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+## 2. Configurar el `.env`
+
+```powershell
+Copy-Item .env.example .env
+notepad .env
+```
+
+Pega en `TELEGRAM_TOKEN` el token que te dio [@BotFather](https://t.me/BotFather) y guarda. No subas `.env` a ningún repositorio.
+
+## 3. Sacar el chat ID
+
+Después de haber escrito algún mensaje a tu bot:
+
+```powershell
+.\.venv\Scripts\python.exe get_chat_id.py
+```
+
+Copia el número en `TELEGRAM_CHAT_ID` dentro de `.env`. Si no aparece nada, escribe otra vez al bot (Telegram solo guarda los mensajes 24 horas).
+
+## 4. Ejecutar
+
+```powershell
+.\.venv\Scripts\python.exe bot.py
+```
+
+Para pararlo, pulsa `Ctrl+C`. En local solo avisa mientras esté en marcha y el equipo no esté suspendido.
+
+La primera vez no envía nada: apunta las entradas actuales en `seen.json` como ya vistas.
+
+Para hacer una sola revisión y terminar:
+
+```powershell
+.\.venv\Scripts\python.exe bot.py --once
+```
+
+## Despliegue en GitHub Actions
+
+Así GitHub revisa el feed cada 15 minutos, aunque tu ordenador esté apagado.
+
+**Antes de empezar:** si tienes el bot en marcha en tu PC, páralo con `Ctrl+C`. Con los dos a la vez recibirías avisos repetidos.
+
+### 1. Crear el repositorio
+
+Entra en [github.com/new](https://github.com/new), ponle el nombre `bot-brechas` y **no** marques la opción de añadir README, `.gitignore` ni licencia.
+
+Elige la visibilidad teniendo en cuenta los minutos:
+
+| Repositorio | Coste de ejecutarlo cada 15 minutos |
+| --- | --- |
+| **Public** | Gratis. Cualquiera puede ver el código, `seen.json` y los logs, pero no los Secrets. |
+| **Private** | Con la cuenta gratuita hay unos 2.000 minutos al mes y este bot gasta unos 3.000: se pararía hacia el día 20. |
+
+Si lo quieres privado, cambia el cron en `.github/workflows/check-brechas.yml` a `"7,37 * * * *"` (cada 30 minutos, unos 1.500 minutos al mes).
+
+### 2. Subir el proyecto
+
+Cambia `TU_USUARIO` por tu usuario de GitHub:
+
+```powershell
+git init -b main
+git add .
+git status
+```
+
+Comprueba en la lista que **no** aparece `.env` y que sí aparece `seen.json`. Después:
+
+```powershell
+git commit -m "Bot de brechas"
+git remote add origin https://github.com/TU_USUARIO/bot-brechas.git
+git push -u origin main
+```
+
+Si es la primera vez que usas git, el `commit` te pedirá identificarte. Ejecuta esto y repítelo:
+
+```powershell
+git config --global user.name "Tu nombre"
+git config --global user.email "tu-correo@ejemplo.com"
+```
+
+El correo queda visible en los commits. Para ocultar el tuyo, usa la dirección `noreply` que aparece en [Settings → Emails](https://github.com/settings/emails).
+
+### 3. Añadir los Secrets
+
+En el repositorio: **Settings → Secrets and variables → Actions → New repository secret**. Crea los dos, con los mismos valores que tienes en `.env` (sin comillas ni espacios):
+
+- `TELEGRAM_TOKEN`
+- `TELEGRAM_CHAT_ID`
+
+El token solo va en tu `.env` y en los Secrets: no lo escribas en ningún otro archivo.
+
+### 4. Primera ejecución a mano
+
+1. Abre la pestaña **Actions** y elige **check-brechas** en la columna izquierda.
+2. Pulsa **Run workflow → Run workflow**.
+3. Entra en la ejecución y abre el paso **Revisar el feed**. Debe salir en verde.
+
+Como subes tu `seen.json`, lo normal es ver `0 nuevas` y no recibir nada. Para comprobar que los Secrets funcionan:
+
+1. En la web de GitHub, abre `seen.json`, pulsa el lápiz, borra una línea con un enlace (que no sea la última) y haz commit.
+2. Lanza el workflow otra vez.
+3. Debe llegarte esa brecha por Telegram, y en el repositorio aparecerá un commit `chore: actualizar seen.json`.
+
+### Después del despliegue
+
+- El workflow sube commits al repositorio. Antes de cambiar algo en tu PC, ejecuta `git pull`. Si has ejecutado el bot en local y `git pull` se queja de `seen.json`, descarta tu copia con `git restore seen.json` y repite.
+- GitHub no garantiza la hora exacta: las ejecuciones programadas pueden retrasarse o saltarse alguna.
+- Si una ejecución falla, sale en rojo en **Actions**. Lo que no se haya podido enviar se reintenta en la siguiente.
+- Para pararlo: **Actions → check-brechas → ··· → Disable workflow**.
+
+## Probar que llegan los avisos
+
+1. Ejecuta el bot una vez para que se cree `seen.json` y páralo.
+2. Abre `seen.json` y borra una línea con un enlace (que no sea la última, para que siga siendo JSON válido).
+3. Vuelve a ejecutar el bot: te llegará esa brecha por Telegram.
+
+## A tener en cuenta
+
+- El feed solo incluye las 20 entradas más recientes. Si el bot está parado mucho tiempo, puede perderse alguna.
+- El feed se ordena por la última revisión editorial: una brecha antigua que se revise puede volver a aparecer y avisarse como nueva. La fecha del aviso original suele venir en el resumen.

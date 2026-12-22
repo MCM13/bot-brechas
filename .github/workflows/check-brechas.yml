@@ -1,0 +1,56 @@
+name: check-brechas
+
+on:
+  schedule:
+    # Cada 15 minutos (hora UTC). Se evitan los minutos en punto, que van más saturados.
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Nunca dos a la vez: la siguiente espera a que termine la anterior.
+concurrency:
+  group: check-brechas
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # Lo último de la rama (no el commit que lanzó la ejecución), para
+          # leer el seen.json que haya podido subir la ejecución anterior.
+          ref: ${{ github.ref }}
+          # Credencial que usará el git push del último paso.
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Revisar el feed
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python bot.py --once
+
+      - name: Guardar seen.json
+        # También si falló algún envío, para no repetir los que sí salieron.
+        if: ${{ !cancelled() }}
+        run: |
+          if [ -z "$(git status --porcelain -- seen.json)" ]; then
+            echo "seen.json sin cambios"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add seen.json
+          git commit -m "chore: actualizar seen.json"
+          git pull --rebase
+          git push

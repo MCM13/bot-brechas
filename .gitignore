@@ -1,0 +1,9 @@
+# Secretos: nunca deben subirse
+.env*
+!.env.example
+
+.venv/
+__pycache__/
+seen.tmp
+
+# seen.json NO se ignora: el repositorio lo conserva entre ejecuciones de GitHub Actions.
