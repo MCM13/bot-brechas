@@ -1,0 +1,201 @@
+"""Revisión de guiones desde Telegram: aprobar, rehacer, descartar o sustituir el texto."""
+
+import json
+import logging
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+import guion
+import telegram_api
+
+BASE_DIR = Path(__file__).resolve().parent
+STATE_FILE = BASE_DIR / "state.json"  # offset de getUpdates y guiones enviados
+APPROVED_FILE = BASE_DIR / "approved.json"  # cola de guiones para montar el clip
+MAX_RECORDS = 200  # guiones que se recuerdan en state.json
+BUTTONS = {
+    "inline_keyboard": [
+        [{"text": "✅ Hacer clip", "callback_data": "ok"}],
+        [
+            {"text": "🔄 Otro guion", "callback_data": "otro"},
+            {"text": "❌ Descartar", "callback_data": "no"},
+        ],
+    ]
+}
+
+log = logging.getLogger("bot-brechas")
+
+
+def save_json(path, data):
+    # Se escribe en un temporal y se renombra para no dejar el archivo a medias.
+    tmp_file = path.with_suffix(".tmp")
+    tmp_file.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    tmp_file.replace(path)
+
+
+def load_state():
+    state = {"offset": 0, "ultima_actividad": 0, "guiones": []}
+    try:
+        state.update(json.loads(STATE_FILE.read_text(encoding="utf-8")))
+    except FileNotFoundError:
+        pass
+    except (ValueError, TypeError):
+        log.error("state.json está dañado: se empieza de cero")
+    return state
+
+
+def load_approved():
+    # Si está dañado se lanza el error: es preferible a sobrescribir los aprobados.
+    if not APPROVED_FILE.exists():
+        return []
+    return json.loads(APPROVED_FILE.read_text(encoding="utf-8"))
+
+
+def send_script(token, chat_id, state, link, title, reply_to=None, previous=None):
+    """Genera un guion, lo envía con botones y lo apunta en state.json."""
+    text = guion.create_script(link, title, previous)
+    message = f"{text}\n\n⚠️ Contrástalo con la ficha antes de grabar: {link}"
+    message_id = telegram_api.send_message(token, chat_id, message, reply_to, BUTTONS)
+    record = {"mensajes": [message_id], "enlace": link, "titulo": title, "texto": text, "estado": "pendiente"}
+    state["guiones"] = (state["guiones"] + [record])[-MAX_RECORDS:]
+    save_json(STATE_FILE, state)
+
+
+def find_record(state, message_id):
+    return next((r for r in state["guiones"] if message_id in r["mensajes"]), None)
+
+
+def is_queued(record):
+    return any(a["enlace"] == record["enlace"] and a["texto"] == record["texto"] for a in load_approved())
+
+
+def approve(record):
+    # Un solo guion aprobado por brecha: el último que se aprueba.
+    approved = [a for a in load_approved() if a["enlace"] != record["enlace"]]
+    approved.append({
+        "enlace": record["enlace"],
+        "titulo": record["titulo"],
+        "fecha": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "texto": record["texto"],
+    })
+    save_json(APPROVED_FILE, approved)
+    record["estado"] = "aprobado"
+
+
+def discard(record):
+    # Solo sale de la cola si lo aprobado es justo esta versión.
+    if is_queued(record):
+        save_json(APPROVED_FILE, [a for a in load_approved() if a["enlace"] != record["enlace"]])
+    record["estado"] = "descartado"
+
+
+def answer_callback(token, query, text):
+    """Quita el «cargando» del botón. Telegram lo rechaza si la pulsación es antigua."""
+    try:
+        telegram_api.call(token, "answerCallbackQuery", {"callback_query_id": query["id"], "text": text})
+    except RuntimeError as error:
+        log.info("No se pudo responder a la pulsación (normal si han pasado minutos): %s", error)
+
+
+def handle_button(token, chat_id, state, query, budget):
+    """Atiende un botón y devuelve cuántos guiones se pueden generar todavía."""
+    action = query.get("data")
+    message_id = query["message"]["message_id"]
+    record = find_record(state, message_id)
+
+    def reply(text):
+        telegram_api.send_message(token, chat_id, text, reply_to=message_id)
+
+    if record is None or action not in ("ok", "otro", "no"):
+        answer_callback(token, query, "No encuentro ese guion")
+        reply("No encuentro ese guion, así que no puedo procesar el botón.")
+    elif action == "ok":
+        approve(record)
+        answer_callback(token, query, "Aprobado")
+        reply("Aprobado, en cola para montar el clip")
+        log.info("Guion aprobado: %s", record["titulo"])
+    elif action == "no":
+        discard(record)
+        answer_callback(token, query, "Descartado")
+        reply("Descartado")
+        log.info("Guion descartado: %s", record["titulo"])
+    elif budget <= 0 or not guion.has_api_key():
+        answer_callback(token, query, "Ahora no puedo generar otro")
+        reply("Ahora no puedo generar otro guion (sin clave o límite alcanzado). Vuelve a pulsar más tarde.")
+    else:
+        budget -= 1
+        answer_callback(token, query, "Generando otro guion…")
+        try:
+            send_script(token, chat_id, state, record["enlace"], record["titulo"], message_id, record["texto"])
+            log.info("Guion nuevo enviado: %s", record["titulo"])
+        except Exception as error:
+            log.error("No se pudo generar otro guion de '%s': %s", record["titulo"], error)
+            reply("⚠️ No he podido generar otro guion. Vuelve a pulsar el botón más tarde.")
+    return budget
+
+
+def handle_reply(token, chat_id, state, message):
+    """Si respondes con texto a un guion, ese texto pasa a ser el guion final."""
+    original = message.get("reply_to_message")
+    text = message.get("text", "").strip()
+    if not original or not text or text.startswith("/"):
+        return
+
+    record = find_record(state, original["message_id"])
+    if record is None:
+        hint = "Para cambiar un guion, responde directamente al mensaje del guion."
+        telegram_api.send_message(token, chat_id, hint, reply_to=message["message_id"])
+        return
+
+    queued = is_queued(record)
+    record["texto"] = text
+    record["mensajes"].append(message["message_id"])
+    if queued:
+        approve(record)
+        confirmation = "✏️ Guardado como guion final. Ya estaba aprobado: he actualizado la cola."
+    else:
+        record["estado"] = "pendiente"
+        confirmation = "✏️ Guardado como guion final. Pulsa ✅ para ponerlo en cola."
+    sent = telegram_api.send_message(token, chat_id, confirmation, message["message_id"], BUTTONS)
+    record["mensajes"].append(sent)
+    log.info("Guion sustituido por tu texto: %s", record["titulo"])
+
+
+def is_mine(update, chat_id):
+    """True solo si la pulsación o el mensaje son tuyos y en tu chat."""
+    if "callback_query" in update:
+        source = update["callback_query"]
+        chat = source.get("message", {}).get("chat", {})
+    else:
+        source = update.get("message", {})
+        chat = source.get("chat", {})
+    return str(source.get("from", {}).get("id")) == chat_id and str(chat.get("id")) == chat_id
+
+
+def process_updates(token, chat_id, budget):
+    """Procesa las pulsaciones y respuestas pendientes. Devuelve False si alguna falla."""
+    state = load_state()
+    # Tras una semana sin actividad, Telegram puede reiniciar la numeración.
+    offset = state["offset"] if time.time() - state["ultima_actividad"] < 6 * 24 * 3600 else 0
+    updates = telegram_api.call(
+        token, "getUpdates",
+        {"offset": offset, "timeout": 0, "allowed_updates": ["message", "callback_query"]},
+    )
+
+    all_ok = True
+    for update in updates:
+        try:
+            if not is_mine(update, chat_id):
+                log.info("Ignorado un mensaje de otro usuario")
+            elif "callback_query" in update:
+                budget = handle_button(token, chat_id, state, update["callback_query"], budget)
+            elif "message" in update:
+                handle_reply(token, chat_id, state, update["message"])
+        except Exception as error:
+            all_ok = False
+            log.error("No se pudo procesar una pulsación o respuesta: %s: %s", type(error).__name__, error)
+        # Se avanza aunque falle, para que un error no se repita en cada ejecución.
+        state["offset"] = update["update_id"] + 1
+        state["ultima_actividad"] = int(time.time())
+        save_json(STATE_FILE, state)
+    return all_ok

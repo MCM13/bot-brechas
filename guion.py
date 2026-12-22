@@ -1,12 +1,16 @@
 """Genera con Claude un guion de TikTok a partir de la ficha de una brecha."""
 
 import json
+import os
 import re
 
 import anthropic
 import requests
 from bs4 import BeautifulSoup
 
+# Identifica al bot ante brechas.es, con un enlace para saber quién hace las peticiones.
+USER_AGENT = "bot-brechas/1.0 (+https://github.com/MCM13/bot-brechas)"
+FICHA_TIMEOUT = 30  # segundos
 DEFAULT_MODEL = "claude-sonnet-5-6"
 MAX_TOKENS = 4000  # incluye el razonamiento del modelo, además del guion
 API_TIMEOUT = 90  # segundos
@@ -29,18 +33,34 @@ No conviertas un «pudieron» o un «podría» en un hecho.
 Límites:
 - No incluyas datos personales filtrados.
 - No expliques cómo explotar la brecha ni des detalles técnicos del ataque.
-- No exageres: sin alarmismo ni titulares que digan más que la ficha.
+- No exageres ni inventes: sin alarmismo ni frases que digan más que la ficha.
 - No anuncies ni prometas ningún vídeo sobre esta brecha. El cierre del vídeo lo \
 añade el programa: no escribas despedida ni invites a seguir o suscribirse.
 
-Duración: el gancho, la explicación y los consejos suman entre 100 y 130 palabras \
-(con el cierre, de 45 a 60 segundos hablados). Frases cortas, para decir en voz alta.
+Enfoque: el vídeo lo ve gente que casi nunca es cliente ni empleada de la empresa \
+afectada, y tiene que importarle igual. Si la ficha muestra algo que puede tocar a \
+cualquiera (un proveedor externo, contraseñas, datos de salud, del banco o de \
+identidad...), ese es el hilo principal del guion, por delante del nombre de la \
+empresa. No des a entender que los datos de quien mira están en esta brecha.
+
+Estilo: todo se lee en voz alta. Cada frase tiene menos de 15 palabras, así que \
+apunta a 12 como mucho; las fechas también cuentan. Si sale más larga, pártela en dos. El gancho, la explicación y los consejos suman entre 100 y \
+130 palabras (con el cierre, de 45 a 60 segundos hablados).
 
 Campos:
-- gancho: una sola frase de 8 palabras como máximo, para los 2 primeros segundos.
-- que_ha_pasado: qué ha pasado y qué datos han salido o pudieron salir.
+- gancho: una sola frase afirmativa de 12 palabras como máximo, para los 2 primeros \
+segundos. Nunca es una pregunta. Habla de tú a quien mira («tu», «tus») y sus \
+primeras palabras son algo que puede perder (dinero, salud, identidad) o algo que \
+hace (una costumbre o un trámite relacionado con la ficha). No empieza por la \
+empresa, el proveedor ni el incidente. Tiene que ser cierta según la ficha: sirve \
+para cualquiera sin decirle que sus datos están en esta brecha, y si algo está sin \
+confirmar o solo es un riesgo, lo dice como posibilidad («puede», «podría»).
+- que_ha_pasado: qué ha pasado y qué datos han salido o pudieron salir. Nombra como \
+máximo los 3 datos más graves, nunca la lista completa.
 - que_hacer: qué tiene que hacer quien esté afectado.
-- textos_pantalla: 3 textos de 6 palabras como máximo, para sobreimprimir.
+- textos_pantalla: 3 frases de impacto en MAYÚSCULAS, de 6 palabras como máximo. Son \
+golpes que refuerzan el mensaje, no descripciones ni resúmenes. Igual de ciertas que \
+el gancho.
 - hashtags: 5 hashtags."""
 
 TEXTO = {"type": "string"}
@@ -84,23 +104,30 @@ def extract_text(page):
     return text
 
 
-def fetch_ficha(url, user_agent, timeout):
-    response = requests.get(url, headers={"User-Agent": user_agent}, timeout=timeout)
+def fetch_ficha(url):
+    response = requests.get(url, headers={"User-Agent": USER_AGENT}, timeout=FICHA_TIMEOUT)
     if response.status_code == 403:
         raise RuntimeError("403 Forbidden al descargar la ficha: brechas.es está bloqueando al bot")
     response.raise_for_status()
     return extract_text(response.content)
 
 
-def ask_claude(api_key, model, ficha):
+def ask_claude(api_key, model, ficha, previous=None):
     """Pide el guion a Claude y lo devuelve como diccionario."""
+    content = f"<ficha>\n{ficha}\n</ficha>"
+    if previous:
+        content += (
+            f"\n<guion_anterior>\n{previous}\n</guion_anterior>\n"
+            "Escribe otra versión, con un gancho y un enfoque distintos a los del guion anterior. "
+            "Los hechos salen solo de la ficha, no del guion anterior."
+        )
     try:
         client = anthropic.Anthropic(api_key=api_key, timeout=API_TIMEOUT, max_retries=1)
         response = client.messages.create(
             model=model,
             max_tokens=MAX_TOKENS,
             system=INSTRUCCIONES,
-            messages=[{"role": "user", "content": f"<ficha>\n{ficha}\n</ficha>"}],
+            messages=[{"role": "user", "content": content}],
             output_config={"effort": "medium", "format": {"type": "json_schema", "schema": ESQUEMA}},
         )
     except anthropic.APIStatusError as error:
@@ -116,8 +143,8 @@ def ask_claude(api_key, model, ficha):
     return json.loads("".join(block.text for block in response.content if block.type == "text"))
 
 
-def format_script(data, title, link):
-    screen_texts = "\n".join(f"• {text}" for text in data["textos_pantalla"][:3])
+def format_script(data, title):
+    screen_texts = "\n".join(f"• {text.upper()}" for text in data["textos_pantalla"][:3])
     hashtags = " ".join("#" + tag.lstrip("#").replace(" ", "") for tag in data["hashtags"][:5])
     return f"""🎬 Guion TikTok: {title}
 
@@ -136,6 +163,15 @@ def format_script(data, title, link):
 📱 TEXTOS EN PANTALLA
 {screen_texts}
 
-{hashtags}
+{hashtags}"""
 
-⚠️ Contrástalo con la ficha antes de grabar: {link}"""[:4096]  # máximo de Telegram
+
+def has_api_key():
+    return bool(os.getenv("ANTHROPIC_API_KEY", "").strip())
+
+
+def create_script(link, title, previous=None):
+    """Descarga la ficha y devuelve el texto del guion."""
+    api_key = os.getenv("ANTHROPIC_API_KEY", "").strip()
+    model = os.getenv("ANTHROPIC_MODEL", "").strip() or DEFAULT_MODEL
+    return format_script(ask_claude(api_key, model, fetch_ficha(link), previous), title)

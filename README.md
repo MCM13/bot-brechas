@@ -73,6 +73,25 @@ Para usarlo en GitHub Actions, añade también el Secret `ANTHROPIC_API_KEY`.
 
 **Revisa cada guion con la ficha antes de grabar**: lo escribe una IA y puede equivocarse.
 
+## Revisar los guiones desde Telegram
+
+Cada guion llega con tres botones:
+
+| Acción | Qué hace |
+| --- | --- |
+| **✅ Hacer clip** | Lo guarda en `approved.json` (enlace, fecha y texto) y responde «Aprobado, en cola para montar el clip». |
+| **🔄 Otro guion** | Genera otra versión, con los mismos botones. |
+| **❌ Descartar** | Lo marca como descartado y responde «Descartado». |
+| **Responder con texto** | Tu texto sustituye al guion. Después pulsa ✅ para ponerlo en cola (si ya estaba aprobado, se actualiza solo). |
+
+El bot solo hace caso al chat de `TELEGRAM_CHAT_ID`.
+
+**No es instantáneo.** Las pulsaciones se leen en cada ejecución: como pronto tardan hasta 15 minutos, y más si GitHub se retrasa. Pulsa una vez y espera el mensaje de respuesta. Telegram solo guarda las pulsaciones 24 horas.
+
+**Usa un solo sitio a la vez.** Si ejecutas el bot en tu PC mientras está activo en GitHub, cada uno se queda con parte de las pulsaciones.
+
+**Privacidad:** si el repositorio es público, cualquiera puede leer `approved.json` y `state.json`, incluidos los textos que escribas.
+
 ## Despliegue en GitHub Actions
 
 Así GitHub revisa el feed cada 15 minutos, aunque tu ordenador esté apagado.
@@ -139,11 +158,11 @@ Como subes tu `seen.json`, lo normal es ver `0 nuevas` y no recibir nada. Para c
 
 1. En la web de GitHub, abre `seen.json`, pulsa el lápiz, borra una línea con un enlace (que no sea la última) y haz commit.
 2. Lanza el workflow otra vez.
-3. Debe llegarte esa brecha por Telegram, y en el repositorio aparecerá un commit `chore: actualizar seen.json`.
+3. Debe llegarte esa brecha por Telegram, y en el repositorio aparecerá un commit `chore: actualizar estado del bot`.
 
 ### Después del despliegue
 
-- El workflow sube commits al repositorio. Antes de cambiar algo en tu PC, ejecuta `git pull`. Si has ejecutado el bot en local y `git pull` se queja de `seen.json`, descarta tu copia con `git restore seen.json` y repite.
+- El workflow sube commits al repositorio. Antes de cambiar algo en tu PC, ejecuta `git pull`. Si has ejecutado el bot en local y `git pull` se queja de `seen.json`, `state.json` o `approved.json`, descarta tu copia con `git restore` seguido del nombre del archivo y repite.
 - GitHub no garantiza la hora exacta: las ejecuciones programadas pueden retrasarse o saltarse alguna.
 - Si una ejecución falla, sale en rojo en **Actions**. Lo que no se haya podido enviar se reintenta en la siguiente.
 - Para pararlo: **Actions → check-brechas → ··· → Disable workflow**.

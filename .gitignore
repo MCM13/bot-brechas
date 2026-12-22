@@ -4,6 +4,7 @@
 
 .venv/
 __pycache__/
-seen.tmp
+*.tmp
 
-# seen.json NO se ignora: el repositorio lo conserva entre ejecuciones de GitHub Actions.
+# seen.json, state.json y approved.json NO se ignoran:
+# el repositorio los conserva entre ejecuciones de GitHub Actions.

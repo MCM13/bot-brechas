@@ -15,10 +15,11 @@ import requests
 from dotenv import load_dotenv
 
 import guion
+import revision
+import telegram_api
+from guion import USER_AGENT
 
 FEED_URL = "https://brechas.es/rss.xml"
-# Identifica al bot ante brechas.es, con un enlace para saber quién hace las peticiones.
-USER_AGENT = "bot-brechas/1.0 (+https://github.com/MCM13/bot-brechas)"
 CHECK_INTERVAL = 15 * 60  # segundos
 REQUEST_TIMEOUT = 30  # segundos
 HIGH_RISK = {"riesgo alto", "riesgo muy alto"}  # categorías del feed que llevan guion
@@ -41,10 +42,7 @@ def load_seen():
 
 
 def save_seen(seen):
-    # Se escribe en un temporal y se renombra para no dejar el archivo a medias.
-    tmp_file = SEEN_FILE.with_suffix(".tmp")
-    tmp_file.write_text(json.dumps(sorted(seen), indent=2), encoding="utf-8")
-    tmp_file.replace(SEEN_FILE)
+    revision.save_json(SEEN_FILE, sorted(seen))
 
 
 def entry_id(entry):
@@ -82,41 +80,20 @@ def format_message(entry):
     return "\n".join(lines)
 
 
-def send_telegram(token, chat_id, text, reply_to=None):
-    """Envía un mensaje y devuelve su ID."""
-    payload = {"chat_id": chat_id, "text": text}
-    if reply_to:
-        payload["reply_parameters"] = {"message_id": reply_to, "allow_sending_without_reply": True}
-    try:
-        response = requests.post(
-            f"https://api.telegram.org/bot{token}/sendMessage",
-            json=payload,
-            timeout=REQUEST_TIMEOUT,
-        )
-        data = response.json()
-    except Exception as error:
-        # El texto del error puede incluir la URL, y la URL incluye el token:
-        # solo se registra el tipo de error.
-        raise RuntimeError(f"fallo al conectar con Telegram ({type(error).__name__})") from None
-
-    if not data.get("ok"):
-        raise RuntimeError(f"Telegram respondió {response.status_code}: {data.get('description')}")
-    return data.get("result", {}).get("message_id")
-
-
 def is_high_risk(entry):
     return any(tag.get("term", "").strip().lower() in HIGH_RISK for tag in entry.get("tags", []))
 
 
 def send_scripts(token, chat_id, alerts):
-    """Envía el guion de cada aviso (entrada, ID del mensaje). Un fallo aquí solo se registra."""
+    """Envía el guion de cada aviso (entrada, ID del mensaje). Un fallo aquí solo se registra.
+
+    Devuelve cuántos guiones ha intentado generar.
+    """
     if not alerts:
-        return
-    api_key = os.getenv("ANTHROPIC_API_KEY", "").strip()
-    if not api_key:
+        return 0
+    if not guion.has_api_key():
         log.warning("Falta ANTHROPIC_API_KEY: no se generan guiones")
-        return
-    model = os.getenv("ANTHROPIC_MODEL", "").strip() or guion.DEFAULT_MODEL
+        return 0
 
     if len(alerts) > MAX_SCRIPTS:
         log.warning("Límite de %d guiones: %d brechas se quedan sin él", MAX_SCRIPTS, len(alerts) - MAX_SCRIPTS)
@@ -124,25 +101,27 @@ def send_scripts(token, chat_id, alerts):
     for entry, message_id in alerts[:MAX_SCRIPTS]:
         title = entry.get("title", "Brecha sin título")
         try:
-            ficha = guion.fetch_ficha(entry.get("link"), USER_AGENT, REQUEST_TIMEOUT)
-            data = guion.ask_claude(api_key, model, ficha)
-            text = guion.format_script(data, title, entry.get("link"))
-            send_telegram(token, chat_id, text, reply_to=message_id)
+            state = revision.load_state()
+            revision.send_script(token, chat_id, state, entry.get("link"), title, reply_to=message_id)
         except Exception as error:
             log.error("No se pudo generar o enviar el guion de '%s': %s", title, error)
         else:
             log.info("Guion enviado: %s", title)
+    return len(alerts[:MAX_SCRIPTS])
 
 
 def check_feed(token, chat_id):
-    """Revisa el feed y avisa de lo nuevo. Devuelve False si algún envío ha fallado."""
+    """Revisa el feed y avisa de lo nuevo.
+
+    Devuelve (todos los avisos enviados, guiones intentados).
+    """
     entries = fetch_entries()
     seen = load_seen()
 
     if seen is None:
         save_seen({entry_id(entry) for entry in entries})
         log.info("Primera ejecución: %d entradas marcadas como vistas sin enviar", len(entries))
-        return True
+        return True, 0
 
     new_entries = [entry for entry in entries if entry_id(entry) not in seen]
     log.info("Feed revisado: %d entradas, %d nuevas", len(entries), len(new_entries))
@@ -152,7 +131,7 @@ def check_feed(token, chat_id):
     high_risk_alerts = []
     for entry in reversed(new_entries):
         try:
-            message_id = send_telegram(token, chat_id, format_message(entry))
+            message_id = telegram_api.send_message(token, chat_id, format_message(entry))
         except RuntimeError as error:
             # No se marca como vista, así se reintenta en la siguiente revisión.
             log.error("No se pudo enviar '%s': %s", entry.get("title"), error)
@@ -166,19 +145,30 @@ def check_feed(token, chat_id):
         time.sleep(1)  # para no superar el límite de mensajes de Telegram
 
     # Los guiones van al final: ningún aviso espera a Claude.
-    send_scripts(token, chat_id, high_risk_alerts)
-    return all_sent
+    used = send_scripts(token, chat_id, high_risk_alerts)
+    return all_sent, used
 
 
 def run_check(token, chat_id):
     """Hace una revisión sin dejar que un error tumbe el bot. Devuelve True si todo fue bien."""
+    ok, used = False, 0
     try:
-        return check_feed(token, chat_id)
+        ok, used = check_feed(token, chat_id)
     except (requests.RequestException, RuntimeError) as error:
         log.error("No se pudo revisar el feed: %s", error)
     except Exception:
         log.exception("Error inesperado")
-    return False
+
+    # Las pulsaciones se atienden aunque falle el feed.
+    try:
+        ok = revision.process_updates(token, chat_id, MAX_SCRIPTS - used) and ok
+    except RuntimeError as error:
+        log.error("No se pudieron leer las pulsaciones: %s", error)
+        ok = False
+    except Exception:
+        log.exception("Error inesperado al leer las pulsaciones")
+        ok = False
+    return ok
 
 
 def main():
