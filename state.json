@@ -68,7 +68,7 @@
       "enlace": "https://brechas.es/brecha/mapfre-2026-12-22/",
       "titulo": "Acceso a datos de clientes de Mapfre con claves de corredurías",
       "guion": {
-        "gancho": "Tu dinero puede peligrar si un estafador conoce tu seguro.",
+        "gancho": "Te pueden llamar sabiendo qué seguro tienes.",
         "empresa": "Mapfre",
         "como_entraron": "Usaron claves de corredurías para entrar al portal de mediadores.",
         "datos": [
