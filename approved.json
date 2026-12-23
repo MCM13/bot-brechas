@@ -115,8 +115,8 @@
     "titulo": "Robo de datos de clientes de Endesa en su proveedor de firma digital",
     "fecha": "2026-12-23T19:51:48+00:00",
     "mensaje": 69,
-    "estado": "en_cola",
-    "intentos": 0,
+    "estado": "clip_enviado",
+    "intentos": 1,
     "guion": {
       "gancho": "Tu código de verificación podría firmar un contrato en tu nombre.",
       "empresa": "Endesa",
