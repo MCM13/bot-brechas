@@ -72,5 +72,42 @@
         "#ProtecciónDeDatos"
       ]
     }
+  },
+  {
+    "enlace": "https://brechas.es/brecha/nacex-2026-12-22/",
+    "titulo": "Incidente en la web de gestión de envíos de NACEX",
+    "fecha": "2026-12-23T12:32:35+00:00",
+    "mensaje": 55,
+    "estado": "en_cola",
+    "intentos": 0,
+    "guion": {
+      "gancho": "Tu próximo paquete puede ser la excusa de una estafa.",
+      "empresa": "NACEX",
+      "como_entraron": "Un incidente afectó temporalmente a su web de envíos.",
+      "datos": [
+        "Documento de identidad",
+        "Dirección postal",
+        "Teléfono"
+      ],
+      "estado": "sin confirmar",
+      "consejos": [
+        "Desconfía si piden pagar por un paquete.",
+        "No te fíes aunque citen tu dirección.",
+        "Escribe tú la web para comprobar envíos."
+      ],
+      "texto_locucion": "Tu próximo paquete puede ser la excusa de una estafa.\n\nNACEX, empresa de paquetería del grupo Logista, avisó de un incidente. Lo publicó el 22 de diciembre de 2026. Afectó temporalmente a su web de gestión de envíos. Pueden estar afectados el documento de identidad y la dirección postal. También el teléfono. Hablamos de datos de clientes y colaboradores. La empresa dice que contuvo el incidente.\n\nSi te afecta, desconfía si te piden pagar por un paquete. Vale para correos, SMS o llamadas en nombre de NACEX. No te fíes aunque citen tu dirección. Tampoco si te piden confirmar tus datos. Para comprobar un envío, escribe tú la dirección de la web.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+      "textos_pantalla": [
+        "UN PAQUETE PUEDE SER UN CEBO",
+        "TU DIRECCIÓN NO DEMUESTRA NADA",
+        "ANTES DE PAGAR, DESCONFÍA"
+      ],
+      "hashtags": [
+        "#Ciberseguridad",
+        "#NACEX",
+        "#Estafas",
+        "#Phishing",
+        "#ProtegeTusDatos"
+      ]
+    }
   }
 ]
