@@ -97,6 +97,189 @@
         ]
       },
       "estado": "clip_enviado"
+    },
+    {
+      "mensajes": [
+        53
+      ],
+      "enlace": "https://brechas.es/brecha/cecotec-2026-03-18/",
+      "titulo": "Datos de clientes de la antigua tienda online de Cecotec",
+      "guion": {
+        "gancho": "Tu DNI puede acabar en venta tras una compra online.",
+        "empresa": "Cecotec",
+        "como_entraron": "Alguien puso a la venta la base de datos de clientes.",
+        "datos": [
+          "DNI",
+          "Teléfonos",
+          "Dirección postal"
+        ],
+        "estado": "confirmado",
+        "consejos": [
+          "Desconfía de mensajes sobre garantías o devoluciones",
+          "No des datos bancarios por teléfono",
+          "Llama al 017 si necesitas ayuda"
+        ],
+        "texto_locucion": "Tu DNI puede acabar en venta tras una compra online.\n\nPasó con la antigua tienda online de Cecotec, cerrada en 2021. En 2023, INCIBE avisó de que alguien vendía su base de datos. El vendedor decía tener más de un millón de registros. Según la AEPD, accedieron a datos de al menos 933 personas. Pudieron quedar expuestos el DNI, los teléfonos y la dirección postal. Multó a Cecotec con 1.090.000 euros, aunque cabe recurso.\n\nSi compraste en su web antes de 2021, toma nota. Desconfía de mensajes sobre garantías o devoluciones. No des datos bancarios por teléfono. Si necesitas ayuda, llama al 017. Es la línea gratuita de INCIBE.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "textos_pantalla": [
+          "UNA COMPRA ANTIGUA PUEDE TRAER COLA",
+          "DESCONFÍA ANTES DE CONTESTAR",
+          "TUS DATOS BANCARIOS, NO POR TELÉFONO"
+        ],
+        "hashtags": [
+          "#Ciberseguridad",
+          "#ProtecciónDeDatos",
+          "#DNI",
+          "#ComprasOnline",
+          "#Cecotec"
+        ]
+      },
+      "estado": "pendiente"
+    },
+    {
+      "mensajes": [
+        54
+      ],
+      "enlace": "https://brechas.es/brecha/ionos-2026-12-07/",
+      "titulo": "Acceso a credenciales de la plataforma en la nube de IONOS",
+      "guion": {
+        "gancho": "Tu contraseña guardada en la nube podría quedar expuesta.",
+        "empresa": "IONOS",
+        "como_entraron": "Accedieron a parte de su plataforma en la nube.",
+        "datos": [
+          "Credenciales",
+          "Datos de configuración",
+          "Datos de clientes"
+        ],
+        "estado": "sin confirmar",
+        "consejos": [
+          "Revisa tu correo de contacto y spam.",
+          "Cambia las claves que guardaras allí.",
+          "Comprueba si debes notificar la brecha."
+        ],
+        "texto_locucion": "Tu contraseña guardada en la nube podría quedar expuesta.\n\nIONOS, proveedor alemán de alojamiento web y nube, detectó un acceso. Fue en la segunda mitad de noviembre de 2026. Pudieron quedar expuestas credenciales y datos de configuración de parte de la plataforma. En algunos casos, los atacantes también entraron en sistemas de clientes. Está sin confirmar si leyeron o copiaron datos de clientes.\n\nSi tienes servicios en IONOS, toma nota. Revisa el correo de contacto de tu cuenta y el spam. Cambia las claves que guardaras allí. Si alojas datos ajenos, comprueba si debes notificar la brecha. Para pedir ayuda, llama gratis al 017 de INCIBE.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "textos_pantalla": [
+          "TUS CLAVES PODRÍAN QUEDAR EXPUESTAS",
+          "LA NUBE TAMBIÉN PUEDE SUFRIR ACCESOS",
+          "REVISA TAMBIÉN TU CARPETA DE SPAM"
+        ],
+        "hashtags": [
+          "#Ciberseguridad",
+          "#IONOS",
+          "#Contraseñas",
+          "#BrechaDeDatos",
+          "#SeguridadEnLaNube"
+        ]
+      },
+      "estado": "pendiente"
+    },
+    {
+      "mensajes": [
+        55
+      ],
+      "enlace": "https://brechas.es/brecha/nacex-2026-12-22/",
+      "titulo": "Incidente en la web de gestión de envíos de NACEX",
+      "guion": {
+        "gancho": "Tu próximo paquete puede ser la excusa de una estafa.",
+        "empresa": "NACEX",
+        "como_entraron": "Un incidente afectó temporalmente a su web de envíos.",
+        "datos": [
+          "Documento de identidad",
+          "Dirección postal",
+          "Teléfono"
+        ],
+        "estado": "sin confirmar",
+        "consejos": [
+          "Desconfía si piden pagar por un paquete.",
+          "No te fíes aunque citen tu dirección.",
+          "Escribe tú la web para comprobar envíos."
+        ],
+        "texto_locucion": "Tu próximo paquete puede ser la excusa de una estafa.\n\nNACEX, empresa de paquetería del grupo Logista, avisó de un incidente. Lo publicó el 22 de diciembre de 2026. Afectó temporalmente a su web de gestión de envíos. Pueden estar afectados el documento de identidad y la dirección postal. También el teléfono. Hablamos de datos de clientes y colaboradores. La empresa dice que contuvo el incidente.\n\nSi te afecta, desconfía si te piden pagar por un paquete. Vale para correos, SMS o llamadas en nombre de NACEX. No te fíes aunque citen tu dirección. Tampoco si te piden confirmar tus datos. Para comprobar un envío, escribe tú la dirección de la web.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "textos_pantalla": [
+          "UN PAQUETE PUEDE SER UN CEBO",
+          "TU DIRECCIÓN NO DEMUESTRA NADA",
+          "ANTES DE PAGAR, DESCONFÍA"
+        ],
+        "hashtags": [
+          "#Ciberseguridad",
+          "#NACEX",
+          "#Estafas",
+          "#Phishing",
+          "#ProtegeTusDatos"
+        ]
+      },
+      "estado": "pendiente"
+    },
+    {
+      "mensajes": [
+        56
+      ],
+      "enlace": "https://brechas.es/brecha/gofit-2026-12-22/",
+      "titulo": "Acceso a datos personales de clientes de los gimnasios GOfit",
+      "guion": {
+        "gancho": "Tu identidad puede peligrar si envías tu DNI sin comprobar.",
+        "empresa": "GOfit",
+        "como_entraron": "Acceso no autorizado a un sistema con datos de clientes.",
+        "datos": [
+          "Documento de identidad",
+          "Domicilio",
+          "Teléfono móvil"
+        ],
+        "estado": "confirmado",
+        "consejos": [
+          "Desconfía si piden pagos en nombre de GOfit.",
+          "Desconfía si te piden copia del DNI.",
+          "Llama al 017 si necesitas ayuda."
+        ],
+        "texto_locucion": "Tu identidad puede peligrar si envías tu DNI sin comprobar.\n\nGOfit, cadena de gimnasios, detectó un acceso no autorizado. Fue el 19 de diciembre de 2026. Ocurrió en uno de sus sistemas con datos de clientes. Allí se consultaron datos personales. Pudieron exponerse el documento de identidad, domicilio y teléfono móvil. La empresa dice que no le consta un uso indebido.\n\nSi te afecta, desconfía si piden pagos en nombre de GOfit. Desconfía también si te piden una copia del DNI. No te fíes aunque citen tu dirección o tu centro. Si necesitas ayuda, llama al cero diecisiete. Es la línea gratuita de INCIBE.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "textos_pantalla": [
+          "PROTEGE TU DNI",
+          "ANTES DE PAGAR, DESCONFÍA",
+          "CITAR TU DIRECCIÓN NO BASTA"
+        ],
+        "hashtags": [
+          "#Ciberseguridad",
+          "#ProtegeTusDatos",
+          "#GOfit",
+          "#Phishing",
+          "#DNI"
+        ]
+      },
+      "estado": "pendiente"
+    },
+    {
+      "mensajes": [
+        57
+      ],
+      "enlace": "https://brechas.es/brecha/upv-2026-12-22/",
+      "titulo": "Ataque informático a los servicios de la Universitat Politècnica de València",
+      "guion": {
+        "gancho": "Repetir tu contraseña puede poner en riesgo otras cuentas.",
+        "empresa": "Universitat Politècnica de València",
+        "como_entraron": "Hubo un ataque informático; la universidad no dice cómo entraron.",
+        "datos": [
+          "Contraseñas"
+        ],
+        "estado": "sin confirmar",
+        "consejos": [
+          "Cambia la contraseña desde la intranet.",
+          "Cámbiala también donde uses la misma.",
+          "Desconfía de correos que pidan pagos o claves."
+        ],
+        "texto_locucion": "Repetir tu contraseña puede poner en riesgo otras cuentas.\n\nLa Universitat Politècnica de València sufrió un ataque informático. Lo comunicó el 22 de diciembre de 2026. Interrumpió durante unas horas los servidores para iniciar sesión. Eso afectó a la intranet, la web y otros servicios. La universidad no confirma que haya datos afectados. Tampoco dice cómo entraron. Pero sí pide cambiar contraseñas a quienes intentaron entrar antes.\n\nSi intentaste entrar en sus servicios el 22 de diciembre, actúa. Cambia la contraseña desde la intranet. Cámbiala también donde uses la misma. Y desconfía de correos que pidan pagos o claves. Pueden hablar de la matrícula o de tu cuenta. Si necesitas ayuda, llama gratis al 017, de INCIBE.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "textos_pantalla": [
+          "CONTRASEÑA REPETIDA, MÁS RIESGO",
+          "UNA CLAVE PARA CADA SITIO",
+          "¿TE PIDEN CLAVES? DESCONFÍA"
+        ],
+        "hashtags": [
+          "#Ciberseguridad",
+          "#Contraseñas",
+          "#UPV",
+          "#SeguridadDigital",
+          "#Phishing"
+        ]
+      },
+      "estado": "pendiente"
     }
   ]
 }
