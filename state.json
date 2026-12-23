@@ -1,6 +1,6 @@
 {
-  "offset": 501363660,
-  "ultima_actividad": 1797974158,
+  "offset": 501363661,
+  "ultima_actividad": 1798014080,
   "guiones": [
     {
       "mensajes": [
@@ -61,7 +61,9 @@
     },
     {
       "mensajes": [
-        38
+        38,
+        39,
+        40
       ],
       "enlace": "https://brechas.es/brecha/mapfre-2026-12-22/",
       "titulo": "Acceso a datos de clientes de Mapfre con claves de corredurías",
@@ -80,7 +82,7 @@
           "Cuelga y llama tú a Mapfre o mediador",
           "Si necesitas ayuda, llama al 017"
         ],
-        "texto_locucion": "Tu dinero puede peligrar si un estafador conoce tu seguro.\n\nAlguien usó claves de varias corredurías para acceder a datos de clientes. Entró en el portal de mediadores de Mapfre. Pudieron quedar expuestos el DNI, nombre y apellidos. También datos de las pólizas, como coberturas y riesgos asegurados. El aviso no dice cuántos afectados hay ni cuándo ocurrió. Mapfre dice que no le consta ningún uso fraudulento.\n\nSi te afecta, desconfía si piden pagos citando tu seguro. Haz lo mismo si piden un cambio de cuenta. Cuelga y llama tú a Mapfre o a tu mediador. Si necesitas ayuda, llama al 017, la línea gratuita de INCIBE.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "texto_locucion": "Te pueden llamar sabiendo qué seguro tienes. Y no es Mapfre. Alguien usó las claves de varias corredurías para entrar en el portal de mediadores de Mapfre y ver datos de clientes: nombre, DNI y detalles de las pólizas, como coberturas y riesgos asegurados. Según Mapfre, no salieron contraseñas ni datos bancarios, y no le consta ningún uso fraudulento. Pero con esos datos, una estafa suena muy creíble. Si te piden un pago o un cambio de cuenta citando tu póliza, cuelga y llama tú a Mapfre o a tu mediador. ¿Dudas? Llama gratis al 017, de INCIBE. Sígueme para enterarte de cada brecha en España. Esto es Brechazo.",
         "textos_pantalla": [
           "UN DATO REAL PUEDE SER ANZUELO",
           "ANTES DE PAGAR, DESCONFÍA",
