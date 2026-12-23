@@ -14,6 +14,11 @@ def split_sentences(text):
     return [part for part in re.split(r"(?<=[.!?…])\s+", text.strip()) if part]
 
 
+def first_sentence(text):
+    """Primera frase de la locución. El punto de «1.200» no la corta, porque no lleva un espacio detrás."""
+    return " ".join(split_sentences(paragraphs(text)[0])[0].split())
+
+
 def split_scenes(text):
     """Divide la locución en los textos de las 4 escenas: gancho, qué ha pasado, qué hacer y cierre."""
     parts = paragraphs(text)

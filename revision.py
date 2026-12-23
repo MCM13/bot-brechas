@@ -14,6 +14,7 @@ BASE_DIR = Path(__file__).resolve().parent
 STATE_FILE = BASE_DIR / "state.json"  # offset de getUpdates y guiones enviados
 APPROVED_FILE = BASE_DIR / "approved.json"  # cola de guiones para montar el clip
 MAX_RECORDS = 200  # guiones que se recuerdan en state.json
+MAX_HOOK_WORDS = 14  # con más, el gancho se avisa como muy largo para la pantalla
 BUTTONS = {
     "inline_keyboard": [
         [{"text": "✅ Hacer clip", "callback_data": "ok"}],
@@ -181,7 +182,8 @@ def handle_reply(token, chat_id, state, message):
         return
 
     item = approved_item(record)
-    record["guion"] = {**record["guion"], "texto_locucion": guion.with_closing(text)}
+    hook = montaje.first_sentence(text)
+    record["guion"] = {**record["guion"], "gancho": hook, "texto_locucion": guion.with_closing(text)}
     record["mensajes"].append(message["message_id"])
     if item and item["estado"] == "en_cola":
         approve(record)
@@ -189,12 +191,36 @@ def handle_reply(token, chat_id, state, message):
     else:
         record["estado"] = "pendiente"
         confirmation = "✏️ Guardado como locución final. Pulsa ✅ para ponerlo en cola."
-    confirmation += (
-        "\n\nCambia la voz y los subtítulos. El gancho, los datos y los consejos que se ven en "
-        "pantalla siguen siendo los del guion original."
-    )
+    confirmation += f"\n\n🖥️ Gancho en pantalla: «{hook}»"
+    count = len(hook.split())
+    if count > MAX_HOOK_WORDS:
+        confirmation += (
+            f"\n\n⚠️ Tiene {count} palabras: es muy largo para la pantalla (mejor {MAX_HOOK_WORDS} como "
+            "máximo). Lo uso igualmente, con la letra más pequeña."
+        )
+    confirmation += "\n\nLos datos y los consejos que se ven en pantalla siguen siendo los del guion original."
     record["mensajes"].append(reply(confirmation, BUTTONS))
     log.info("Locución sustituida por tu texto: %s", record["titulo"])
+
+
+def align_hooks(state):
+    """Pone el gancho de la voz en los guiones con texto tuyo que se guardaron antes de este cambio."""
+    for record in state["guiones"]:
+        # Solo hay más de un mensaje si has respondido con tu propia locución.
+        if "guion" not in record or len(record["mensajes"]) < 2 or record["estado"] not in ("pendiente", "aprobado"):
+            continue
+        hook = montaje.first_sentence(record["guion"]["texto_locucion"])
+        if record["guion"]["gancho"] == hook:
+            continue
+        updated = {**record["guion"], "gancho": hook}
+        approved = load_approved()
+        for item in approved:
+            if item["enlace"] == record["enlace"] and item.get("guion") == record["guion"]:
+                item["guion"] = updated
+                save_json(APPROVED_FILE, approved)
+        record["guion"] = updated
+        save_json(STATE_FILE, state)
+        log.info("Gancho en pantalla igualado a tu locución: %s", record["titulo"])
 
 
 def is_mine(update, chat_id):
@@ -211,6 +237,7 @@ def is_mine(update, chat_id):
 def process_updates(token, chat_id, budget):
     """Procesa las pulsaciones y respuestas pendientes. Devuelve False si alguna falla."""
     state = load_state()
+    align_hooks(state)
     # Tras una semana sin actividad, Telegram puede reiniciar la numeración.
     offset = state["offset"] if time.time() - state["ultima_actividad"] < 6 * 24 * 3600 else 0
     updates = telegram_api.call(
