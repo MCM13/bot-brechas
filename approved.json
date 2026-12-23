@@ -109,5 +109,42 @@
         "#ProtegeTusDatos"
       ]
     }
+  },
+  {
+    "enlace": "https://brechas.es/brecha/endesa-2026-12-23/",
+    "titulo": "Robo de datos de clientes de Endesa en su proveedor de firma digital",
+    "fecha": "2026-12-23T19:51:48+00:00",
+    "mensaje": 69,
+    "estado": "en_cola",
+    "intentos": 0,
+    "guion": {
+      "gancho": "Tu código de verificación podría firmar un contrato en tu nombre.",
+      "empresa": "Endesa",
+      "como_entraron": "Un ataque a su proveedor de firma digital.",
+      "datos": [
+        "Número de DNI",
+        "Teléfono",
+        "Correo electrónico"
+      ],
+      "estado": "confirmado",
+      "consejos": [
+        "Desconfía de avisos sobre facturas o contratos",
+        "No des códigos de verificación",
+        "Si necesitas ayuda, llama al 017"
+      ],
+      "texto_locucion": "Tu código de verificación podría firmar un contrato en tu nombre.\n\nUn ataque a un proveedor de firma digital afectó a Endesa. Permitió extraer datos de clientes de Endesa Energía y Energía XXI. Ese sistema servía para firmar contratos por correo y SMS. Pudieron quedar expuestos el número de DNI, el teléfono y el correo. Endesa excluye los datos bancarios. Dice que no le consta un uso fraudulento.\n\nSi te afecta, desconfía de avisos sobre facturas pendientes o cambios de contrato. Hazlo aunque quien te contacte sepa tu DNI. No des códigos de verificación. Si necesitas ayuda, llama al cero diecisiete, la línea gratuita de INCIBE.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+      "textos_pantalla": [
+        "TU CÓDIGO PUEDE VALER UNA FIRMA",
+        "SABER TU DNI NO BASTA",
+        "NO DES CÓDIGOS DE VERIFICACIÓN"
+      ],
+      "hashtags": [
+        "#Ciberseguridad",
+        "#Endesa",
+        "#ProtecciónDeDatos",
+        "#FirmaDigital",
+        "#Fraude"
+      ]
+    }
   }
 ]

@@ -1,6 +1,6 @@
 {
-  "offset": 501363667,
-  "ultima_actividad": 1798029156,
+  "offset": 501363670,
+  "ultima_actividad": 1798055509,
   "guiones": [
     {
       "mensajes": [
@@ -390,7 +390,7 @@
           "#Fraude"
         ]
       },
-      "estado": "pendiente"
+      "estado": "aprobado"
     },
     {
       "mensajes": [
