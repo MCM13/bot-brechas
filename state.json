@@ -280,6 +280,154 @@
         ]
       },
       "estado": "pendiente"
+    },
+    {
+      "mensajes": [
+        67
+      ],
+      "enlace": "https://brechas.es/brecha/ucjc-2026-12-23/",
+      "titulo": "Intrusión en un servidor de gestión de la Universidad Camilo José Cela",
+      "guion": {
+        "gancho": "Tu contraseña repetida puede poner en riesgo tus otras cuentas.",
+        "empresa": "Universidad Camilo José Cela",
+        "como_entraron": "Aprovecharon una vulnerabilidad de un programa de Microsoft en un servidor.",
+        "datos": [
+          "Contraseñas",
+          "DNI",
+          "Seguridad Social"
+        ],
+        "estado": "sin confirmar",
+        "consejos": [
+          "Cambia tu contraseña de la universidad.",
+          "Cámbiala en otras webs donde la repitas.",
+          "Desconfía de mensajes sobre becas, prácticas o pagos."
+        ],
+        "texto_locucion": "Tu contraseña repetida puede poner en riesgo tus otras cuentas.\n\nAlguien entró sin permiso en un servidor. Era de la Universidad Camilo José Cela. Aprovechó un fallo en un programa de Microsoft. Pudieron quedar expuestas contraseñas y DNI. También números de la Seguridad Social de estudiantes. No hay pruebas de que se extrajera información. Pero la universidad no lo descarta. La universidad avisó por correo el 23 de diciembre.\n\nSi te afecta, cambia tu contraseña de la universidad. Cámbiala también en otras webs donde la repitas. Y desconfía de mensajes sobre becas, prácticas o pagos. Aunque incluyan datos tuyos reales, no te fíes.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "textos_pantalla": [
+          "UNA WEB, UNA CONTRASEÑA",
+          "SI LA REPITES, CÁMBIALA",
+          "DATOS REALES NO GARANTIZAN NADA"
+        ],
+        "hashtags": [
+          "#Ciberseguridad",
+          "#Contraseñas",
+          "#BrechaDeDatos",
+          "#Privacidad",
+          "#SeguridadDigital"
+        ]
+      },
+      "estado": "pendiente"
+    },
+    {
+      "mensajes": [
+        68
+      ],
+      "enlace": "https://brechas.es/brecha/druni-2026-12-23/",
+      "titulo": "Descarga de un listado de clientes de la tienda en línea de Druni",
+      "guion": {
+        "gancho": "Tu dirección puede servir para colarte un falso aviso de entrega.",
+        "empresa": "Druni",
+        "como_entraron": "Alguien entró en el panel de administración de su tienda online.",
+        "datos": [
+          "NIF",
+          "Direcciones",
+          "Fecha de nacimiento"
+        ],
+        "estado": "confirmado",
+        "consejos": [
+          "Desconfía de sorteos o entregas de Druni.",
+          "No des datos bancarios ni pagues desde enlaces.",
+          "Si necesitas ayuda, llama al 017."
+        ],
+        "texto_locucion": "Tu dirección puede servir para colarte un falso aviso de entrega.\n\nAlguien entró en el panel de la tienda online de Druni. Descargó un listado de cuentas de clientes. La empresa lo detectó el 8 de diciembre de 2026. Pudieron quedar expuestos el NIF y las direcciones, si se habían facilitado. También la fecha de nacimiento, entre otros datos. Druni excluye contraseñas, datos bancarios y pedidos.\n\nSi te afecta, desconfía de sorteos, regalos o entregas en nombre de Druni. Desconfía aunque citen tu dirección o tu fecha de nacimiento. No des datos bancarios ni pagues desde un enlace. Si necesitas ayuda, llama al 017, la línea gratuita de INCIBE.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "textos_pantalla": [
+          "UN DATO REAL NO GARANTIZA NADA",
+          "QUE CITEN TU DIRECCIÓN NO BASTA",
+          "ANTES DE PAGAR, DESCONFÍA DEL ENLACE"
+        ],
+        "hashtags": [
+          "#Ciberseguridad",
+          "#Druni",
+          "#BrechaDeDatos",
+          "#Phishing",
+          "#ProtegeTusDatos"
+        ]
+      },
+      "estado": "pendiente"
+    },
+    {
+      "mensajes": [
+        69
+      ],
+      "enlace": "https://brechas.es/brecha/endesa-2026-12-23/",
+      "titulo": "Robo de datos de clientes de Endesa en su proveedor de firma digital",
+      "guion": {
+        "gancho": "Tu código de verificación podría firmar un contrato en tu nombre.",
+        "empresa": "Endesa",
+        "como_entraron": "Un ataque a su proveedor de firma digital.",
+        "datos": [
+          "Número de DNI",
+          "Teléfono",
+          "Correo electrónico"
+        ],
+        "estado": "confirmado",
+        "consejos": [
+          "Desconfía de avisos sobre facturas o contratos",
+          "No des códigos de verificación",
+          "Si necesitas ayuda, llama al 017"
+        ],
+        "texto_locucion": "Tu código de verificación podría firmar un contrato en tu nombre.\n\nUn ataque a un proveedor de firma digital afectó a Endesa. Permitió extraer datos de clientes de Endesa Energía y Energía XXI. Ese sistema servía para firmar contratos por correo y SMS. Pudieron quedar expuestos el número de DNI, el teléfono y el correo. Endesa excluye los datos bancarios. Dice que no le consta un uso fraudulento.\n\nSi te afecta, desconfía de avisos sobre facturas pendientes o cambios de contrato. Hazlo aunque quien te contacte sepa tu DNI. No des códigos de verificación. Si necesitas ayuda, llama al cero diecisiete, la línea gratuita de INCIBE.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "textos_pantalla": [
+          "TU CÓDIGO PUEDE VALER UNA FIRMA",
+          "SABER TU DNI NO BASTA",
+          "NO DES CÓDIGOS DE VERIFICACIÓN"
+        ],
+        "hashtags": [
+          "#Ciberseguridad",
+          "#Endesa",
+          "#ProtecciónDeDatos",
+          "#FirmaDigital",
+          "#Fraude"
+        ]
+      },
+      "estado": "pendiente"
+    },
+    {
+      "mensajes": [
+        70
+      ],
+      "enlace": "https://brechas.es/brecha/heymondo-2026-12-23/",
+      "titulo": "Descarga de informes con datos de clientes del seguro de viaje Heymondo",
+      "guion": {
+        "gancho": "Tu DNI en un mensaje no demuestra que sea auténtico.",
+        "empresa": "Heymondo",
+        "como_entraron": "Alguien entró sin autorización en unos informes y los descargó.",
+        "datos": [
+          "DNI o pasaporte",
+          "Nombre y apellidos",
+          "Correo electrónico"
+        ],
+        "estado": "sin confirmar",
+        "consejos": [
+          "Desconfía de mensajes que pidan un pago.",
+          "Desconfía si piden copia del documento.",
+          "Escribe tú a Heymondo: app o web."
+        ],
+        "texto_locucion": "Tu DNI en un mensaje no demuestra que sea auténtico.\n\nHeymondo, un seguro de viaje, avisó de un acceso no autorizado. Alguien entró en unos informes con datos de clientes y los descargó. Pudieron quedar expuestos el DNI o pasaporte. También el nombre, los apellidos y el correo electrónico. La empresa sigue investigando el alcance. Dice que no le consta difusión ni fraude.\n\nSi eres cliente, desconfía de mensajes que pidan un pago. Pueden hablar de tu póliza, un reembolso o un viaje. Desconfía también si te piden una copia del documento. No te fíes aunque citen su número. Si tienes dudas, escribe tú a Heymondo. Hazlo desde su aplicación o su web.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "textos_pantalla": [
+          "UN DATO REAL NO BASTA",
+          "ANTES DE PAGAR, DESCONFÍA",
+          "MEJOR ESCRIBE TÚ"
+        ],
+        "hashtags": [
+          "#Ciberseguridad",
+          "#Heymondo",
+          "#ProtecciónDeDatos",
+          "#SeguroDeViaje",
+          "#Phishing"
+        ]
+      },
+      "estado": "pendiente"
     }
   ]
 }
