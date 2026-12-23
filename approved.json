@@ -41,8 +41,8 @@
     "titulo": "Acceso a datos de clientes de Mapfre con claves de corredurías",
     "fecha": "2026-12-23T08:31:22+00:00",
     "mensaje": 38,
-    "estado": "en_cola",
-    "intentos": 0,
+    "estado": "clip_enviado",
+    "intentos": 1,
     "guion": {
       "gancho": "Te pueden llamar sabiendo qué seguro tienes.",
       "empresa": "Mapfre",
