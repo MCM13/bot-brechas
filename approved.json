@@ -78,8 +78,8 @@
     "titulo": "Incidente en la web de gestión de envíos de NACEX",
     "fecha": "2026-12-23T12:32:35+00:00",
     "mensaje": 55,
-    "estado": "en_cola",
-    "intentos": 0,
+    "estado": "clip_enviado",
+    "intentos": 1,
     "guion": {
       "gancho": "Tu próximo paquete puede ser la excusa de una estafa.",
       "empresa": "NACEX",
