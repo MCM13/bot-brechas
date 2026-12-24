@@ -684,6 +684,43 @@
         ]
       },
       "estado": "pendiente"
+    },
+    {
+      "mensajes": [
+        104
+      ],
+      "enlace": "https://brechas.es/brecha/destinia-2026-11-18/",
+      "titulo": "Robo de datos de tarjetas de clientes de la agencia de viajes Destinia",
+      "guion": {
+        "gancho": "Tu tarjeta cifrada puede quedar expuesta si comprometen la clave.",
+        "empresa": "Destinia",
+        "como_entraron": "Hubo un acceso no autorizado a sus servidores y base de datos.",
+        "datos": [
+          "Números de tarjeta",
+          "Código CVV",
+          "Caducidad"
+        ],
+        "estado": "sin confirmar",
+        "consejos": [
+          "Pide a tu banco anular la tarjeta",
+          "Revisa los cargos, también los pequeños",
+          "No des la tarjeta a quien llame"
+        ],
+        "texto_locucion": "Tu tarjeta cifrada puede quedar expuesta si comprometen la clave.\n\nEs lo que pasó en la agencia de viajes Destinia. El 19 de octubre de 2026 detectó un acceso no autorizado. Confirma que se extrajo información. La clave de cifrado también quedó comprometida. Pudieron quedar expuestos números de tarjeta. Según el registro, quizá también el código CVV y la caducidad.\n\nSi has pagado con tarjeta en Destinia, haz esto. Pide a tu banco que la anule y te dé otra. Revisa los cargos, también los pequeños. Reclama enseguida los que no reconozcas. No des sus datos a quien llame para cancelar un cargo. Si necesitas ayuda, llama gratis al 017, de INCIBE.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "textos_pantalla": [
+          "CIFRADO NO SIEMPRE SIGNIFICA A SALVO",
+          "UN CARGO PEQUEÑO TAMBIÉN IMPORTA",
+          "DESCONFÍA SI LLAMAN PARA CANCELAR CARGOS"
+        ],
+        "hashtags": [
+          "#Ciberseguridad",
+          "#TarjetaBancaria",
+          "#BrechaDeDatos",
+          "#Destinia",
+          "#SeguridadDigital"
+        ]
+      },
+      "estado": "pendiente"
     }
   ]
 }
