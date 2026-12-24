@@ -152,8 +152,8 @@
     "titulo": "Descarga de un listado de clientes de la tienda en línea de Druni",
     "fecha": "2026-12-24T14:20:00+00:00",
     "mensaje": 68,
-    "estado": "en_cola",
-    "intentos": 0,
+    "estado": "clip_enviado",
+    "intentos": 1,
     "guion": {
       "gancho": "Tu dirección puede servir para colarte un falso aviso de entrega.",
       "empresa": "Druni",
