@@ -146,5 +146,42 @@
         "#Fraude"
       ]
     }
+  },
+  {
+    "enlace": "https://brechas.es/brecha/druni-2026-12-23/",
+    "titulo": "Descarga de un listado de clientes de la tienda en línea de Druni",
+    "fecha": "2026-12-24T14:20:00+00:00",
+    "mensaje": 68,
+    "estado": "en_cola",
+    "intentos": 0,
+    "guion": {
+      "gancho": "Tu dirección puede servir para colarte un falso aviso de entrega.",
+      "empresa": "Druni",
+      "como_entraron": "Alguien entró en el panel de administración de su tienda online.",
+      "datos": [
+        "NIF",
+        "Direcciones",
+        "Fecha de nacimiento"
+      ],
+      "estado": "confirmado",
+      "consejos": [
+        "Desconfía de sorteos o entregas de Druni.",
+        "No des datos bancarios ni pagues desde enlaces.",
+        "Si necesitas ayuda, llama al 017."
+      ],
+      "texto_locucion": "Tu dirección puede servir para colarte un falso aviso de entrega.\n\nAlguien entró en el panel de la tienda online de Druni. Descargó un listado de cuentas de clientes. La empresa lo detectó el 8 de diciembre de 2026. Pudieron quedar expuestos el NIF y las direcciones, si se habían facilitado. También la fecha de nacimiento, entre otros datos. Druni excluye contraseñas, datos bancarios y pedidos.\n\nSi te afecta, desconfía de sorteos, regalos o entregas en nombre de Druni. Desconfía aunque citen tu dirección o tu fecha de nacimiento. No des datos bancarios ni pagues desde un enlace. Si necesitas ayuda, llama al 017, la línea gratuita de INCIBE.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+      "textos_pantalla": [
+        "UN DATO REAL NO GARANTIZA NADA",
+        "QUE CITEN TU DIRECCIÓN NO BASTA",
+        "ANTES DE PAGAR, DESCONFÍA DEL ENLACE"
+      ],
+      "hashtags": [
+        "#Ciberseguridad",
+        "#Druni",
+        "#BrechaDeDatos",
+        "#Phishing",
+        "#ProtegeTusDatos"
+      ]
+    }
   }
 ]

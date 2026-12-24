@@ -1,6 +1,6 @@
 {
-  "offset": 501363670,
-  "ultima_actividad": 1798055509,
+  "offset": 501363671,
+  "ultima_actividad": 1798122000,
   "guiones": [
     {
       "mensajes": [
@@ -353,7 +353,7 @@
           "#ProtegeTusDatos"
         ]
       },
-      "estado": "pendiente"
+      "estado": "aprobado"
     },
     {
       "mensajes": [
@@ -498,6 +498,189 @@
           "#BrechaDeDatos",
           "#ProtecciónDeDatos",
           "#Visiotech"
+        ]
+      },
+      "estado": "pendiente"
+    },
+    {
+      "mensajes": [
+        89
+      ],
+      "enlace": "https://brechas.es/brecha/wizzair-2026-12-11/",
+      "titulo": "Acceso a correos y contraseñas protegidas de cuentas de Wizz Air",
+      "guion": {
+        "gancho": "Repetir tu contraseña puede poner en riesgo tus otras cuentas.",
+        "empresa": "Wizz Air",
+        "como_entraron": "Alguien accedió a datos de cuentas; no han explicado cómo.",
+        "datos": [
+          "Correo electrónico",
+          "Contraseñas protegidas"
+        ],
+        "estado": "confirmado",
+        "consejos": [
+          "Cambia tu contraseña de Wizz Air.",
+          "Cámbiala también donde uses la misma.",
+          "Desconfía de mensajes en nombre de Wizz Air."
+        ],
+        "texto_locucion": "Repetir tu contraseña puede poner en riesgo tus otras cuentas.\n\nEl 10 de diciembre de 2026, Wizz Air detectó un acceso. Alguien había accedido a datos de cuentas de clientes de su web. Pudieron quedar expuestos el correo electrónico y las contraseñas protegidas. Esas contraseñas estaban en forma de hash. Eso no permite leerlas directamente. La aerolínea excluye las tarjetas bancarias. No ha dicho cuántas cuentas son ni cómo entraron.\n\nSi te afecta, cambia tu contraseña de Wizz Air. Cámbiala también en cualquier cuenta donde uses la misma. Y desconfía de correos, llamadas o SMS en nombre de Wizz Air. La aerolínea nunca pide contraseñas ni datos de pago.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "textos_pantalla": [
+          "REPETIR CONTRASEÑA TIENE SU RIESGO",
+          "¿USAS LA MISMA EN OTRAS CUENTAS?",
+          "DESCONFÍA SI PIDEN TU CONTRASEÑA"
+        ],
+        "hashtags": [
+          "#Ciberseguridad",
+          "#Contraseñas",
+          "#WizzAir",
+          "#BrechaDeDatos",
+          "#SeguridadDigital"
+        ]
+      },
+      "estado": "pendiente"
+    },
+    {
+      "mensajes": [
+        90
+      ],
+      "enlace": "https://brechas.es/brecha/deichmann-2026-11-24/",
+      "titulo": "Acceso a facturas y datos de compras de clientes de Deichmann",
+      "guion": {
+        "gancho": "Tus compras por internet pueden servir para intentar engañarte.",
+        "empresa": "Deichmann",
+        "como_entraron": "Personas no autorizadas accedieron a datos de clientes de la tienda online.",
+        "datos": [
+          "Facturas",
+          "Direcciones",
+          "Teléfono"
+        ],
+        "estado": "confirmado",
+        "consejos": [
+          "Desconfía si citan tu pedido o piden pagos.",
+          "Entra tú en tu cuenta, sin enlaces.",
+          "Si necesitas ayuda, llama al 017."
+        ],
+        "texto_locucion": "Tus compras por internet pueden servir para intentar engañarte.\n\nDeichmann avisa de un acceso no autorizado a datos de clientes online. Lo publicó el 24 de noviembre de 2026. Pudieron quedar expuestos facturas, direcciones y teléfonos. La empresa excluye las contraseñas y los números de tarjeta. No ve indicios de que se hayan usado los datos.\n\nSi te afecta, desconfía de mensajes en nombre de Deichmann. Especialmente si citan un pedido real o piden un pago. La empresa aclara que sus datos bancarios no han cambiado. Para ver tus facturas, entra tú en tu cuenta. No uses enlaces que hayas recibido. Si necesitas ayuda, llama gratis al 017 de INCIBE.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "textos_pantalla": [
+          "UN PEDIDO REAL PUEDE SER CEBO",
+          "QUE CITEN TU COMPRA NO BASTA",
+          "ENTRA TÚ, SIN ENLACES"
+        ],
+        "hashtags": [
+          "#Ciberseguridad",
+          "#Deichmann",
+          "#ComprasOnline",
+          "#FraudeOnline",
+          "#ProtegeTusDatos"
+        ]
+      },
+      "estado": "pendiente"
+    },
+    {
+      "mensajes": [
+        91
+      ],
+      "enlace": "https://brechas.es/brecha/somenergia-2026-12-24/",
+      "titulo": "Acceso a datos de socios y clientes de la cooperativa Som Energia",
+      "guion": {
+        "gancho": "Tu NIF en un correo no garantiza que sea auténtico.",
+        "empresa": "Som Energia",
+        "como_entraron": "Hubo un acceso no autorizado a datos. No explican cómo.",
+        "datos": [
+          "NIF",
+          "Correo",
+          "Nombre y apellidos"
+        ],
+        "estado": "sin confirmar",
+        "consejos": [
+          "Desconfía si piden pagos o datos bancarios.",
+          "No abras los enlaces de esos mensajes.",
+          "Llama tú al 900 103 605."
+        ],
+        "texto_locucion": "Tu NIF en un correo no garantiza que sea auténtico.\n\nLa cooperativa eléctrica Som Energia avisó de un acceso no autorizado. Afectó a datos de socios y clientes. Pudieron quedar expuestos el NIF, el correo y nombre y apellidos. La empresa no explica cómo ocurrió ni cuántas personas están afectadas. Dice que ya ha resuelto la brecha.\n\nSi te afecta, desconfía de mensajes en nombre de Som Energia. Sobre todo si piden pagos o datos bancarios. También si piden cambios en tu contrato. Desconfía aunque sepan tu NIF o número de socio. No abras los enlaces de esos mensajes. Para comprobarlo, llama tú al 900 103 605.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "textos_pantalla": [
+          "QUE SEPAN TU NIF NO BASTA",
+          "¿PIDEN UN PAGO? DESCONFÍA",
+          "NO ABRAS SUS ENLACES"
+        ],
+        "hashtags": [
+          "#Ciberseguridad",
+          "#BrechaDeDatos",
+          "#Phishing",
+          "#SomEnergia",
+          "#ProtegeTusDatos"
+        ]
+      },
+      "estado": "pendiente"
+    },
+    {
+      "mensajes": [
+        92
+      ],
+      "enlace": "https://brechas.es/brecha/mancomunidadcentrosur-2025-12-02/",
+      "titulo": "Ransomware en la Mancomunidad Centro Sur de Fuerteventura",
+      "guion": {
+        "gancho": "Tus trámites o ayudas pueden servir de cebo para pedirte dinero.",
+        "empresa": "Mancomunidad Centro Sur de Fuerteventura",
+        "como_entraron": "Un ransomware cifró su información; no se detalla cómo entró.",
+        "datos": [
+          "Datos sensibles",
+          "Datos económicos",
+          "Datos identificativos"
+        ],
+        "estado": "sin confirmar",
+        "consejos": [
+          "Pregunta por escrito si copiaron tus datos",
+          "Desconfía de mensajes que pidan pagos o datos",
+          "Llama al 017 si necesitas ayuda"
+        ],
+        "texto_locucion": "Tus trámites o ayudas pueden servir de cebo para pedirte dinero.\n\nLa Mancomunidad Centro Sur de Fuerteventura sufrió un ransomware. Lo detectó el 14 de noviembre de 2025. El ataque cifró su información. Según la entidad, pudieron quedar expuestos datos especialmente sensibles. También datos económicos e identificativos. Cuando avisó, no sabía si los atacantes se los llevaron.\n\nSi has usado sus servicios, toma nota. Pregunta por escrito si tus datos estaban en los sistemas cifrados. Pregunta también si se copiaron. Desconfía de mensajes que citen tus trámites o ayudas. No te fíes si además piden pagos o más datos. Y si necesitas ayuda, llama al 017. Es la línea gratuita de INCIBE.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "textos_pantalla": [
+          "TU TRÁMITE PUEDE SER EL CEBO",
+          "¿PIDEN PAGOS O DATOS? DESCONFÍA",
+          "PREGUNTA SIEMPRE POR ESCRITO"
+        ],
+        "hashtags": [
+          "#Ciberseguridad",
+          "#Ransomware",
+          "#ProtecciónDeDatos",
+          "#Fuerteventura",
+          "#Estafas"
+        ]
+      },
+      "estado": "pendiente"
+    },
+    {
+      "mensajes": [
+        93
+      ],
+      "enlace": "https://brechas.es/brecha/bluesea-2026-12-24/",
+      "titulo": "Acceso a las reservas de Blue Sea Hotels a través de Neobookings",
+      "guion": {
+        "gancho": "Tu reserva de hotel puede usarse como anzuelo para estafarte.",
+        "empresa": "Blue Sea Hotels",
+        "como_entraron": "Accedieron sin permiso a Neobookings, su proveedor de reservas.",
+        "datos": [
+          "DNI o pasaporte",
+          "Datos de reserva"
+        ],
+        "estado": "sin confirmar",
+        "consejos": [
+          "Desconfía si citan tu reserva y piden pagar.",
+          "Contacta con el hotel por tu cuenta.",
+          "Si diste el DNI, vigila nuevos contratos."
+        ],
+        "texto_locucion": "Tu reserva de hotel puede usarse como anzuelo para estafarte.\n\nBlue Sea Hotels usa Neobookings para las reservas de su web. Según el aviso, alguien accedió sin autorización a ese proveedor. Pudo quedar expuesto el DNI o pasaporte, solo en algunas reservas. También pudieron exponerse datos personales básicos de la reserva. El alcance todavía está sin confirmar.\n\nSi te afecta, toma nota. Desconfía de mensajes o llamadas que citen tu reserva. Sobre todo si piden confirmarla, pagar o dar tu tarjeta. No uses sus enlaces. Contacta con el hotel por tu cuenta. Si diste tu DNI, vigila contratos o altas a tu nombre.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "textos_pantalla": [
+          "TU RESERVA PUEDE SER UN ANZUELO",
+          "NO USES SUS ENLACES",
+          "CONTACTA TÚ CON EL HOTEL"
+        ],
+        "hashtags": [
+          "#Ciberseguridad",
+          "#BrechaDeDatos",
+          "#Hoteles",
+          "#Estafas",
+          "#Viajes"
         ]
       },
       "estado": "pendiente"
