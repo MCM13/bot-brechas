@@ -428,6 +428,79 @@
         ]
       },
       "estado": "pendiente"
+    },
+    {
+      "mensajes": [
+        77
+      ],
+      "enlace": "https://brechas.es/brecha/finutive-2026-11-13/",
+      "titulo": "Acceso a documentos de clientes de la gestoría en línea Finutive",
+      "guion": {
+        "gancho": "Tu certificado digital permite hacer trámites y firmar en tu nombre.",
+        "empresa": "Finutive",
+        "como_entraron": "Alguien entró sin autorización en una antigua plataforma ya sin uso.",
+        "datos": [
+          "Certificados digitales",
+          "Documentos de clientes"
+        ],
+        "estado": "sin confirmar",
+        "consejos": [
+          "Si Finutive lo tenía, anula tu certificado.",
+          "Revisa trámites en Hacienda y Seguridad Social.",
+          "Consulta si te toca notificar la brecha."
+        ],
+        "texto_locucion": "Tu certificado digital permite hacer trámites y firmar en tu nombre.\n\nEn la gestoría en línea Finutive, alguien entró sin autorización. Fue en una antigua plataforma de documentos que ya no usaban. Ocurrió entre la noche del ocho y el nueve de noviembre. Pudieron quedar expuestos certificados digitales y otros documentos de clientes. Los certificados son de la FNMT. Según Finutive, no se accedió a la base de clientes.\n\nSi Finutive tenía tu certificado, anúlalo en la FNMT. Hazlo en su sede electrónica y pide otro. Revisa si hay trámites desconocidos en Hacienda y Seguridad Social. Si había datos de tus clientes o empleados, falta algo. Consulta si te toca notificar la brecha.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "textos_pantalla": [
+          "TU CERTIFICADO PUEDE FIRMAR POR TI",
+          "LO ANTIGUO TAMBIÉN PUEDE EXPONERTE",
+          "REVISA LOS TRÁMITES A TU NOMBRE"
+        ],
+        "hashtags": [
+          "#Ciberseguridad",
+          "#CertificadoDigital",
+          "#BrechaDeDatos",
+          "#Gestoría",
+          "#ProtecciónDeDatos"
+        ]
+      },
+      "estado": "pendiente"
+    },
+    {
+      "mensajes": [
+        78
+      ],
+      "enlace": "https://brechas.es/brecha/visiotech-2026-12-23/",
+      "titulo": "Descarga de datos de clientes del mayorista de videovigilancia Visiotech",
+      "guion": {
+        "gancho": "Repetir tu contraseña puede poner en riesgo tus otras cuentas.",
+        "empresa": "Visiotech",
+        "como_entraron": "Alguien entró sin autorización en sus sistemas y descargó datos.",
+        "datos": [
+          "Contraseñas",
+          "Cuentas bancarias",
+          "DNI o NIF"
+        ],
+        "estado": "sin confirmar",
+        "consejos": [
+          "Cambia tu contraseña, también donde la repitas.",
+          "Revisa los cargos de tu cuenta.",
+          "Comprueba por teléfono facturas y cambios de cuenta."
+        ],
+        "texto_locucion": "Repetir tu contraseña puede poner en riesgo tus otras cuentas.\n\nVisiotech, mayorista de videovigilancia, detectó un acceso no autorizado a sus sistemas. Lo supo el 20 de diciembre de 2026. Alguien descargó información y datos personales. Según el servicio contratado, pueden estar afectados varios datos. Entre ellos, contraseñas, cuentas bancarias y DNI o NIF. La empresa sigue investigando y no le consta uso fraudulento.\n\nSi eres cliente, cambia tu contraseña de Visiotech. Cámbiala también en cualquier web donde la repitas. Revisa los cargos de tu cuenta. Comprueba por teléfono cualquier factura que llegue en su nombre. Haz igual con cambios de número de cuenta, antes de pagar.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "textos_pantalla": [
+          "TU CONTRASEÑA REPETIDA PUEDE EXPONERTE",
+          "CAMBIA LAS CONTRASEÑAS QUE REPITAS",
+          "ANTES DE PAGAR, COMPRUEBA POR TELÉFONO"
+        ],
+        "hashtags": [
+          "#Ciberseguridad",
+          "#Contraseñas",
+          "#BrechaDeDatos",
+          "#ProtecciónDeDatos",
+          "#Visiotech"
+        ]
+      },
+      "estado": "pendiente"
     }
   ]
 }
