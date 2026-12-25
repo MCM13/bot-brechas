@@ -183,5 +183,42 @@
         "#ProtegeTusDatos"
       ]
     }
+  },
+  {
+    "enlace": "https://brechas.es/brecha/somenergia-2026-12-24/",
+    "titulo": "Acceso a datos de socios y clientes de la cooperativa Som Energia",
+    "fecha": "2026-12-25T09:25:45+00:00",
+    "mensaje": 91,
+    "estado": "en_cola",
+    "intentos": 0,
+    "guion": {
+      "gancho": "Tu NIF en un correo no garantiza que sea auténtico.",
+      "empresa": "Som Energia",
+      "como_entraron": "Hubo un acceso no autorizado a datos. No explican cómo.",
+      "datos": [
+        "NIF",
+        "Correo",
+        "Nombre y apellidos"
+      ],
+      "estado": "sin confirmar",
+      "consejos": [
+        "Desconfía si piden pagos o datos bancarios.",
+        "No abras los enlaces de esos mensajes.",
+        "Llama tú al 900 103 605."
+      ],
+      "texto_locucion": "Tu NIF en un correo no garantiza que sea auténtico.\n\nLa cooperativa eléctrica Som Energia avisó de un acceso no autorizado. Afectó a datos de socios y clientes. Pudieron quedar expuestos el NIF, el correo y nombre y apellidos. La empresa no explica cómo ocurrió ni cuántas personas están afectadas. Dice que ya ha resuelto la brecha.\n\nSi te afecta, desconfía de mensajes en nombre de Som Energia. Sobre todo si piden pagos o datos bancarios. También si piden cambios en tu contrato. Desconfía aunque sepan tu NIF o número de socio. No abras los enlaces de esos mensajes. Para comprobarlo, llama tú al 900 103 605.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+      "textos_pantalla": [
+        "QUE SEPAN TU NIF NO BASTA",
+        "¿PIDEN UN PAGO? DESCONFÍA",
+        "NO ABRAS SUS ENLACES"
+      ],
+      "hashtags": [
+        "#Ciberseguridad",
+        "#BrechaDeDatos",
+        "#Phishing",
+        "#SomEnergia",
+        "#ProtegeTusDatos"
+      ]
+    }
   }
 ]
