@@ -198,6 +198,8 @@ def handle_reply(token, chat_id, state, message):
             f"\n\n⚠️ Tiene {count} palabras: es muy largo para la pantalla (mejor {MAX_HOOK_WORDS} como "
             "máximo). Lo uso igualmente, con la letra más pequeña."
         )
+    if short_hook := record["guion"].get("gancho_corto"):
+        confirmation += f"\n\n📲 Antes sale el móvil con «{short_hook.upper()}» y la notificación del guion, sin cambios."
     confirmation += "\n\nLos datos y los consejos que se ven en pantalla siguen siendo los del guion original."
     record["mensajes"].append(reply(confirmation, BUTTONS))
     log.info("Locución sustituida por tu texto: %s", record["titulo"])

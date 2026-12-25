@@ -48,7 +48,7 @@ Para hacer una sola revisión y terminar:
 
 ## Guiones de TikTok
 
-Cuando llega una brecha de riesgo **Alto** o **Muy alto**, el bot envía primero el aviso y después, como respuesta a ese mensaje, un guion de 45-60 segundos escrito por Claude a partir de la ficha.
+Cuando llega una brecha de riesgo **Alto** o **Muy alto**, el bot envía primero el aviso y después, como respuesta a ese mensaje, un guion de 30-35 segundos escrito por Claude a partir de la ficha.
 
 1. Crea una clave en [platform.claude.com](https://platform.claude.com/settings/keys). La API se paga aparte de la suscripción a Claude y necesita saldo.
 2. Añádela a tu `.env`:
@@ -64,6 +64,8 @@ Cuando llega una brecha de riesgo **Alto** o **Muy alto**, el bot envía primero
    ```
 
 Para usarlo en GitHub Actions, añade también el Secret `ANTHROPIC_API_KEY`.
+
+**Arranque del vídeo:** los 2 primeros segundos muestran un móvil que recibe un SMS, un correo o una llamada falsos, con la etiqueta «EJEMPLO DE ESTAFA». El mensaje se lo inventa Claude (`notificacion_ejemplo`) y el bot rechaza los que lleven enlaces, correos o teléfonos. El texto grande es `gancho_corto`. Los guiones anteriores a este cambio no los tienen y empiezan en el gancho: pulsa 🔄 para generar uno nuevo.
 
 **Cierre del vídeo:** es la constante `CIERRE`, al principio de `guion.py`. Ahora invita a seguir a **Brechazo**; la versión para cuando haya vídeos en YouTube está comentada justo debajo.
 
@@ -88,7 +90,7 @@ Cada guion llega con tres botones:
 
 El bot solo hace caso al chat de `TELEGRAM_CHAT_ID`.
 
-**Al escribir tu propia locución:** separa con una línea en blanco el gancho, qué ha pasado, qué hacer y el cierre, para que el vídeo cambie de escena donde quieres. Sin párrafos, el bot reparte las frases de forma aproximada. Si no nombras a Brechazo en la última frase, añade el cierre habitual. Tu primera frase (hasta el primer punto, `?` o `!`) es también el gancho que se ve en pantalla; si pasa de 14 palabras, el bot te avisa pero lo usa igual. Los datos y los consejos **que se ven en pantalla** no cambian: si hay un error en ellos, pide otro guion con 🔄.
+**Al escribir tu propia locución:** separa con una línea en blanco el gancho, qué ha pasado, qué hacer y el cierre, para que el vídeo cambie de escena donde quieres. Sin párrafos, el bot reparte las frases de forma aproximada. Si no nombras a Brechazo en la última frase, añade el cierre habitual. Tu primera frase (hasta el primer punto, `?` o `!`) es también el gancho que se ve en pantalla; si pasa de 14 palabras, el bot te avisa pero lo usa igual. El móvil del principio, los datos y los consejos **que se ven en pantalla** no cambian: si hay un error en ellos, pide otro guion con 🔄.
 
 **No es instantáneo.** Las pulsaciones se leen en cada ejecución: como pronto tardan hasta 15 minutos, y más si GitHub se retrasa. Pulsa una vez y espera el mensaje de respuesta. Telegram solo guarda las pulsaciones 24 horas.
 
@@ -102,7 +104,7 @@ Cuando apruebas un guion, `clips.py` genera la voz con ElevenLabs, monta el víd
 
 - **Voz:** necesita `ELEVENLABS_API_KEY` y `ELEVENLABS_VOICE_ID`. A la clave le basta el permiso de texto a voz. Las voces de la biblioteca de ElevenLabs no funcionan por API con el plan gratuito, y ese plan tampoco permite uso comercial. Cada clip gasta unos 800 créditos.
 - **Modelo:** por defecto `eleven_multilingual_v2`; se cambia con `ELEVENLABS_MODEL`. La velocidad (`SPEED`, de 0.7 a 1.2) y la estabilidad están en `voz.py`; los modelos v3 ignoran la velocidad.
-- **Pausas:** `pausas.py` recorta los silencios de más de 0,25 s (`PAUSA_MAXIMA`) y ajusta los subtítulos.
+- **Pausas:** `pausas.py` recorta los silencios de más de 0,25 s (`PAUSA_MAXIMA`), quita el del principio y ajusta los subtítulos.
 - **Límites:** 2 clips por ejecución y 3 intentos por guion. Si algo falla, te avisa por Telegram y lo reintenta; cada reintento en GitHub vuelve a gastar créditos si la voz ya se había generado. Tras el tercer fallo, pulsa ✅ otra vez para volver a ponerlo en cola.
 - **Diseño:** está en `video/src`. Los colores y la zona segura, en `tema.ts`.
 

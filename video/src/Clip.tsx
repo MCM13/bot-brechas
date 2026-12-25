@@ -12,6 +12,7 @@ import {
 } from "remotion";
 import { Fondo } from "./Fondo";
 import { Icono } from "./iconos";
+import { Movil } from "./Movil";
 import { Subtitulos } from "./Subtitulos";
 import { ajustar, ANCHO, COLOR, CONTENIDO, fuentesListas, IZQUIERDA, MONO, SANS } from "./tema";
 import type { ClipProps } from "./tipos";
@@ -310,13 +311,18 @@ export const Clip = (clip: ClipProps) => {
   }, [listo, espera, continueRender]);
 
   const { gancho, paso, hacer, cierre } = clip.escenas;
-  const cortes = [gancho, paso, hacer, cierre].map((segundo) => Math.round(segundo * fps)).concat(durationInFrames);
+  const inicios = [gancho, paso, hacer, cierre];
   const escenas = [
     <Gancho texto={clip.gancho} />,
     <QueHaPasado clip={clip} />,
     <QueHacer clip={clip} />,
     <Cierre />,
   ];
+  if (clip.notificacion) {
+    inicios.unshift(0);
+    escenas.unshift(<Movil notificacion={clip.notificacion} titular={clip.gancho_corto} />);
+  }
+  const cortes = inicios.map((segundo) => Math.round(segundo * fps)).concat(durationInFrames);
 
   return (
     <AbsoluteFill>

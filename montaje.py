@@ -7,6 +7,8 @@ from guion import paragraphs
 
 COLA_FINAL = 0.8  # segundos que se mantiene el cierre cuando acaba la voz
 ANTICIPO = 0.15  # la escena cambia un poco antes de la primera palabra
+MOVIL_MINIMO = 2.0  # segundos que se ve como poco el móvil con la notificación
+GANCHO_MINIMO = 1.2  # y el gancho que va detrás
 VACIAS = {"datos", "sobre", "desde", "hasta", "como", "para", "cada", "todos", "todas", "tiene", "cuando"}
 
 
@@ -17,6 +19,21 @@ def split_sentences(text):
 def first_sentence(text):
     """Primera frase de la locución. El punto de «1.200» no la corta, porque no lleva un espacio detrás."""
     return " ".join(split_sentences(paragraphs(text)[0])[0].split())
+
+
+def split_opening(script):
+    """Separa la frase que suena con la notificación del resto. Si el texto es tuyo, no hay frase aparte."""
+    parts = paragraphs(script["texto_locucion"])
+    if script.get("notificacion_ejemplo") and len(parts) > 4 and parts[1] == script["gancho"].strip():
+        return parts[0], "\n\n".join(parts[1:])
+    return "", script["texto_locucion"]
+
+
+def make_room_for_phone(hook, happened, advice):
+    """Retrasa el gancho, y «qué ha pasado» si hace falta, para que dé tiempo a leer la notificación."""
+    hook = max(hook, min(MOVIL_MINIMO, advice / 3))
+    # El límite solo actúa con textos cortísimos: evita que una escena se coma a la siguiente.
+    return hook, max(happened, min(hook + GANCHO_MINIMO, advice * 2 / 3))
 
 
 def split_scenes(text):
@@ -96,29 +113,36 @@ def group_subtitles(words):
 
 def build_props(script, words, audio):
     """Datos para el componente Clip de video/src (ver tipos.ts)."""
-    scenes = split_scenes(script["texto_locucion"])
+    opening, rest = split_opening(script)
+    scenes = [opening, *split_scenes(rest)]
     counts = [len(scene.split()) for scene in scenes]
     if sum(counts) != len(words):
         raise RuntimeError(f"los tiempos de la voz no cuadran con el texto ({len(words)} y {sum(counts)} palabras)")
 
-    limits = [sum(counts[:i]) for i in range(5)]
-    starts = [0] + [max(0, words[i]["inicio"] - ANTICIPO) for i in limits[1:4]]
-    advice = words[limits[2]:limits[3]]
+    limits = [sum(counts[:i]) for i in range(6)]
+    hook, happened, tips, closing = (max(0, words[i]["inicio"] - ANTICIPO) if i else 0 for i in limits[1:5])
+    advice = words[limits[3]:limits[4]]
+    # Los guiones anteriores a la notificación empiezan directamente en el gancho.
+    notification = script.get("notificacion_ejemplo")
+    if notification:
+        hook, happened = make_room_for_phone(hook, happened, tips)
 
     sentences, position = [], 0
-    for sentence in split_sentences(scenes[2]):
+    for sentence in split_sentences(scenes[3]):
         sentences.append((advice[position]["inicio"], stems(sentence)))
         position += len(sentence.split())
 
     return {
         "audio": audio,
         "duracion": round(words[-1]["fin"] + COLA_FINAL, 3),
-        "escenas": dict(zip(("gancho", "paso", "hacer", "cierre"), starts)),
+        "escenas": {"gancho": hook, "paso": happened, "hacer": tips, "cierre": closing},
+        "notificacion": notification,
+        "gancho_corto": script.get("gancho_corto", ""),
         "gancho": script["gancho"],
         "empresa": script["empresa"],
         "como_entraron": script["como_entraron"],
         "sin_confirmar": script["estado"] == "sin confirmar",
         "datos": script["datos"],
-        "consejos": time_tips(script["consejos"], sentences, starts[2], starts[3]),
+        "consejos": time_tips(script["consejos"], sentences, tips, closing),
         "subtitulos": group_subtitles(words),
     }

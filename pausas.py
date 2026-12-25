@@ -5,6 +5,7 @@ import math
 import wave
 
 PAUSA_MAXIMA = 0.25  # segundos que se dejan entre frases
+MARGEN_INICIAL = 0.02  # segundos que se dejan antes de la primera palabra
 VENTANA = 0.01  # segundos de cada tramo que se mide
 UMBRAL = 0.02  # es silencio lo que no llega a este volumen (sobre el tramo más fuerte)
 
@@ -24,7 +25,12 @@ def find_cuts(samples, rate):
         if level < limit:
             run_start = i if run_start is None else run_start
         elif run_start is not None:
-            if i - run_start > margin * 2:
+            if run_start == 0:
+                # El vídeo empieza hablando: el silencio inicial se quita entero.
+                end = (i - round(MARGEN_INICIAL / VENTANA)) * size
+                if end > 0:
+                    cuts.append((0, min(end, len(samples))))
+            elif i - run_start > margin * 2:
                 cuts.append(((run_start + margin) * size, min((i - margin) * size, len(samples))))
             run_start = None
     return cuts

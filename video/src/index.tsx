@@ -8,7 +8,9 @@ const FPS = 30;
 const EJEMPLO: ClipProps = {
   audio: null,
   duracion: 16,
-  escenas: { gancho: 0, paso: 4, hacer: 9, cierre: 13 },
+  escenas: { gancho: 2, paso: 4, hacer: 9, cierre: 13 },
+  notificacion: { tipo: "sms", remitente: "Tu tienda", mensaje: "Tu pedido está retenido. Paga 1,99 € para recibirlo hoy." },
+  gancho_corto: "Ojo con este SMS",
   gancho: "Tu contraseña repetida puede ponerte en riesgo",
   empresa: "Empresa de ejemplo",
   como_entraron: "Alguien accedió sin permiso a su tienda online.",
