@@ -189,8 +189,8 @@
     "titulo": "Acceso a datos de socios y clientes de la cooperativa Som Energia",
     "fecha": "2026-12-25T09:33:22+00:00",
     "mensaje": 91,
-    "estado": "en_cola",
-    "intentos": 0,
+    "estado": "clip_enviado",
+    "intentos": 1,
     "guion": {
       "gancho": "Un día dijeron que no había filtración.",
       "empresa": "Som Energia",
