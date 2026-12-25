@@ -1,6 +1,6 @@
 {
-  "offset": 501363673,
-  "ultima_actividad": 1798191070,
+  "offset": 501363674,
+  "ultima_actividad": 1798191136,
   "guiones": [
     {
       "mensajes": [
@@ -577,12 +577,14 @@
     },
     {
       "mensajes": [
-        91
+        91,
+        114,
+        115
       ],
       "enlace": "https://brechas.es/brecha/somenergia-2026-12-24/",
       "titulo": "Acceso a datos de socios y clientes de la cooperativa Som Energia",
       "guion": {
-        "gancho": "Tu NIF en un correo no garantiza que sea auténtico.",
+        "gancho": "Un día dijeron que no había filtración.",
         "empresa": "Som Energia",
         "como_entraron": "Hubo un acceso no autorizado a datos. No explican cómo.",
         "datos": [
@@ -596,7 +598,7 @@
           "No abras los enlaces de esos mensajes.",
           "Llama tú al 900 103 605."
         ],
-        "texto_locucion": "Tu NIF en un correo no garantiza que sea auténtico.\n\nLa cooperativa eléctrica Som Energia avisó de un acceso no autorizado. Afectó a datos de socios y clientes. Pudieron quedar expuestos el NIF, el correo y nombre y apellidos. La empresa no explica cómo ocurrió ni cuántas personas están afectadas. Dice que ya ha resuelto la brecha.\n\nSi te afecta, desconfía de mensajes en nombre de Som Energia. Sobre todo si piden pagos o datos bancarios. También si piden cambios en tu contrato. Desconfía aunque sepan tu NIF o número de socio. No abras los enlaces de esos mensajes. Para comprobarlo, llama tú al 900 103 605.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "texto_locucion": "Un día dijeron que no había filtración. Al día siguiente, que sí.\n\nLe ha pasado a Som Energia. El 23 de diciembre avisó de correos falsos en su nombre y aseguró que no había fuga de datos. El 24 confirmó un acceso no autorizado a datos de socios y clientes: nombre, NIF, correo, número de socio y tipo de contrato. No ha dicho cómo pasó ni a cuántas personas afecta.\n\nSi eres socio, desconfía de cualquier correo, SMS o llamada que te pida pagos o datos bancarios, aunque sepan tu NIF. No abras sus enlaces y llama tú al 900 103 605.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
         "textos_pantalla": [
           "QUE SEPAN TU NIF NO BASTA",
           "¿PIDEN UN PAGO? DESCONFÍA",
@@ -610,7 +612,7 @@
           "#ProtegeTusDatos"
         ]
       },
-      "estado": "clip_enviado"
+      "estado": "pendiente"
     },
     {
       "mensajes": [
