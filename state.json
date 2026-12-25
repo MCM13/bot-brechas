@@ -1,6 +1,6 @@
 {
-  "offset": 501363675,
-  "ultima_actividad": 1798191202,
+  "offset": 501363676,
+  "ultima_actividad": 1798224562,
   "guiones": [
     {
       "mensajes": [
@@ -796,7 +796,7 @@
           "#Dibaq"
         ]
       },
-      "estado": "pendiente"
+      "estado": "descartado"
     }
   ]
 }
