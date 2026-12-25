@@ -532,13 +532,7 @@
         ]
       },
       "estado": "sustituido",
-      "chat": [
-        {
-          "id": 70,
-          "tipo": "guion",
-          "fecha": null
-        }
-      ]
+      "chat": []
     },
     {
       "mensajes": [
@@ -1012,14 +1006,9 @@
           "fecha": 1798225762
         },
         {
-          "id": 124,
-          "tipo": "paso",
-          "fecha": 1798225789
-        },
-        {
-          "id": 125,
-          "tipo": "paso",
-          "fecha": 1798225835
+          "id": 126,
+          "tipo": "video",
+          "fecha": 1798225919
         }
       ],
       "enlace": "https://brechas.es/brecha/heymondo-2026-12-23/",
@@ -1059,7 +1048,7 @@
           "#SeguroDeViaje"
         ]
       },
-      "estado": "aprobado"
+      "estado": "clip_enviado"
     }
   ]
 }
