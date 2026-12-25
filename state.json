@@ -11,7 +11,24 @@
       "enlace": "https://brechas.es/brecha/procomobel-2026-12-22/",
       "titulo": "Acceso a la base de datos de clientes de la tienda de muebles Procomobel",
       "texto": "Prueba de texto final",
-      "estado": "aprobado"
+      "estado": "aprobado",
+      "chat": [
+        {
+          "id": 8,
+          "tipo": "guion",
+          "fecha": null
+        },
+        {
+          "id": 10,
+          "tipo": "texto",
+          "fecha": null
+        },
+        {
+          "id": 11,
+          "tipo": "paso",
+          "fecha": null
+        }
+      ]
     },
     {
       "mensajes": [
@@ -20,7 +37,14 @@
       "enlace": "https://brechas.es/brecha/procomobel-2026-12-22/",
       "titulo": "Acceso a la base de datos de clientes de la tienda de muebles Procomobel",
       "texto": "🎬 Guion TikTok: Acceso a la base de datos de clientes de la tienda de muebles Procomobel\n\n1. GANCHO\nTu costumbre de repetir contraseña puede ponerte en riesgo.\n\n2. QUÉ HA PASADO\nAlguien accedió a la base de clientes de una tienda online. Es la tienda de muebles Procomobel. La empresa no descarta que copiaran datos, aunque no le consta. Pudieron quedar expuestas contraseñas cifradas, direcciones e información de financiación. Depende de si tenías cuenta o usaste la financiación. Procomobel no guarda datos de tarjetas ni de cuentas bancarias.\n\n3. QUÉ HACER\nSi eres cliente, cambia tu contraseña de Procomobel. Cámbiala también en cualquier web donde uses la misma. Desconfía de mensajes sobre entregas, devoluciones o financiación. Hazlo aunque citen un pedido real. ¿Necesitas ayuda? Llama gratis al 017, de INCIBE.\n\n4. CIERRE\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.\n\n📱 TEXTOS EN PANTALLA\n• UNA CONTRASEÑA REPETIDA ES RIESGO\n• CADA WEB, SU PROPIA CONTRASEÑA\n• PEDIDO REAL, MENSAJE QUIZÁ FALSO\n\n#Ciberseguridad #Contraseñas #BrechaDeDatos #Phishing #Procomobel",
-      "estado": "pendiente"
+      "estado": "pendiente",
+      "chat": [
+        {
+          "id": 13,
+          "tipo": "guion",
+          "fecha": null
+        }
+      ]
     },
     {
       "mensajes": [
@@ -57,7 +81,14 @@
           "#Procomobel"
         ]
       },
-      "estado": "clip_enviado"
+      "estado": "clip_enviado",
+      "chat": [
+        {
+          "id": 31,
+          "tipo": "guion",
+          "fecha": null
+        }
+      ]
     },
     {
       "mensajes": [
@@ -96,7 +127,24 @@
           "#ProtecciónDeDatos"
         ]
       },
-      "estado": "clip_enviado"
+      "estado": "clip_enviado",
+      "chat": [
+        {
+          "id": 38,
+          "tipo": "guion",
+          "fecha": null
+        },
+        {
+          "id": 39,
+          "tipo": "texto",
+          "fecha": null
+        },
+        {
+          "id": 40,
+          "tipo": "paso",
+          "fecha": null
+        }
+      ]
     },
     {
       "mensajes": [
@@ -133,7 +181,14 @@
           "#Cecotec"
         ]
       },
-      "estado": "pendiente"
+      "estado": "pendiente",
+      "chat": [
+        {
+          "id": 53,
+          "tipo": "guion",
+          "fecha": null
+        }
+      ]
     },
     {
       "mensajes": [
@@ -170,7 +225,14 @@
           "#SeguridadEnLaNube"
         ]
       },
-      "estado": "pendiente"
+      "estado": "pendiente",
+      "chat": [
+        {
+          "id": 54,
+          "tipo": "guion",
+          "fecha": null
+        }
+      ]
     },
     {
       "mensajes": [
@@ -207,7 +269,14 @@
           "#ProtegeTusDatos"
         ]
       },
-      "estado": "clip_enviado"
+      "estado": "clip_enviado",
+      "chat": [
+        {
+          "id": 55,
+          "tipo": "guion",
+          "fecha": null
+        }
+      ]
     },
     {
       "mensajes": [
@@ -244,7 +313,14 @@
           "#DNI"
         ]
       },
-      "estado": "pendiente"
+      "estado": "pendiente",
+      "chat": [
+        {
+          "id": 56,
+          "tipo": "guion",
+          "fecha": null
+        }
+      ]
     },
     {
       "mensajes": [
@@ -279,7 +355,14 @@
           "#Phishing"
         ]
       },
-      "estado": "pendiente"
+      "estado": "pendiente",
+      "chat": [
+        {
+          "id": 57,
+          "tipo": "guion",
+          "fecha": null
+        }
+      ]
     },
     {
       "mensajes": [
@@ -316,7 +399,14 @@
           "#SeguridadDigital"
         ]
       },
-      "estado": "pendiente"
+      "estado": "pendiente",
+      "chat": [
+        {
+          "id": 67,
+          "tipo": "guion",
+          "fecha": null
+        }
+      ]
     },
     {
       "mensajes": [
@@ -353,7 +443,14 @@
           "#ProtegeTusDatos"
         ]
       },
-      "estado": "clip_enviado"
+      "estado": "clip_enviado",
+      "chat": [
+        {
+          "id": 68,
+          "tipo": "guion",
+          "fecha": null
+        }
+      ]
     },
     {
       "mensajes": [
@@ -390,7 +487,14 @@
           "#Fraude"
         ]
       },
-      "estado": "clip_enviado"
+      "estado": "clip_enviado",
+      "chat": [
+        {
+          "id": 69,
+          "tipo": "guion",
+          "fecha": null
+        }
+      ]
     },
     {
       "mensajes": [
@@ -427,7 +531,14 @@
           "#Phishing"
         ]
       },
-      "estado": "pendiente"
+      "estado": "pendiente",
+      "chat": [
+        {
+          "id": 70,
+          "tipo": "guion",
+          "fecha": null
+        }
+      ]
     },
     {
       "mensajes": [
@@ -463,7 +574,14 @@
           "#ProtecciónDeDatos"
         ]
       },
-      "estado": "pendiente"
+      "estado": "pendiente",
+      "chat": [
+        {
+          "id": 77,
+          "tipo": "guion",
+          "fecha": null
+        }
+      ]
     },
     {
       "mensajes": [
@@ -500,7 +618,14 @@
           "#Visiotech"
         ]
       },
-      "estado": "pendiente"
+      "estado": "pendiente",
+      "chat": [
+        {
+          "id": 78,
+          "tipo": "guion",
+          "fecha": null
+        }
+      ]
     },
     {
       "mensajes": [
@@ -536,7 +661,14 @@
           "#SeguridadDigital"
         ]
       },
-      "estado": "pendiente"
+      "estado": "pendiente",
+      "chat": [
+        {
+          "id": 89,
+          "tipo": "guion",
+          "fecha": null
+        }
+      ]
     },
     {
       "mensajes": [
@@ -573,7 +705,14 @@
           "#ProtegeTusDatos"
         ]
       },
-      "estado": "pendiente"
+      "estado": "pendiente",
+      "chat": [
+        {
+          "id": 90,
+          "tipo": "guion",
+          "fecha": null
+        }
+      ]
     },
     {
       "mensajes": [
@@ -612,7 +751,24 @@
           "#ProtegeTusDatos"
         ]
       },
-      "estado": "clip_enviado"
+      "estado": "clip_enviado",
+      "chat": [
+        {
+          "id": 91,
+          "tipo": "guion",
+          "fecha": null
+        },
+        {
+          "id": 114,
+          "tipo": "texto",
+          "fecha": null
+        },
+        {
+          "id": 115,
+          "tipo": "paso",
+          "fecha": null
+        }
+      ]
     },
     {
       "mensajes": [
@@ -649,7 +805,14 @@
           "#Estafas"
         ]
       },
-      "estado": "pendiente"
+      "estado": "pendiente",
+      "chat": [
+        {
+          "id": 92,
+          "tipo": "guion",
+          "fecha": null
+        }
+      ]
     },
     {
       "mensajes": [
@@ -685,7 +848,14 @@
           "#Viajes"
         ]
       },
-      "estado": "pendiente"
+      "estado": "pendiente",
+      "chat": [
+        {
+          "id": 93,
+          "tipo": "guion",
+          "fecha": null
+        }
+      ]
     },
     {
       "mensajes": [
@@ -722,7 +892,14 @@
           "#SeguridadDigital"
         ]
       },
-      "estado": "pendiente"
+      "estado": "pendiente",
+      "chat": [
+        {
+          "id": 104,
+          "tipo": "guion",
+          "fecha": null
+        }
+      ]
     },
     {
       "mensajes": [
@@ -759,7 +936,14 @@
           "#MistralAI"
         ]
       },
-      "estado": "pendiente"
+      "estado": "pendiente",
+      "chat": [
+        {
+          "id": 107,
+          "tipo": "guion",
+          "fecha": null
+        }
+      ]
     },
     {
       "mensajes": [
@@ -796,7 +980,69 @@
           "#Dibaq"
         ]
       },
-      "estado": "descartado"
+      "estado": "descartado",
+      "chat": [
+        {
+          "id": 108,
+          "tipo": "guion",
+          "fecha": null
+        }
+      ]
+    },
+    {
+      "mensajes": [
+        122
+      ],
+      "chat": [
+        {
+          "id": 121,
+          "tipo": "aviso",
+          "fecha": 1798225555
+        },
+        {
+          "id": 122,
+          "tipo": "guion",
+          "fecha": 1798225555
+        }
+      ],
+      "enlace": "https://brechas.es/brecha/heymondo-2026-12-23/",
+      "titulo": "Descarga de informes con datos de clientes del seguro de viaje Heymondo",
+      "guion": {
+        "notificacion_ejemplo": {
+          "tipo": "correo",
+          "remitente": "Heymondo",
+          "mensaje": "Para tu reembolso, envíanos una copia de tu DNI."
+        },
+        "gancho_corto": "Ojo con este correo",
+        "gancho": "Tu número de DNI en un correo no garantiza nada.",
+        "empresa": "Heymondo",
+        "como_entraron": "Alguien entró sin autorización en informes guardados y los descargó.",
+        "datos": [
+          "DNI o pasaporte",
+          "Nombre",
+          "Correo"
+        ],
+        "estado": "sin confirmar",
+        "consejos": [
+          "Desconfía si piden pagos o tu documento",
+          "Escribe tú desde la app o web",
+          "Si necesitas ayuda, llama al 017"
+        ],
+        "texto_locucion": "Ojo si te llega este correo.\n\nTu número de DNI en un correo no garantiza nada.\n\nEn el seguro de viaje Heymondo, alguien descargó informes sin autorización. Pudieron quedar expuestos DNI o pasaporte, nombre y correo. El alcance sigue sin confirmar.\n\nSi eres cliente, desconfía si piden pagos o copia del documento. Hazlo aunque citen su número. Escribe tú a Heymondo desde su app o web. Si necesitas ayuda, llama al cero diecisiete.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "textos_pantalla": [
+          "TU DNI NO DEMUESTRA QUIÉN ESCRIBE",
+          "ANTES DE PAGAR, DESCONFÍA",
+          "MEJOR ESCRIBE TÚ"
+        ],
+        "hashtags": [
+          "#Ciberseguridad",
+          "#Heymondo",
+          "#Phishing",
+          "#ProtegeTusDatos",
+          "#SeguroDeViaje"
+        ]
+      },
+      "estado": "pendiente"
     }
   ]
 }
