@@ -99,8 +99,8 @@ def approve(record):
 
 
 def discard(record):
-    # Solo sale de la cola si lo aprobado es justo esta versión.
-    if approved_item(record):
+    # Solo sale de la cola si lo aprobado es justo esta versión. Los guiones antiguos no tienen «guion».
+    if "guion" in record and approved_item(record):
         save_json(APPROVED_FILE, [a for a in load_approved() if a["enlace"] != record["enlace"]])
     record["estado"] = "descartado"
 
@@ -118,6 +118,7 @@ def handle_button(token, chat_id, state, query, budget):
     action = query.get("data")
     message_id = query["message"]["message_id"]
     record = find_record(state, message_id)
+    log.info("Botón «%s» en el mensaje %s: %s", action, message_id, record["titulo"] if record else "guion no encontrado")
 
     def reply(text):
         telegram_api.send_message(token, chat_id, text, reply_to=message_id)
@@ -125,7 +126,12 @@ def handle_button(token, chat_id, state, query, budget):
     if record is None or action not in ("ok", "otro", "no"):
         answer_callback(token, query, "No encuentro ese guion")
         reply("No encuentro ese guion, así que no puedo procesar el botón.")
-    elif "guion" not in record and action != "otro":
+    elif action == "no":
+        discard(record)
+        answer_callback(token, query, "Descartado")
+        reply("Descartado")
+        log.info("Guion descartado: %s", record["titulo"])
+    elif "guion" not in record and action == "ok":
         answer_callback(token, query, "Guion antiguo")
         reply("Este guion es anterior a los clips automáticos. Pulsa 🔄 para generar uno nuevo.")
     elif action == "ok" and (item := approved_item(record)) and item["estado"] != "fallido":
@@ -137,11 +143,6 @@ def handle_button(token, chat_id, state, query, budget):
         answer_callback(token, query, "Aprobado")
         reply("Aprobado, en cola para montar el clip")
         log.info("Guion aprobado: %s", record["titulo"])
-    elif action == "no":
-        discard(record)
-        answer_callback(token, query, "Descartado")
-        reply("Descartado")
-        log.info("Guion descartado: %s", record["titulo"])
     elif budget <= 0 or not guion.has_api_key():
         answer_callback(token, query, "Ahora no puedo generar otro")
         reply("Ahora no puedo generar otro guion (sin clave o límite alcanzado). Vuelve a pulsar más tarde.")
@@ -163,6 +164,7 @@ def handle_reply(token, chat_id, state, message):
     original = message.get("reply_to_message")
     text = message.get("text", "").strip()
     if not original or not text or text.startswith("/"):
+        log.info("Mensaje sin procesar: no es una respuesta con texto a un guion")
         return
 
     def reply(text, buttons=None):
@@ -246,6 +248,7 @@ def process_updates(token, chat_id, budget):
         token, "getUpdates",
         {"offset": offset, "timeout": 0, "allowed_updates": ["message", "callback_query"]},
     )
+    log.info("Pulsaciones y mensajes recibidos: %d", len(updates))
 
     all_ok = True
     for update in updates:
