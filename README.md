@@ -85,12 +85,19 @@ Cada guion llega con tres botones:
 | --- | --- |
 | **✅ Hacer clip** | Lo pone en la cola (`approved.json`) y responde «Aprobado, en cola para montar el clip». Después te llega el vídeo. |
 | **🔄 Otro guion** | Genera otra versión, con los mismos botones. |
-| **❌ Descartar** | Lo marca como descartado y responde «Descartado». |
+| **❌ Descartar** | Lo descarta y borra del chat el aviso, el guion, sus versiones anteriores y tus respuestas. No envía ningún mensaje: verás que desaparecen. |
 | **Responder con texto** | Tu texto pasa a ser la locución, y su primera frase, el gancho en pantalla. Después pulsa ✅ para ponerlo en cola (si ya estaba aprobado, se actualiza solo). |
 
 El bot solo hace caso al chat de `TELEGRAM_CHAT_ID`.
 
 **Al escribir tu propia locución:** separa con una línea en blanco el gancho, qué ha pasado, qué hacer y el cierre, para que el vídeo cambie de escena donde quieres. Sin párrafos, el bot reparte las frases de forma aproximada. Si no nombras a Brechazo en la última frase, añade el cierre habitual. Tu primera frase (hasta el primer punto, `?` o `!`) es también el gancho que se ve en pantalla; si pasa de 14 palabras, el bot te avisa pero lo usa igual. El móvil del principio, los datos y los consejos **que se ven en pantalla** no cambian: si hay un error en ellos, pide otro guion con 🔄.
+
+**Limpieza del chat** (`limpieza.py`):
+
+- Al enviar el clip se borran las confirmaciones y las versiones que no elegiste. Quedan el aviso, el guion final (con tu texto, si lo cambiaste) y el vídeo.
+- Los mensajes de brechas descartadas o con el clip enviado se borran al cumplir 40 horas (`HORAS_LIMPIEZA`), **incluido el vídeo: guárdalo antes**. Los de brechas pendientes o en cola no se tocan.
+- Telegram no deja borrar mensajes de más de 48 horas. Si pasa, queda en el log; en un guion descartado, además, se quitan los botones.
+- Los avisos sin guion (riesgo bajo o medio) no se borran.
 
 **No es instantáneo.** Las pulsaciones se leen en cada ejecución: como pronto tardan hasta 15 minutos, y más si GitHub se retrasa. Pulsa una vez y espera el mensaje de respuesta. Telegram solo guarda las pulsaciones 24 horas.
 

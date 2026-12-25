@@ -104,7 +104,7 @@ def process_item(token, chat_id, approved, item):
     revision.save_json(revision.APPROVED_FILE, approved)
     try:
         video, duration = build_clip(item["guion"])
-        telegram_api.send_video(token, chat_id, video, CAPTION, duration, reply_to=item["mensaje"])
+        video_id = telegram_api.send_video(token, chat_id, video, CAPTION, duration, reply_to=item["mensaje"])
     except Exception as error:
         reason = redact(str(error) or type(error).__name__)
         log.error("No se pudo montar el clip de '%s': %s", item["titulo"], reason)
@@ -119,14 +119,15 @@ def process_item(token, chat_id, approved, item):
             f"{reason[:1000]}\n\n{next_step}"
         )
         try:
-            telegram_api.send_message(token, chat_id, notice, reply_to=item["mensaje"])
+            notice_id = telegram_api.send_message(token, chat_id, notice, reply_to=item["mensaje"])
+            revision.add_step(item["mensaje"], notice_id)
         except RuntimeError as notice_error:
             log.error("Tampoco se pudo avisar por Telegram: %s", notice_error)
         return False
 
     item["estado"] = "clip_enviado"
     revision.save_json(revision.APPROVED_FILE, approved)
-    revision.set_record_status(item["mensaje"], "clip_enviado")
+    revision.finish_clip(token, chat_id, item["mensaje"], video_id)
     log.info("Clip enviado: %s", item["titulo"])
     return True
 

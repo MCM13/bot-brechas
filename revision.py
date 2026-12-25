@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import guion
+import limpieza
 import montaje
 import telegram_api
 
@@ -43,6 +44,8 @@ def load_state():
         pass
     except (ValueError, TypeError):
         log.error("state.json está dañado: se empieza de cero")
+    for record in state["guiones"]:
+        limpieza.add_missing(record)
     return state
 
 
@@ -53,12 +56,22 @@ def load_approved():
     return json.loads(APPROVED_FILE.read_text(encoding="utf-8"))
 
 
-def send_script(token, chat_id, state, link, title, reply_to=None, previous=None):
-    """Genera un guion, lo envía con botones y lo apunta en state.json."""
+def send_script(token, chat_id, state, link, title, reply_to=None, previous=None, alert_id=None):
+    """Genera un guion, lo envía con botones y lo apunta en state.json. `alert_id` es el mensaje del aviso."""
     script = guion.create_script(link, previous)
     message = f"{guion.format_script(script, title)}\n\n⚠️ Contrástalo con la ficha antes de grabar: {link}"
     message_id = telegram_api.send_message(token, chat_id, message, reply_to, BUTTONS)
-    record = {"mensajes": [message_id], "enlace": link, "titulo": title, "guion": script, "estado": "pendiente"}
+    record = {
+        "mensajes": [message_id],  # los que sirven para encontrar el guion al pulsar o responder
+        "chat": [],  # todos los que se podrán borrar (ver limpieza.py)
+        "enlace": link,
+        "titulo": title,
+        "guion": script,
+        "estado": "pendiente",  # después: aprobado, sustituido, descartado o clip_enviado
+    }
+    if alert_id:
+        limpieza.track(record, alert_id, "aviso")
+    limpieza.track(record, message_id, "guion")
     state["guiones"] = (state["guiones"] + [record])[-MAX_RECORDS:]
     save_json(STATE_FILE, state)
 
@@ -67,12 +80,30 @@ def find_record(state, message_id):
     return next((r for r in state["guiones"] if message_id in r["mensajes"]), None)
 
 
-def set_record_status(message_id, status):
+def find_versions(state, record):
+    """Todos los guiones de la misma brecha, del más antiguo al más reciente."""
+    return [r for r in state["guiones"] if r["enlace"] == record["enlace"]]
+
+
+def add_step(script_id, message_id):
+    """Apunta un mensaje intermedio del guion, para borrarlo cuando se envíe el clip."""
     state = load_state()
-    record = find_record(state, message_id)
-    if record:
-        record["estado"] = status
+    if record := find_record(state, script_id):
+        limpieza.track(record, message_id, "paso")
         save_json(STATE_FILE, state)
+
+
+def finish_clip(token, chat_id, script_id, video_id):
+    """Marca el guion como enviado y borra del chat los mensajes intermedios."""
+    state = load_state()
+    record = find_record(state, script_id)
+    if record is None:
+        return
+    record["estado"] = "clip_enviado"
+    limpieza.track(record, video_id, "video")
+    save_json(STATE_FILE, state)
+    limpieza.after_clip(token, chat_id, record, find_versions(state, record))
+    save_json(STATE_FILE, state)
 
 
 def approved_item(record):
@@ -82,7 +113,7 @@ def approved_item(record):
     )
 
 
-def approve(record):
+def approve(state, record):
     # Un solo guion aprobado por brecha: el último que se aprueba.
     approved = [a for a in load_approved() if a["enlace"] != record["enlace"]]
     approved.append({
@@ -95,6 +126,9 @@ def approve(record):
         "guion": record["guion"],
     })
     save_json(APPROVED_FILE, approved)
+    for other in find_versions(state, record):
+        if other["estado"] in limpieza.SIN_RESOLVER:
+            other["estado"] = "sustituido"
     record["estado"] = "aprobado"
 
 
@@ -103,6 +137,31 @@ def discard(record):
     if "guion" in record and approved_item(record):
         save_json(APPROVED_FILE, [a for a in load_approved() if a["enlace"] != record["enlace"]])
     record["estado"] = "descartado"
+
+
+def discard_and_delete(token, chat_id, state, record):
+    """Descarta el guion y sus versiones anteriores, y borra sus mensajes.
+
+    Si queda otra versión pendiente, en cola o con el clip enviado, esa y el aviso se conservan.
+    """
+    versions = find_versions(state, record)
+    position = next(i for i, version in enumerate(versions) if version is record)
+    discarded = [v for v in versions[:position] if v["estado"] in ("pendiente", "sustituido", "descartado")] + [record]
+    for version in discarded:
+        discard(version)
+    # Al aprobar este guion se apartaron los más recientes: vuelven a estar pendientes.
+    for version in versions[position + 1:]:
+        if version["estado"] == "sustituido" and version["chat"]:
+            version["estado"] = "pendiente"
+
+    everything = all(version["estado"] in ("descartado", "sustituido") for version in versions)
+    rejected = limpieza.delete(
+        token, chat_id, versions if everything else discarded,
+        lambda message: message["tipo"] != "video" and (everything or message["tipo"] != "aviso"),
+    )
+    for message in rejected:
+        if message["tipo"] == "guion":
+            limpieza.remove_buttons(token, chat_id, message["id"])
 
 
 def answer_callback(token, query, text):
@@ -121,15 +180,19 @@ def handle_button(token, chat_id, state, query, budget):
     log.info("Botón «%s» en el mensaje %s: %s", action, message_id, record["titulo"] if record else "guion no encontrado")
 
     def reply(text):
-        telegram_api.send_message(token, chat_id, text, reply_to=message_id)
+        sent_id = telegram_api.send_message(token, chat_id, text, reply_to=message_id)
+        if record:
+            limpieza.track(record, sent_id, "paso")
 
+    if record:
+        limpieza.learn_from_button(state, record, query["message"])
     if record is None or action not in ("ok", "otro", "no"):
         answer_callback(token, query, "No encuentro ese guion")
         reply("No encuentro ese guion, así que no puedo procesar el botón.")
     elif action == "no":
-        discard(record)
+        # Sin mensaje de confirmación: basta el aviso emergente y que desaparezcan los mensajes.
         answer_callback(token, query, "Descartado")
-        reply("Descartado")
+        discard_and_delete(token, chat_id, state, record)
         log.info("Guion descartado: %s", record["titulo"])
     elif "guion" not in record and action == "ok":
         answer_callback(token, query, "Guion antiguo")
@@ -139,7 +202,7 @@ def handle_button(token, chat_id, state, query, budget):
         answer_callback(token, query, already)
         reply(already)
     elif action == "ok":
-        approve(record)
+        approve(state, record)
         answer_callback(token, query, "Aprobado")
         reply("Aprobado, en cola para montar el clip")
         log.info("Guion aprobado: %s", record["titulo"])
@@ -167,10 +230,16 @@ def handle_reply(token, chat_id, state, message):
         log.info("Mensaje sin procesar: no es una respuesta con texto a un guion")
         return
 
-    def reply(text, buttons=None):
-        return telegram_api.send_message(token, chat_id, text, message["message_id"], buttons)
-
     record = find_record(state, original["message_id"])
+
+    def reply(text, buttons=None, kind="paso"):
+        """Responde y apunta tu mensaje (`kind`) y la respuesta, para borrarlos después."""
+        sent_id = telegram_api.send_message(token, chat_id, text, message["message_id"], buttons)
+        if record:
+            limpieza.track(record, message["message_id"], kind, message.get("date"))
+            limpieza.track(record, sent_id, "paso")
+        return sent_id
+
     if record is None:
         reply("Para cambiar un guion, responde directamente al mensaje del guion.")
         return
@@ -188,7 +257,7 @@ def handle_reply(token, chat_id, state, message):
     record["guion"] = {**record["guion"], "gancho": hook, "texto_locucion": guion.with_closing(text)}
     record["mensajes"].append(message["message_id"])
     if item and item["estado"] == "en_cola":
-        approve(record)
+        approve(state, record)
         confirmation = "✏️ Guardado como locución final. Ya estaba aprobado: he actualizado la cola."
     else:
         record["estado"] = "pendiente"
@@ -203,7 +272,7 @@ def handle_reply(token, chat_id, state, message):
     if short_hook := record["guion"].get("gancho_corto"):
         confirmation += f"\n\n📲 Antes sale el móvil con «{short_hook.upper()}» y la notificación del guion, sin cambios."
     confirmation += "\n\nLos datos y los consejos que se ven en pantalla siguen siendo los del guion original."
-    record["mensajes"].append(reply(confirmation, BUTTONS))
+    record["mensajes"].append(reply(confirmation, BUTTONS, kind="texto"))
     log.info("Locución sustituida por tu texto: %s", record["titulo"])
 
 
@@ -266,4 +335,8 @@ def process_updates(token, chat_id, budget):
         state["offset"] = update["update_id"] + 1
         state["ultima_actividad"] = int(time.time())
         save_json(STATE_FILE, state)
+
+    # Después de las pulsaciones, por si alguna reabre una brecha que ya estaba resuelta.
+    limpieza.clean_resolved(token, chat_id, state)
+    save_json(STATE_FILE, state)
     return all_ok

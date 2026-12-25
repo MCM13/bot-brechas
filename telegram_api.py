@@ -8,6 +8,10 @@ REQUEST_TIMEOUT = 30  # segundos
 UPLOAD_TIMEOUT = 300  # segundos
 
 
+class RejectedError(RuntimeError):
+    """Telegram no admite la petición (error 400): repetirla no sirve de nada."""
+
+
 def call(token, method, payload, files=None):
     # Con archivos, Telegram espera un formulario en lugar de JSON.
     body = {"data": payload, "files": files, "timeout": UPLOAD_TIMEOUT} if files else {
@@ -22,7 +26,8 @@ def call(token, method, payload, files=None):
         raise RuntimeError(f"fallo al conectar con Telegram ({type(error).__name__})") from None
 
     if not data.get("ok"):
-        raise RuntimeError(f"Telegram respondió {response.status_code}: {data.get('description')}")
+        error_type = RejectedError if response.status_code == 400 else RuntimeError
+        raise error_type(f"Telegram respondió {response.status_code}: {data.get('description')}")
     return data.get("result")
 
 

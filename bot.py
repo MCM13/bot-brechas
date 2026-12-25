@@ -102,7 +102,7 @@ def send_scripts(token, chat_id, alerts):
         title = entry.get("title", "Brecha sin título")
         try:
             state = revision.load_state()
-            revision.send_script(token, chat_id, state, entry.get("link"), title, reply_to=message_id)
+            revision.send_script(token, chat_id, state, entry.get("link"), title, message_id, alert_id=message_id)
         except Exception as error:
             log.error("No se pudo generar o enviar el guion de '%s': %s", title, error)
         else:
