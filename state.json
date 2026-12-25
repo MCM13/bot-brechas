@@ -1,6 +1,6 @@
 {
-  "offset": 501363677,
-  "ultima_actividad": 1798225789,
+  "offset": 501363678,
+  "ultima_actividad": 1798225835,
   "guiones": [
     {
       "mensajes": [
@@ -531,7 +531,7 @@
           "#Phishing"
         ]
       },
-      "estado": "pendiente",
+      "estado": "sustituido",
       "chat": [
         {
           "id": 70,
@@ -1015,6 +1015,11 @@
           "id": 124,
           "tipo": "paso",
           "fecha": 1798225789
+        },
+        {
+          "id": 125,
+          "tipo": "paso",
+          "fecha": 1798225835
         }
       ],
       "enlace": "https://brechas.es/brecha/heymondo-2026-12-23/",
@@ -1054,7 +1059,7 @@
           "#SeguroDeViaje"
         ]
       },
-      "estado": "pendiente"
+      "estado": "aprobado"
     }
   ]
 }

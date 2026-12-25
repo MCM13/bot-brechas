@@ -220,5 +220,48 @@
         "#ProtegeTusDatos"
       ]
     }
+  },
+  {
+    "enlace": "https://brechas.es/brecha/heymondo-2026-12-23/",
+    "titulo": "Descarga de informes con datos de clientes del seguro de viaje Heymondo",
+    "fecha": "2026-12-25T19:10:34+00:00",
+    "mensaje": 122,
+    "estado": "en_cola",
+    "intentos": 0,
+    "guion": {
+      "notificacion_ejemplo": {
+        "tipo": "correo",
+        "remitente": "Heymondo",
+        "mensaje": "Para tu reembolso, envíanos una copia de tu DNI."
+      },
+      "gancho_corto": "Ojo con este correo",
+      "gancho": "Te pueden pedir tu DNI para un falso reembolso.",
+      "empresa": "Heymondo",
+      "como_entraron": "Alguien entró sin autorización en informes guardados y los descargó.",
+      "datos": [
+        "DNI o pasaporte",
+        "Nombre",
+        "Correo"
+      ],
+      "estado": "sin confirmar",
+      "consejos": [
+        "Desconfía si piden pagos o tu documento",
+        "Escribe tú desde la app o web",
+        "Si necesitas ayuda, llama al 017"
+      ],
+      "texto_locucion": "Te pueden pedir tu DNI para un falso reembolso.\n\nLe ha pasado a clientes de Heymondo, el seguro de viaje. Alguien entró sin permiso y descargó informes con nombre, correo y DNI o pasaporte. Según la empresa, no salieron tarjetas ni contraseñas, y aún no sabe a cuántas personas afecta.\n\nSi has viajado con Heymondo, desconfía de cualquier mensaje que te pida pagos o una copia de tu documento, aunque cite tu número. Escríbeles tú desde su app o web. ¿Dudas? Llama gratis al 017.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+      "textos_pantalla": [
+        "TU DNI NO DEMUESTRA QUIÉN ESCRIBE",
+        "ANTES DE PAGAR, DESCONFÍA",
+        "MEJOR ESCRIBE TÚ"
+      ],
+      "hashtags": [
+        "#Ciberseguridad",
+        "#Heymondo",
+        "#Phishing",
+        "#ProtegeTusDatos",
+        "#SeguroDeViaje"
+      ]
+    }
   }
 ]
