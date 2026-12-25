@@ -721,6 +721,80 @@
         ]
       },
       "estado": "pendiente"
+    },
+    {
+      "mensajes": [
+        107
+      ],
+      "enlace": "https://brechas.es/brecha/mistral-2026-12-24/",
+      "titulo": "Acceso a entornos de trabajo de usuarios de Vibe, el asistente de Mistral",
+      "guion": {
+        "gancho": "Subes archivos a una IA: tus contraseñas podrían quedar expuestas.",
+        "empresa": "Mistral AI",
+        "como_entraron": "Un tercero sin identificar entró en espacios temporales en la nube.",
+        "datos": [
+          "Claves guardadas",
+          "Código fuente",
+          "Archivos subidos"
+        ],
+        "estado": "sin confirmar",
+        "consejos": [
+          "Revoca y cambia claves, tokens y contraseñas.",
+          "Revisa la actividad en Mistral y GitHub.",
+          "Si necesitas ayuda, llama al 017."
+        ],
+        "texto_locucion": "Subes archivos a una IA: tus contraseñas podrían quedar expuestas.\n\nMistral avisó de un acceso no autorizado en su asistente Vibe. Un tercero entró en un número limitado de espacios temporales. Son los creados el 3 y el 4 de noviembre. Según el aviso, pudieron quedar expuestas claves guardadas. También código fuente y archivos subidos. Mistral no puede precisar qué se copió.\n\nSi usaste Vibe esos dos días, actúa. Revoca y cambia claves, tokens y contraseñas que pudieran estar allí. Revisa la actividad de tus cuentas de Mistral y GitHub. Si necesitas ayuda, llama al 017, la línea gratuita de INCIBE.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "textos_pantalla": [
+          "LO QUE SUBES PUEDE QUEDAR EXPUESTO",
+          "UNA CLAVE GUARDADA PUEDE EXPONERSE",
+          "SI PUDO QUEDAR EXPUESTA, CÁMBIALA"
+        ],
+        "hashtags": [
+          "#Ciberseguridad",
+          "#InteligenciaArtificial",
+          "#Contraseñas",
+          "#BrechaDeDatos",
+          "#MistralAI"
+        ]
+      },
+      "estado": "pendiente"
+    },
+    {
+      "mensajes": [
+        108
+      ],
+      "enlace": "https://brechas.es/brecha/dibaq-2026-12-24/",
+      "titulo": "Intento de acceso a la tienda en línea de Dibaq con posibles datos de clientes",
+      "guion": {
+        "gancho": "Tu dinero puede peligrar con un mensaje que cite tu DNI.",
+        "empresa": "Dibaq",
+        "como_entraron": "Intento de acceso no autorizado a su tienda en línea.",
+        "datos": [
+          "DNI o CIF",
+          "Dirección",
+          "Teléfono"
+        ],
+        "estado": "sin confirmar",
+        "consejos": [
+          "Cambia tu contraseña de Dibaq",
+          "Cámbiala también donde la repitas",
+          "Desconfía si piden pagos, tarjeta o contraseñas"
+        ],
+        "texto_locucion": "Tu dinero puede peligrar con un mensaje que cite tu DNI.\n\nDibaq, fabricante de comida para mascotas, detectó un intento de acceso. Fue el 24 de diciembre de 2026, en su tienda online. Podrían haber quedado expuestos DNI o CIF, dirección y teléfono. Está sin confirmar si alguien llegó a ver los datos. La empresa excluye los datos bancarios y de tarjetas.\n\nSi te afecta, cambia tu contraseña de Dibaq. Cámbiala también en cualquier otra web donde la repitas. Y desconfía de mensajes que citen tu nombre, dirección o DNI. Sobre todo si piden un pago, tu tarjeta o una contraseña.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "textos_pantalla": [
+          "QUE SEPA TU DNI NO BASTA",
+          "ANTES DE PAGAR, DESCONFÍA",
+          "CONTRASEÑA REPETIDA, CÁMBIALA"
+        ],
+        "hashtags": [
+          "#Ciberseguridad",
+          "#ProtecciónDeDatos",
+          "#DNI",
+          "#Contraseñas",
+          "#Dibaq"
+        ]
+      },
+      "estado": "pendiente"
     }
   ]
 }
