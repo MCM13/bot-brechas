@@ -931,13 +931,7 @@
         ]
       },
       "estado": "sustituido",
-      "chat": [
-        {
-          "id": 105,
-          "tipo": "aviso",
-          "fecha": 1798163650
-        }
-      ]
+      "chat": []
     },
     {
       "mensajes": [
