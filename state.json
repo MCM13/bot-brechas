@@ -1049,6 +1049,171 @@
         ]
       },
       "estado": "clip_enviado"
+    },
+    {
+      "mensajes": [
+        133
+      ],
+      "chat": [
+        {
+          "id": 127,
+          "tipo": "aviso",
+          "fecha": 1798247718
+        },
+        {
+          "id": 133,
+          "tipo": "guion",
+          "fecha": 1798247718
+        }
+      ],
+      "enlace": "https://brechas.es/brecha/hiberus-2023-06-12/",
+      "titulo": "Robo de contratos y nóminas de empleados de la tecnológica Hiberus",
+      "guion": {
+        "notificacion_ejemplo": {
+          "tipo": "correo",
+          "remitente": "Recursos Humanos",
+          "mensaje": "Hay un error en tu nómina. Confirma tu DNI hoy."
+        },
+        "gancho_corto": "Ojo con este correo",
+        "gancho": "Tu nómina puede servir de anzuelo para estafarte.",
+        "empresa": "Hiberus",
+        "como_entraron": "Sufrió un ciberataque a parte de sus sistemas.",
+        "datos": [
+          "Contratos",
+          "Nóminas",
+          "DNI o pasaporte"
+        ],
+        "estado": "confirmado",
+        "consejos": [
+          "Desconfía si piden pagos o más datos",
+          "Revisa los cargos de tu cuenta de nómina",
+          "Si necesitas ayuda, llama al 017"
+        ],
+        "texto_locucion": "Ojo con este correo falso.\n\nTu nómina puede servir de anzuelo para estafarte.\n\nLa tecnológica Hiberus reconoció un robo de contratos y nóminas de empleados. También pudo exponerse el DNI o pasaporte. Avisó de que podrían difundir lo robado.\n\n¿Trabajaste allí antes de junio de 2023? Desconfía si citan tu sueldo o DNI y piden datos o pagos. Revisa los cargos de la cuenta donde cobrabas la nómina. Si necesitas ayuda, llama al 017.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "textos_pantalla": [
+          "UN DATO REAL PUEDE ENGAÑARTE",
+          "TU SUELDO PUEDE SER EL CEBO",
+          "ANTES DE DAR DATOS, DESCONFÍA"
+        ],
+        "hashtags": [
+          "#Ciberseguridad",
+          "#Estafas",
+          "#Nómina",
+          "#ProtegeTusDatos",
+          "#Phishing"
+        ]
+      },
+      "estado": "pendiente"
+    },
+    {
+      "mensajes": [
+        134
+      ],
+      "chat": [
+        {
+          "id": 128,
+          "tipo": "aviso",
+          "fecha": 1798247734
+        },
+        {
+          "id": 134,
+          "tipo": "guion",
+          "fecha": 1798247734
+        }
+      ],
+      "enlace": "https://brechas.es/brecha/shelly-2026-12-18/",
+      "titulo": "Descarga de datos de cuentas de Shelly Cloud, la nube de los dispositivos Shelly",
+      "guion": {
+        "notificacion_ejemplo": {
+          "tipo": "correo",
+          "remitente": "Soporte Shelly",
+          "mensaje": "Tu cuenta está en riesgo. Cambia tu contraseña desde aquí."
+        },
+        "gancho_corto": "Ojo con este correo",
+        "gancho": "Tu costumbre de repetir contraseña puede poner otras cuentas en riesgo.",
+        "empresa": "Shelly",
+        "como_entraron": "Alguien usó una clave técnica robada para entrar en sus sistemas.",
+        "datos": [
+          "Contraseñas cifradas",
+          "Correos",
+          "Direcciones IP"
+        ],
+        "estado": "confirmado",
+        "consejos": [
+          "Cambia la contraseña desde la app Shelly",
+          "Cámbiala también donde la repitas",
+          "No abras enlaces sobre este incidente"
+        ],
+        "texto_locucion": "Desconfía de un correo así.\n\nTu costumbre de repetir contraseña puede poner otras cuentas en riesgo.\n\nAlguien entró en Shelly, marca de domótica, con una clave robada. Descargó copias con datos de clientes. Pudieron quedar expuestos contraseñas cifradas, correos y direcciones IP.\n\nSi tienes cuenta de Shelly, cambia la contraseña desde la app. Cámbiala también en todas las otras webs donde la repitas. Y no abras enlaces de correos sobre este incidente.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "textos_pantalla": [
+          "UNA CONTRASEÑA REPETIDA ES UN RIESGO",
+          "LAS CONTRASEÑAS CORTAS SE PUEDEN ADIVINAR",
+          "ANTES DE PINCHAR, DESCONFÍA"
+        ],
+        "hashtags": [
+          "#Ciberseguridad",
+          "#Contraseñas",
+          "#Shelly",
+          "#Phishing",
+          "#Domótica"
+        ]
+      },
+      "estado": "pendiente"
+    },
+    {
+      "mensajes": [
+        135
+      ],
+      "chat": [
+        {
+          "id": 130,
+          "tipo": "aviso",
+          "fecha": 1798247752
+        },
+        {
+          "id": 135,
+          "tipo": "guion",
+          "fecha": 1798247752
+        }
+      ],
+      "enlace": "https://brechas.es/brecha/zerotier-2026-12-25/",
+      "titulo": "Intrusión en los sistemas de ZeroTier, el servicio para crear redes privadas",
+      "guion": {
+        "notificacion_ejemplo": {
+          "tipo": "correo",
+          "remitente": "Soporte ZeroTier",
+          "mensaje": "Hubo una intrusión. Entra aquí y confirma tu contraseña."
+        },
+        "gancho_corto": "Cuidado con este correo",
+        "gancho": "Tu contraseña puede quedar expuesta si atacan un servicio que usas.",
+        "empresa": "ZeroTier",
+        "como_entraron": "Una intrusión alcanzó sus sistemas, según sus primeras conclusiones.",
+        "datos": [
+          "Contraseñas cifradas",
+          "Nombres",
+          "Correos"
+        ],
+        "estado": "sin confirmar",
+        "consejos": [
+          "Crea redes nuevas y mueve tus dispositivos",
+          "Cambia la contraseña y reconfigura dos pasos",
+          "Revisa dispositivos y administradores que no reconozcas"
+        ],
+        "texto_locucion": "Ojo con un correo así.\n\nTu contraseña puede quedar expuesta si atacan un servicio que usas.\n\nZeroTier, para crear redes privadas, sufrió una intrusión. Pudieron quedar expuestos contraseñas cifradas, nombres y correos de administradores. ZeroTier no sabe si alguien obtuvo las claves.\n\nSi usas ZeroTier y te afecta, crea redes nuevas. Pasa allí todos tus dispositivos. Cambia la contraseña y reconfigura la verificación en dos pasos. Revisa si hay dispositivos o administradores que no reconoces.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "textos_pantalla": [
+          "TU CONTRASEÑA TAMBIÉN PUEDE QUEDAR EXPUESTA",
+          "CIFRADA, PERO CÁMBIALA SI TE AFECTA",
+          "VIGILA QUIÉN ESTÁ EN TU RED"
+        ],
+        "hashtags": [
+          "#Ciberseguridad",
+          "#ZeroTier",
+          "#BrechaDeDatos",
+          "#Contraseñas",
+          "#SeguridadDigital"
+        ]
+      },
+      "estado": "pendiente"
     }
   ]
 }
