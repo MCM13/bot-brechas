@@ -1318,6 +1318,61 @@
         ]
       },
       "estado": "clip_enviado"
+    },
+    {
+      "mensajes": [
+        165
+      ],
+      "chat": [
+        {
+          "id": 163,
+          "tipo": "aviso",
+          "fecha": 1798324823
+        },
+        {
+          "id": 165,
+          "tipo": "guion",
+          "fecha": 1798324823
+        }
+      ],
+      "enlace": "https://brechas.es/brecha/videoedicion-2026-12-20/",
+      "titulo": "Intrusión en el foro videoedicion.org, sin robo de datos confirmado",
+      "guion": {
+        "notificacion_ejemplo": {
+          "tipo": "correo",
+          "remitente": "Soporte del foro",
+          "mensaje": "Tu contraseña ha caducado. Cámbiala hoy desde este correo."
+        },
+        "gancho_corto": "Ojo con este correo",
+        "gancho": "Repetir tu contraseña puede poner en riesgo otras cuentas.",
+        "empresa": "videoedicion.org",
+        "como_entraron": "Con una cuenta nunca usada y, después, un fallo del foro.",
+        "datos": [
+          "Contraseñas cifradas",
+          "Correos",
+          "Nombres de usuario"
+        ],
+        "estado": "sin confirmar",
+        "consejos": [
+          "Cambia esa contraseña donde la repitas",
+          "Pide otra y activa la doble verificación",
+          "No abras enlaces de cambios no pedidos"
+        ],
+        "texto_locucion": "Cuidado con este correo.\n\nRepetir tu contraseña puede poner en riesgo otras cuentas.\n\nEl foro español de edición Videoedición sufrió un ataque. No descarta que el atacante se llevara datos. Pudieron quedar expuestos contraseñas cifradas, correos y nombres de usuario.\n\nSi te afecta, cambia esa contraseña donde la repitas. Para volver al foro, pide una nueva en su web. Activa la verificación en dos pasos. No abras enlaces de cambios que no pidas.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "textos_pantalla": [
+          "UNA CONTRASEÑA REPETIDA ES UN RIESGO",
+          "DESCONFÍA DEL CAMBIO NO PEDIDO",
+          "CADA WEB, SU PROPIA CONTRASEÑA"
+        ],
+        "hashtags": [
+          "#Ciberseguridad",
+          "#Contraseñas",
+          "#Phishing",
+          "#BrechaDeDatos",
+          "#EdicionDeVideo"
+        ]
+      },
+      "estado": "pendiente"
     }
   ]
 }
