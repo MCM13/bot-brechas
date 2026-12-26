@@ -1,6 +1,6 @@
 {
-  "offset": 501363678,
-  "ultima_actividad": 1798225835,
+  "offset": 501363679,
+  "ultima_actividad": 1798293278,
   "guiones": [
     {
       "mensajes": [
@@ -935,7 +935,12 @@
         {
           "id": 107,
           "tipo": "guion",
-          "fecha": null
+          "fecha": 1798163665
+        },
+        {
+          "id": 105,
+          "tipo": "aviso",
+          "fecha": 1798163650
         }
       ]
     },
@@ -1211,6 +1216,111 @@
           "#BrechaDeDatos",
           "#Contraseñas",
           "#SeguridadDigital"
+        ]
+      },
+      "estado": "pendiente"
+    },
+    {
+      "mensajes": [
+        157
+      ],
+      "chat": [
+        {
+          "id": 139,
+          "tipo": "aviso",
+          "fecha": 1798293260
+        },
+        {
+          "id": 157,
+          "tipo": "guion",
+          "fecha": 1798293260
+        }
+      ],
+      "enlace": "https://brechas.es/brecha/neinver-2026-03-11/",
+      "titulo": "Robo de archivos de Neinver, que gestiona los centros The Style Outlets",
+      "guion": {
+        "notificacion_ejemplo": {
+          "tipo": "correo",
+          "remitente": "Recursos Humanos",
+          "mensaje": "Para seguir con tu candidatura, envíanos foto del DNI."
+        },
+        "gancho_corto": "Ojo con este correo",
+        "gancho": "Tu DNI puede acabar en un robo de archivos.",
+        "empresa": "Neinver",
+        "como_entraron": "Entraron en algunos sistemas; hay pruebas de archivos descargados.",
+        "datos": [
+          "DNI o pasaporte",
+          "Datos de salud",
+          "Contacto"
+        ],
+        "estado": "sin confirmar",
+        "consejos": [
+          "Pregunta por escrito qué documentos tuyos tenían",
+          "Vigila contratos o altas a tu nombre",
+          "Comprueba cualquier pago en la web oficial"
+        ],
+        "texto_locucion": "Ojo con este correo.\n\nTu DNI puede acabar en un robo de archivos.\n\nNeinver, que gestiona The Style Outlets, sufrió un ciberataque. Pudieron quedar expuestos DNI o pasaporte, datos de salud y contacto. Los de salud son de accidentes.\n\nSi te afecta, pregunta a Neinver por escrito qué documentos tuyos tenían. Si guardaban tu DNI, vigila contratos o altas a tu nombre. Si te piden un pago, compruébalo abriendo tú la web oficial.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "textos_pantalla": [
+          "TU DNI PUEDE QUEDAR EXPUESTO",
+          "VIGILA LAS ALTAS A TU NOMBRE",
+          "ANTES DE PAGAR, COMPRUEBA"
+        ],
+        "hashtags": [
+          "#ciberseguridad",
+          "#brechadedatos",
+          "#DNI",
+          "#estafas",
+          "#TheStyleOutlets"
+        ]
+      },
+      "estado": "pendiente"
+    },
+    {
+      "mensajes": [
+        158
+      ],
+      "chat": [
+        {
+          "id": 158,
+          "tipo": "guion",
+          "fecha": 1798293278
+        }
+      ],
+      "enlace": "https://brechas.es/brecha/mistral-2026-12-24/",
+      "titulo": "Acceso a entornos de trabajo de usuarios de Vibe, el asistente de Mistral",
+      "guion": {
+        "notificacion_ejemplo": {
+          "tipo": "correo",
+          "remitente": "Mistral AI",
+          "mensaje": "Tu sesión de Vibe está en riesgo. Verifica tu contraseña."
+        },
+        "gancho_corto": "Cuidado con este correo",
+        "gancho": "Tu trabajo con una IA puede acabar en manos ajenas.",
+        "empresa": "Mistral AI",
+        "como_entraron": "Un tercero sin identificar entró en espacios temporales en la nube.",
+        "datos": [
+          "Claves guardadas",
+          "Código fuente",
+          "Archivos subidos"
+        ],
+        "estado": "sin confirmar",
+        "consejos": [
+          "Revoca y cambia claves, tokens y contraseñas",
+          "Revisa la actividad en Mistral y GitHub",
+          "Activa el segundo factor"
+        ],
+        "texto_locucion": "Cuidado con este correo urgente.\n\nTu trabajo con una IA puede acabar en manos ajenas.\n\nUn tercero entró en algunos espacios de Vibe, el asistente de Mistral. Pudieron quedar expuestas claves guardadas, código fuente y archivos subidos.\n\nSi usaste Vibe el 3 o el 4 de noviembre, actúa. Revoca y cambia claves, tokens y contraseñas que pudieran estar allí. Revisa también la actividad en Mistral y GitHub. Y activa el segundo factor.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "textos_pantalla": [
+          "LO QUE COMPARTES PUEDE QUEDAR EXPUESTO",
+          "CLAVE EN RIESGO, CLAVE NUEVA",
+          "CONTRASEÑA REPETIDA, CÁMBIALA TAMBIÉN"
+        ],
+        "hashtags": [
+          "#Ciberseguridad",
+          "#InteligenciaArtificial",
+          "#MistralAI",
+          "#Contraseñas",
+          "#Programación"
         ]
       },
       "estado": "pendiente"
