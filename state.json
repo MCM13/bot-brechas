@@ -1,6 +1,6 @@
 {
-  "offset": 501363679,
-  "ultima_actividad": 1798293278,
+  "offset": 501363680,
+  "ultima_actividad": 1798302334,
   "guiones": [
     {
       "mensajes": [
@@ -930,7 +930,7 @@
           "#MistralAI"
         ]
       },
-      "estado": "pendiente",
+      "estado": "sustituido",
       "chat": [
         {
           "id": 107,
@@ -1284,6 +1284,11 @@
           "id": 158,
           "tipo": "guion",
           "fecha": 1798293278
+        },
+        {
+          "id": 161,
+          "tipo": "paso",
+          "fecha": 1798302334
         }
       ],
       "enlace": "https://brechas.es/brecha/mistral-2026-12-24/",
@@ -1323,7 +1328,7 @@
           "#Programación"
         ]
       },
-      "estado": "pendiente"
+      "estado": "aprobado"
     }
   ]
 }

@@ -263,5 +263,48 @@
         "#SeguroDeViaje"
       ]
     }
+  },
+  {
+    "enlace": "https://brechas.es/brecha/mistral-2026-12-24/",
+    "titulo": "Acceso a entornos de trabajo de usuarios de Vibe, el asistente de Mistral",
+    "fecha": "2026-12-26T16:25:33+00:00",
+    "mensaje": 158,
+    "estado": "en_cola",
+    "intentos": 0,
+    "guion": {
+      "notificacion_ejemplo": {
+        "tipo": "correo",
+        "remitente": "Mistral AI",
+        "mensaje": "Tu sesión de Vibe está en riesgo. Verifica tu contraseña."
+      },
+      "gancho_corto": "Cuidado con este correo",
+      "gancho": "Tu trabajo con una IA puede acabar en manos ajenas.",
+      "empresa": "Mistral AI",
+      "como_entraron": "Un tercero sin identificar entró en espacios temporales en la nube.",
+      "datos": [
+        "Claves guardadas",
+        "Código fuente",
+        "Archivos subidos"
+      ],
+      "estado": "sin confirmar",
+      "consejos": [
+        "Revoca y cambia claves, tokens y contraseñas",
+        "Revisa la actividad en Mistral y GitHub",
+        "Activa el segundo factor"
+      ],
+      "texto_locucion": "Cuidado con este correo urgente.\n\nTu trabajo con una IA puede acabar en manos ajenas.\n\nUn tercero entró en algunos espacios de Vibe, el asistente de Mistral. Pudieron quedar expuestas claves guardadas, código fuente y archivos subidos.\n\nSi usaste Vibe el 3 o el 4 de noviembre, actúa. Revoca y cambia claves, tokens y contraseñas que pudieran estar allí. Revisa también la actividad en Mistral y GitHub. Y activa el segundo factor.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+      "textos_pantalla": [
+        "LO QUE COMPARTES PUEDE QUEDAR EXPUESTO",
+        "CLAVE EN RIESGO, CLAVE NUEVA",
+        "CONTRASEÑA REPETIDA, CÁMBIALA TAMBIÉN"
+      ],
+      "hashtags": [
+        "#Ciberseguridad",
+        "#InteligenciaArtificial",
+        "#MistralAI",
+        "#Contraseñas",
+        "#Programación"
+      ]
+    }
   }
 ]
