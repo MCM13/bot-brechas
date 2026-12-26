@@ -933,11 +933,6 @@
       "estado": "sustituido",
       "chat": [
         {
-          "id": 107,
-          "tipo": "guion",
-          "fecha": 1798163665
-        },
-        {
           "id": 105,
           "tipo": "aviso",
           "fecha": 1798163650
@@ -1286,9 +1281,9 @@
           "fecha": 1798293278
         },
         {
-          "id": 161,
-          "tipo": "paso",
-          "fecha": 1798302334
+          "id": 162,
+          "tipo": "video",
+          "fecha": 1798302427
         }
       ],
       "enlace": "https://brechas.es/brecha/mistral-2026-12-24/",
@@ -1328,7 +1323,7 @@
           "#Programación"
         ]
       },
-      "estado": "aprobado"
+      "estado": "clip_enviado"
     }
   ]
 }

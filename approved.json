@@ -269,8 +269,8 @@
     "titulo": "Acceso a entornos de trabajo de usuarios de Vibe, el asistente de Mistral",
     "fecha": "2026-12-26T16:25:33+00:00",
     "mensaje": 158,
-    "estado": "en_cola",
-    "intentos": 0,
+    "estado": "clip_enviado",
+    "intentos": 1,
     "guion": {
       "notificacion_ejemplo": {
         "tipo": "correo",
