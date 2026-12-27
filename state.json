@@ -1,6 +1,6 @@
 {
-  "offset": 501363680,
-  "ultima_actividad": 1798302334,
+  "offset": 501363681,
+  "ultima_actividad": 1798378515,
   "guiones": [
     {
       "mensajes": [
@@ -1355,7 +1355,9 @@
     },
     {
       "mensajes": [
-        170
+        170,
+        172,
+        173
       ],
       "chat": [
         {
@@ -1367,6 +1369,16 @@
           "id": 170,
           "tipo": "guion",
           "fecha": 1798378396
+        },
+        {
+          "id": 172,
+          "tipo": "texto",
+          "fecha": 1798378456
+        },
+        {
+          "id": 173,
+          "tipo": "paso",
+          "fecha": 1798378515
         }
       ],
       "enlace": "https://brechas.es/brecha/adt-2026-12-27/",
@@ -1378,7 +1390,7 @@
           "mensaje": "Llamamos de ADT. Confirme su palabra clave, por favor."
         },
         "gancho_corto": "Ojo con esta llamada",
-        "gancho": "Tus datos pueden hacer que una llamada falsa parezca real.",
+        "gancho": "Te pueden llamar de ADT sabiendo tu palabra clave.",
         "empresa": "ADT",
         "como_entraron": "Posible acceso no autorizado en una plataforma de un antiguo proveedor.",
         "datos": [
@@ -1392,7 +1404,7 @@
           "Cuelga y llama tú a ADT.",
           "No abras a técnicos no solicitados."
         ],
-        "texto_locucion": "Mucho ojo con esta llamada.\n\nTus datos pueden hacer que una llamada falsa parezca real.\n\nADT España avisa de un posible acceso a datos en un antiguo proveedor. Pudieron quedar expuestas palabra clave, contraclave y dirección. El alcance está por confirmar.\n\nSi te afecta, cambia tu palabra clave y contraclave llamando a ADT. Si llaman en nombre de ADT, cuelga y llama tú. No abras a visitas técnicas que no hayas pedido.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "texto_locucion": "Te pueden llamar de ADT sabiendo tu palabra clave.\n\nADT España ha avisado de un posible acceso a datos de sus clientes en la plataforma de un antiguo proveedor: nombre, dirección, palabra clave y contraclave. Según ADT, el código que desactiva la alarma no salió, y con estos datos no se puede controlar el sistema.\n\nSi eres cliente, llama a ADT y cambia tu palabra clave y contraclave. Si te llaman en su nombre, cuelga y llama tú. Y no abras la puerta a técnicos que no hayas pedido.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
         "textos_pantalla": [
           "SABER TU DIRECCIÓN NO DEMUESTRA NADA",
           "TU CLAVE NO SE REGALA",
