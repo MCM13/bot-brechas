@@ -983,28 +983,7 @@
         123,
         124
       ],
-      "chat": [
-        {
-          "id": 121,
-          "tipo": "aviso",
-          "fecha": 1798225555
-        },
-        {
-          "id": 122,
-          "tipo": "guion",
-          "fecha": 1798225555
-        },
-        {
-          "id": 123,
-          "tipo": "texto",
-          "fecha": 1798225762
-        },
-        {
-          "id": 126,
-          "tipo": "video",
-          "fecha": 1798225919
-        }
-      ],
+      "chat": [],
       "enlace": "https://brechas.es/brecha/heymondo-2026-12-23/",
       "titulo": "Descarga de informes con datos de clientes del seguro de viaje Heymondo",
       "guion": {
@@ -1370,6 +1349,116 @@
           "#Phishing",
           "#BrechaDeDatos",
           "#EdicionDeVideo"
+        ]
+      },
+      "estado": "pendiente"
+    },
+    {
+      "mensajes": [
+        170
+      ],
+      "chat": [
+        {
+          "id": 168,
+          "tipo": "aviso",
+          "fecha": 1798378396
+        },
+        {
+          "id": 170,
+          "tipo": "guion",
+          "fecha": 1798378396
+        }
+      ],
+      "enlace": "https://brechas.es/brecha/adt-2026-12-27/",
+      "titulo": "Posible acceso a datos y palabras clave de clientes de ADT",
+      "guion": {
+        "notificacion_ejemplo": {
+          "tipo": "llamada",
+          "remitente": "ADT Seguridad",
+          "mensaje": "Llamamos de ADT. Confirme su palabra clave, por favor."
+        },
+        "gancho_corto": "Ojo con esta llamada",
+        "gancho": "Tus datos pueden hacer que una llamada falsa parezca real.",
+        "empresa": "ADT",
+        "como_entraron": "Posible acceso no autorizado en una plataforma de un antiguo proveedor.",
+        "datos": [
+          "Palabra clave",
+          "Contraclave",
+          "Dirección"
+        ],
+        "estado": "sin confirmar",
+        "consejos": [
+          "Cambia tu palabra clave y contraclave.",
+          "Cuelga y llama tú a ADT.",
+          "No abras a técnicos no solicitados."
+        ],
+        "texto_locucion": "Mucho ojo con esta llamada.\n\nTus datos pueden hacer que una llamada falsa parezca real.\n\nADT España avisa de un posible acceso a datos en un antiguo proveedor. Pudieron quedar expuestas palabra clave, contraclave y dirección. El alcance está por confirmar.\n\nSi te afecta, cambia tu palabra clave y contraclave llamando a ADT. Si llaman en nombre de ADT, cuelga y llama tú. No abras a visitas técnicas que no hayas pedido.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "textos_pantalla": [
+          "SABER TU DIRECCIÓN NO DEMUESTRA NADA",
+          "TU CLAVE NO SE REGALA",
+          "CUELGA Y LLAMA TÚ"
+        ],
+        "hashtags": [
+          "#Ciberseguridad",
+          "#ADT",
+          "#Estafas",
+          "#ProtegeTusDatos",
+          "#BrechaDeDatos"
+        ]
+      },
+      "estado": "pendiente"
+    },
+    {
+      "mensajes": [
+        171
+      ],
+      "chat": [
+        {
+          "id": 169,
+          "tipo": "aviso",
+          "fecha": 1798378412
+        },
+        {
+          "id": 171,
+          "tipo": "guion",
+          "fecha": 1798378412
+        }
+      ],
+      "enlace": "https://brechas.es/brecha/beneste-2026-12-27/",
+      "titulo": "Descarga de datos de clientes de Beneste Hoteles a través de Fideltour",
+      "guion": {
+        "notificacion_ejemplo": {
+          "tipo": "correo",
+          "remitente": "Reservas Beneste",
+          "mensaje": "Para confirmar tu reserva, realiza el pago hoy."
+        },
+        "gancho_corto": "Ojo con este correo",
+        "gancho": "Tu dinero puede peligrar si un mensaje pide confirmar tu reserva.",
+        "empresa": "Beneste Hoteles",
+        "como_entraron": "Usaron las credenciales del proveedor del wifi de sus hoteles.",
+        "datos": [
+          "DNI o pasaporte",
+          "Teléfono",
+          "Correo"
+        ],
+        "estado": "sin confirmar",
+        "consejos": [
+          "No pagues ni abras el enlace",
+          "Llama a Beneste al 951 592 800",
+          "Vigila contratos o altas a tu nombre"
+        ],
+        "texto_locucion": "Cuidado con este correo falso.\n\nTu dinero puede peligrar si un mensaje pide confirmar tu reserva.\n\nAlguien descargó datos de clientes de Beneste Hoteles. Usó las claves del proveedor del wifi. Pudieron quedar expuestos DNI o pasaporte, teléfono y correo.\n\nSi te afecta y te piden pagar para confirmar tu reserva, no pagues. Tampoco abras el enlace. Llama a Beneste al 951 592 800. Y vigila contratos o altas a tu nombre.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "textos_pantalla": [
+          "QUE CITEN DATOS REALES NO BASTA",
+          "ANTES DE PAGAR, COMPRUEBA",
+          "UN PROVEEDOR PUEDE SER LA PUERTA"
+        ],
+        "hashtags": [
+          "#Ciberseguridad",
+          "#BrechaDeDatos",
+          "#Estafas",
+          "#Hoteles",
+          "#Privacidad"
         ]
       },
       "estado": "pendiente"
