@@ -306,5 +306,48 @@
         "#Programación"
       ]
     }
+  },
+  {
+    "enlace": "https://brechas.es/brecha/adt-2026-12-27/",
+    "titulo": "Posible acceso a datos y palabras clave de clientes de ADT",
+    "fecha": "2026-12-27T13:36:02+00:00",
+    "mensaje": 170,
+    "estado": "en_cola",
+    "intentos": 0,
+    "guion": {
+      "notificacion_ejemplo": {
+        "tipo": "llamada",
+        "remitente": "ADT Seguridad",
+        "mensaje": "Llamamos de ADT. Confirme su palabra clave, por favor."
+      },
+      "gancho_corto": "Ojo con esta llamada",
+      "gancho": "Te pueden llamar de ADT sabiendo tu palabra clave.",
+      "empresa": "ADT",
+      "como_entraron": "Posible acceso no autorizado en una plataforma de un antiguo proveedor.",
+      "datos": [
+        "Palabra clave",
+        "Contraclave",
+        "Dirección"
+      ],
+      "estado": "sin confirmar",
+      "consejos": [
+        "Cambia tu palabra clave y contraclave.",
+        "Cuelga y llama tú a ADT.",
+        "No abras a técnicos no solicitados."
+      ],
+      "texto_locucion": "Te pueden llamar de ADT sabiendo tu palabra clave.\n\nADT España ha avisado de un posible acceso a datos de sus clientes en la plataforma de un antiguo proveedor: nombre, dirección, palabra clave y contraclave. Según ADT, el código que desactiva la alarma no salió, y con estos datos no se puede controlar el sistema.\n\nSi eres cliente, llama a ADT y cambia tu palabra clave y contraclave. Si te llaman en su nombre, cuelga y llama tú. Y no abras la puerta a técnicos que no hayas pedido.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+      "textos_pantalla": [
+        "SABER TU DIRECCIÓN NO DEMUESTRA NADA",
+        "TU CLAVE NO SE REGALA",
+        "CUELGA Y LLAMA TÚ"
+      ],
+      "hashtags": [
+        "#Ciberseguridad",
+        "#ADT",
+        "#Estafas",
+        "#ProtegeTusDatos",
+        "#BrechaDeDatos"
+      ]
+    }
   }
 ]

@@ -1,6 +1,6 @@
 {
-  "offset": 501363681,
-  "ultima_actividad": 1798378515,
+  "offset": 501363682,
+  "ultima_actividad": 1798378563,
   "guiones": [
     {
       "mensajes": [
@@ -1379,6 +1379,11 @@
           "id": 173,
           "tipo": "paso",
           "fecha": 1798378515
+        },
+        {
+          "id": 174,
+          "tipo": "paso",
+          "fecha": 1798378563
         }
       ],
       "enlace": "https://brechas.es/brecha/adt-2026-12-27/",
@@ -1418,7 +1423,7 @@
           "#BrechaDeDatos"
         ]
       },
-      "estado": "pendiente"
+      "estado": "aprobado"
     },
     {
       "mensajes": [
