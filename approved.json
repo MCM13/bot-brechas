@@ -312,8 +312,8 @@
     "titulo": "Posible acceso a datos y palabras clave de clientes de ADT",
     "fecha": "2026-12-27T13:36:02+00:00",
     "mensaje": 170,
-    "estado": "en_cola",
-    "intentos": 0,
+    "estado": "clip_enviado",
+    "intentos": 1,
     "guion": {
       "notificacion_ejemplo": {
         "tipo": "llamada",

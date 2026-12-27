@@ -1376,14 +1376,9 @@
           "fecha": 1798378456
         },
         {
-          "id": 173,
-          "tipo": "paso",
-          "fecha": 1798378515
-        },
-        {
-          "id": 174,
-          "tipo": "paso",
-          "fecha": 1798378563
+          "id": 175,
+          "tipo": "video",
+          "fecha": 1798378645
         }
       ],
       "enlace": "https://brechas.es/brecha/adt-2026-12-27/",
@@ -1423,7 +1418,7 @@
           "#BrechaDeDatos"
         ]
       },
-      "estado": "aprobado"
+      "estado": "clip_enviado"
     },
     {
       "mensajes": [
