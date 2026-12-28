@@ -1247,18 +1247,7 @@
       "mensajes": [
         158
       ],
-      "chat": [
-        {
-          "id": 158,
-          "tipo": "guion",
-          "fecha": 1798293278
-        },
-        {
-          "id": 162,
-          "tipo": "video",
-          "fecha": 1798302427
-        }
-      ],
+      "chat": [],
       "enlace": "https://brechas.es/brecha/mistral-2026-12-24/",
       "titulo": "Acceso a entornos de trabajo de usuarios de Vibe, el asistente de Mistral",
       "guion": {
@@ -1471,6 +1460,171 @@
           "#Estafas",
           "#Hoteles",
           "#Privacidad"
+        ]
+      },
+      "estado": "pendiente"
+    },
+    {
+      "mensajes": [
+        181
+      ],
+      "chat": [
+        {
+          "id": 176,
+          "tipo": "aviso",
+          "fecha": 1798460107
+        },
+        {
+          "id": 181,
+          "tipo": "guion",
+          "fecha": 1798460107
+        }
+      ],
+      "enlace": "https://brechas.es/brecha/housfy-2025-07-06/",
+      "titulo": "Acceso a la base de datos de clientes de Housfy, con su DNI",
+      "guion": {
+        "notificacion_ejemplo": {
+          "tipo": "llamada",
+          "remitente": "Housfy",
+          "mensaje": "Llamo por su vivienda. Falta abonar una señal hoy."
+        },
+        "gancho_corto": "Ojo con esta llamada",
+        "gancho": "Tu DNI puede servir de cebo para pedirte un pago.",
+        "empresa": "Housfy",
+        "como_entraron": "Acceso no autorizado a su base de datos de clientes.",
+        "datos": [
+          "DNI o pasaporte",
+          "Teléfono",
+          "Correo"
+        ],
+        "estado": "sin confirmar",
+        "consejos": [
+          "Desconfía si citan tu DNI y piden dinero",
+          "Contacta tú con la empresa para comprobarlo",
+          "Revisa si recibes contratos que no pediste"
+        ],
+        "texto_locucion": "Cuidado con esta llamada.\n\nTu DNI puede servir de cebo para pedirte un pago.\n\nHubo un acceso no autorizado a la base de clientes de Housfy. Pudieron quedar expuestos el DNI o pasaporte, el teléfono y el correo.\n\nSi has comprado, vendido o alquilado con Housfy, haz esto. Desconfía si citan tu DNI y piden dinero. Contacta tú con la empresa para comprobarlo. Y revisa si recibes contratos que no has pedido.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "textos_pantalla": [
+          "CITAR TU DNI NO BASTA",
+          "ANTES DE PAGAR, COMPRUEBA",
+          "CONTACTA TÚ CON LA EMPRESA"
+        ],
+        "hashtags": [
+          "#Ciberseguridad",
+          "#Estafas",
+          "#ProtegeTuDNI",
+          "#Housfy",
+          "#BrechaDeDatos"
+        ]
+      },
+      "estado": "pendiente"
+    },
+    {
+      "mensajes": [
+        182
+      ],
+      "chat": [
+        {
+          "id": 178,
+          "tipo": "aviso",
+          "fecha": 1798460140
+        },
+        {
+          "id": 182,
+          "tipo": "guion",
+          "fecha": 1798460140
+        }
+      ],
+      "enlace": "https://brechas.es/brecha/ccvc-2026-12-24/",
+      "titulo": "Acceso a datos de veterinarios en una antigua web de su Consell en Cataluña",
+      "guion": {
+        "notificacion_ejemplo": {
+          "tipo": "sms",
+          "remitente": "Colegio Veterinario",
+          "mensaje": "Tienes un recibo pendiente. Confirma hoy tu cuenta bancaria."
+        },
+        "gancho_corto": "Cuidado con este SMS",
+        "gancho": "Tu cuenta bancaria puede seguir guardada en una web antigua.",
+        "empresa": "Col·legis Veterinaris de Catalunya",
+        "como_entraron": "Acceso no autorizado a la base de datos de una antigua web.",
+        "datos": [
+          "Cuentas bancarias",
+          "DNI o pasaporte",
+          "Contraseñas"
+        ],
+        "estado": "sin confirmar",
+        "consejos": [
+          "Revisa tu cuenta y avisa al banco.",
+          "Cambia esa contraseña donde la repitas.",
+          "Comprueba los pagos en la web oficial."
+        ],
+        "texto_locucion": "Cuidado con este SMS.\n\nTu cuenta bancaria puede seguir guardada en una web antigua.\n\nEl Consell de Col·legis Veterinaris de Catalunya sufrió un acceso no autorizado. Fue en una web antigua. Pudieron quedar expuestos cuentas bancarias, DNI o pasaporte y contraseñas.\n\nSi te afecta, revisa tu cuenta. Avisa al banco ante cargos desconocidos. Cambia esa contraseña donde la hayas repetido. Si te piden un pago, compruébalo tú en la web oficial.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "textos_pantalla": [
+          "UNA WEB ANTIGUA TAMBIÉN IMPORTA",
+          "CONTRASEÑA REPETIDA, RIESGO QUE CONTINÚA",
+          "ANTES DE PAGAR, COMPRUEBA"
+        ],
+        "hashtags": [
+          "#Ciberseguridad",
+          "#BrechaDeDatos",
+          "#Veterinarios",
+          "#Phishing",
+          "#ProtegeTusDatos"
+        ]
+      },
+      "estado": "pendiente"
+    },
+    {
+      "mensajes": [
+        183
+      ],
+      "chat": [
+        {
+          "id": 179,
+          "tipo": "aviso",
+          "fecha": 1798460162
+        },
+        {
+          "id": 183,
+          "tipo": "guion",
+          "fecha": 1798460162
+        }
+      ],
+      "enlace": "https://brechas.es/brecha/ecoarrels-2026-12-24/",
+      "titulo": "Copia de datos de familias de los comedores escolares de Ecoarrels",
+      "guion": {
+        "notificacion_ejemplo": {
+          "tipo": "sms",
+          "remitente": "Comedor escolar",
+          "mensaje": "Recibo del comedor devuelto. Confirma hoy tu cuenta para pagarlo."
+        },
+        "gancho_corto": "Ojo con este SMS",
+        "gancho": "Tu cuenta bancaria puede quedar expuesta por un proveedor externo.",
+        "empresa": "Ecoarrels",
+        "como_entraron": "Por un ataque a Duma Interactiva, proveedor de su aplicación.",
+        "datos": [
+          "Cuentas bancarias",
+          "Salud",
+          "Contacto"
+        ],
+        "estado": "sin confirmar",
+        "consejos": [
+          "Revisa recibos y devuelve los desconocidos",
+          "Activa alertas de movimientos en tu cuenta",
+          "Desconfía si piden pagos o más datos"
+        ],
+        "texto_locucion": "Cuidado con este SMS del comedor.\n\nTu cuenta bancaria puede quedar expuesta por un proveedor externo.\n\nEcoarrels gestiona comedores escolares en Cataluña. Copiaron la base de datos del proveedor de su aplicación. La app guarda cuentas bancarias, salud en algunos casos y contacto.\n\nSi te afecta, revisa los recibos y devuelve los que no reconozcas. Activa alertas de movimientos en tu cuenta. Y desconfía si te piden pagos o datos sobre el comedor.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "textos_pantalla": [
+          "UN PROVEEDOR PUEDE EXPONER TU CUENTA",
+          "REVISA LOS RECIBOS DE TU CUENTA",
+          "AUNQUE CITEN A TUS HIJOS, DESCONFÍA"
+        ],
+        "hashtags": [
+          "#Ciberseguridad",
+          "#BrechaDeDatos",
+          "#ComedorEscolar",
+          "#Estafas",
+          "#ProtegeTusDatos"
         ]
       },
       "estado": "pendiente"
