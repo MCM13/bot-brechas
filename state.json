@@ -1628,6 +1628,280 @@
         ]
       },
       "estado": "pendiente"
+    },
+    {
+      "mensajes": [
+        190
+      ],
+      "chat": [
+        {
+          "id": 184,
+          "tipo": "aviso",
+          "fecha": 1798497216
+        },
+        {
+          "id": 190,
+          "tipo": "guion",
+          "fecha": 1798497216
+        }
+      ],
+      "enlace": "https://brechas.es/brecha/tdtprofesional-2026-12-28/",
+      "titulo": "Copia de datos de clientes de la tienda TDTprofesional",
+      "guion": {
+        "notificacion_ejemplo": {
+          "tipo": "sms",
+          "remitente": "TDTprofesional",
+          "mensaje": "Hay un problema con tu pedido. Confirma tu tarjeta hoy."
+        },
+        "gancho_corto": "Ojo con este SMS",
+        "gancho": "Tu contraseña repetida puede abrir tus otras cuentas.",
+        "empresa": "TDTprofesional",
+        "como_entraron": "Alguien entró en sus servidores; no consta cómo.",
+        "datos": [
+          "Contraseñas cifradas",
+          "DNI",
+          "Teléfonos"
+        ],
+        "estado": "confirmado",
+        "consejos": [
+          "Cambia la contraseña donde la repetías",
+          "Activa la verificación en dos pasos",
+          "Comprueba los pagos en la web oficial"
+        ],
+        "texto_locucion": "Mucho ojo con este SMS.\n\nTu contraseña repetida puede abrir tus otras cuentas.\n\nAlguien entró en los servidores de la tienda online de telecomunicaciones TDTprofesional. Copió datos de clientes y suscriptores. Según el caso, incluyen contraseñas cifradas, DNI y teléfonos.\n\nSi te afecta, cambia esa contraseña en las webs donde la repetías. Activa también la verificación en dos pasos. Y si te piden un pago, compruébalo tú en la web oficial.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "textos_pantalla": [
+          "UNA CONTRASEÑA REPETIDA ES UN RIESGO",
+          "UNA COMPRA REAL PUEDE SER CEBO",
+          "ANTES DE PAGAR, COMPRUEBA"
+        ],
+        "hashtags": [
+          "#Ciberseguridad",
+          "#BrechaDeDatos",
+          "#Contraseñas",
+          "#Estafas",
+          "#SeguridadDigital"
+        ]
+      },
+      "estado": "pendiente"
+    },
+    {
+      "mensajes": [
+        191
+      ],
+      "chat": [
+        {
+          "id": 185,
+          "tipo": "aviso",
+          "fecha": 1798497231
+        },
+        {
+          "id": 191,
+          "tipo": "guion",
+          "fecha": 1798497231
+        }
+      ],
+      "enlace": "https://brechas.es/brecha/elestio-2026-12-28/",
+      "titulo": "Intrusión en Elestio con acceso a servidores de sus clientes",
+      "guion": {
+        "notificacion_ejemplo": {
+          "tipo": "correo",
+          "remitente": "Soporte Elestio",
+          "mensaje": "Tienes un pago pendiente en tu cuenta. Revísalo hoy."
+        },
+        "gancho_corto": "Ojo con este correo",
+        "gancho": "Tu contraseña puede quedar expuesta si atacan a un proveedor.",
+        "empresa": "Elestio",
+        "como_entraron": "Por un servidor de desarrollo llegaron hasta servidores de clientes.",
+        "datos": [
+          "Contraseñas",
+          "Claves de API",
+          "Contacto"
+        ],
+        "estado": "sin confirmar",
+        "consejos": [
+          "Cambia contraseñas y claves de API.",
+          "Activa el segundo factor.",
+          "Comprueba cualquier pago en la web oficial."
+        ],
+        "texto_locucion": "Cuidado con un correo así.\n\nTu contraseña puede quedar expuesta si atacan a un proveedor.\n\nHan entrado en Elestio, que mantiene servidores de clientes. El atacante abrió archivos con contraseñas y claves de API. También pudo copiar nombres y datos de contacto.\n\nSi te afecta, cambia contraseñas y claves guardadas allí. Cámbialas también donde las repitas y activa el segundo factor. Si te piden un pago, compruébalo tú en la web oficial.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "textos_pantalla": [
+          "NO REPITAS TU CONTRASEÑA",
+          "ACTIVA EL SEGUNDO FACTOR",
+          "ANTES DE PAGAR, COMPRUEBA"
+        ],
+        "hashtags": [
+          "#Ciberseguridad",
+          "#Contraseñas",
+          "#BrechaDeDatos",
+          "#Phishing",
+          "#Elestio"
+        ]
+      },
+      "estado": "pendiente"
+    },
+    {
+      "mensajes": [
+        192
+      ],
+      "chat": [
+        {
+          "id": 186,
+          "tipo": "aviso",
+          "fecha": 1798497247
+        },
+        {
+          "id": 192,
+          "tipo": "guion",
+          "fecha": 1798497247
+        }
+      ],
+      "enlace": "https://brechas.es/brecha/alstom-2026-12-28/",
+      "titulo": "Posible exposición de datos de proveedores de Alstom",
+      "guion": {
+        "notificacion_ejemplo": {
+          "tipo": "correo",
+          "remitente": "Alstom Proveedores",
+          "mensaje": "Confirme su cuenta bancaria para cobrar la factura pendiente."
+        },
+        "gancho_corto": "Ojo con este correo",
+        "gancho": "Tu cuenta bancaria puede quedar expuesta por una empresa desconocida.",
+        "empresa": "Alstom",
+        "como_entraron": "Por un fallo en una empresa de software externa.",
+        "datos": [
+          "Cuentas bancarias",
+          "DNI o pasaporte",
+          "Facturas"
+        ],
+        "estado": "sin confirmar",
+        "consejos": [
+          "Llama a tu contacto en número conocido",
+          "Cambia tu contraseña de Inspire",
+          "Avisa a tu banco"
+        ],
+        "texto_locucion": "Cuidado con un correo así.\n\nTu cuenta bancaria puede quedar expuesta por una empresa desconocida.\n\nAlstom, fabricante de trenes, avisa de un incidente en una empresa de software. De sus proveedores pudieron quedar expuestos cuentas bancarias, DNI o pasaporte y facturas.\n\nSi eres proveedor de Alstom, desconfía si te piden confirmar una cuenta. Llama a tu contacto habitual, en un número que ya tuvieras. Cambia tu contraseña de Inspire y avisa a tu banco.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "textos_pantalla": [
+          "UNA FACTURA REAL PUEDE SER CEBO",
+          "ANTES DE PAGAR, LLAMA",
+          "UN CORREO NO BASTA"
+        ],
+        "hashtags": [
+          "#Ciberseguridad",
+          "#Alstom",
+          "#BrechaDeDatos",
+          "#Phishing",
+          "#Proveedores"
+        ]
+      },
+      "estado": "pendiente"
+    },
+    {
+      "mensajes": [
+        193
+      ],
+      "chat": [
+        {
+          "id": 188,
+          "tipo": "aviso",
+          "fecha": 1798497264
+        },
+        {
+          "id": 193,
+          "tipo": "guion",
+          "fecha": 1798497264
+        }
+      ],
+      "enlace": "https://brechas.es/brecha/freshdesk-2026-12-23/",
+      "titulo": "Acceso a datos de empresas que usan Freshdesk",
+      "guion": {
+        "notificacion_ejemplo": {
+          "tipo": "correo",
+          "remitente": "Atención al cliente",
+          "mensaje": "Sobre tu consulta: respóndenos con el código que acabas de recibir."
+        },
+        "gancho_corto": "Ojo con este correo",
+        "gancho": "Tu consulta a atención al cliente podría usarse para estafarte.",
+        "empresa": "Freshdesk",
+        "como_entraron": "Alguien entró en las bases de datos de Freshworks, dueña de Freshdesk.",
+        "datos": [
+          "Credenciales de empresas",
+          "Consultas de clientes"
+        ],
+        "estado": "sin confirmar",
+        "consejos": [
+          "Desconfía si piden pagos o códigos",
+          "Cambia contraseña y clave API de Freshdesk",
+          "Pide ayuda gratis en el 017"
+        ],
+        "texto_locucion": "Ojo con un correo así.\n\nTu consulta a atención al cliente podría usarse para estafarte.\n\nAlguien entró en las bases de datos de la empresa de Freshdesk. Es un programa de atención al cliente. Pudieron exponerse credenciales de empresas y consultas de clientes.\n\nDesconfía si citan tu consulta y piden pagos o códigos. Si tu empresa usa Freshdesk, cambia contraseña y clave de API. Si necesitas ayuda, llama gratis al cero diecisiete, de INCIBE.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "textos_pantalla": [
+          "TU CONSULTA PODRÍA SER EL CEBO",
+          "CITAR TU CONSULTA NO BASTA",
+          "ANTES DE PAGAR, DESCONFÍA"
+        ],
+        "hashtags": [
+          "#Ciberseguridad",
+          "#Freshdesk",
+          "#Phishing",
+          "#BrechaDeDatos",
+          "#Estafas"
+        ]
+      },
+      "estado": "pendiente"
+    },
+    {
+      "mensajes": [
+        194
+      ],
+      "chat": [
+        {
+          "id": 189,
+          "tipo": "aviso",
+          "fecha": 1798497284
+        },
+        {
+          "id": 194,
+          "tipo": "guion",
+          "fecha": 1798497284
+        }
+      ],
+      "enlace": "https://brechas.es/brecha/newskill-2026-12-28/",
+      "titulo": "Código malicioso en la antigua tienda en línea de Newskill",
+      "guion": {
+        "notificacion_ejemplo": {
+          "tipo": "sms",
+          "remitente": "Newskill",
+          "mensaje": "Tu pedido está retenido. Paga el envío para recibirlo."
+        },
+        "gancho_corto": "Ojo con este SMS",
+        "gancho": "Repetir contraseña puede poner en riesgo tus otras cuentas.",
+        "empresa": "Newskill",
+        "como_entraron": "Alguien entró en su antigua tienda online e instaló código malicioso.",
+        "datos": [
+          "Contraseña",
+          "DNI o pasaporte",
+          "Dirección"
+        ],
+        "estado": "sin confirmar",
+        "consejos": [
+          "Cambia esa contraseña donde la repitas",
+          "Activa el segundo factor",
+          "Comprueba cualquier pago en la web oficial"
+        ],
+        "texto_locucion": "Cuidado con este SMS falso.\n\nRepetir contraseña puede poner en riesgo tus otras cuentas.\n\nNewskill avisa de que había código malicioso en su antigua tienda. Pudieron quedar expuestos contraseña, DNI o pasaporte y dirección. Dice que no le consta que salieran.\n\nSi tuviste cuenta allí, cambia esa contraseña donde también la uses. Y activa el segundo factor donde la cambies. Si te piden un pago, abre tú la web oficial y compruébalo.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "textos_pantalla": [
+          "UNA CONTRASEÑA, UNA SOLA WEB",
+          "ANTES DE PAGAR, COMPRUEBA",
+          "AUNQUE SEPAN TU NOMBRE, DESCONFÍA"
+        ],
+        "hashtags": [
+          "#Ciberseguridad",
+          "#Newskill",
+          "#Contraseñas",
+          "#EstafaSMS",
+          "#BrechaDeDatos"
+        ]
+      },
+      "estado": "pendiente"
     }
   ]
 }
