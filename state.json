@@ -1893,6 +1893,226 @@
         ]
       },
       "estado": "clip_enviado"
+    },
+    {
+      "mensajes": [
+        210
+      ],
+      "chat": [
+        {
+          "id": 200,
+          "tipo": "aviso",
+          "fecha": 1798549106
+        },
+        {
+          "id": 210,
+          "tipo": "guion",
+          "fecha": 1798549106
+        }
+      ],
+      "enlace": "https://brechas.es/brecha/teruel-2026-12-23/",
+      "titulo": "Brecha en Teruel Contigo, la aplicación del Ayuntamiento de Teruel",
+      "guion": {
+        "notificacion_ejemplo": {
+          "tipo": "sms",
+          "remitente": "Ayto. Teruel",
+          "mensaje": "Tu cuenta Teruel Contigo está bloqueada. Confirma tu contraseña."
+        },
+        "gancho_corto": "Cuidado con este SMS",
+        "gancho": "Tu contraseña repetida puede poner en riesgo otras cuentas.",
+        "empresa": "Ayuntamiento de Teruel",
+        "como_entraron": "Una brecha en su app permitía acceder a datos de usuarios.",
+        "datos": [
+          "Contraseña",
+          "Nombre",
+          "Contacto"
+        ],
+        "estado": "sin confirmar",
+        "consejos": [
+          "Cambia esa contraseña donde la hayas repetido",
+          "Activa el segundo factor",
+          "Comprueba pagos o datos en la web oficial"
+        ],
+        "texto_locucion": "Cuidado con este SMS.\n\nTu contraseña repetida puede poner en riesgo otras cuentas.\n\nEn Teruel Contigo, la app del Ayuntamiento de Teruel, hubo una brecha. Pudieron quedar expuestos contraseña, nombre y contacto. El aviso no dice si alguien los consultó.\n\nSi usas Teruel Contigo, cambia esa contraseña donde la hayas repetido. Activa además el segundo factor. Si te piden pagos o datos, desconfía. Compruébalo entrando tú en la web oficial.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "textos_pantalla": [
+          "UNA CONTRASEÑA REPETIDA ES UN RIESGO",
+          "CAMBIA LA CONTRASEÑA QUE REPITES",
+          "¿TE PIDEN PAGOS? COMPRUÉBALO TÚ"
+        ],
+        "hashtags": [
+          "#Ciberseguridad",
+          "#Contraseñas",
+          "#BrechaDeDatos",
+          "#Teruel",
+          "#EstafasOnline"
+        ]
+      },
+      "estado": "pendiente"
+    },
+    {
+      "mensajes": [
+        211
+      ],
+      "chat": [
+        {
+          "id": 207,
+          "tipo": "aviso",
+          "fecha": 1798549121
+        },
+        {
+          "id": 211,
+          "tipo": "guion",
+          "fecha": 1798549121
+        }
+      ],
+      "enlace": "https://brechas.es/brecha/amadeus-2026-10-30/",
+      "titulo": "Acceso a reservas de varias aerolíneas en los sistemas de Amadeus",
+      "guion": {
+        "notificacion_ejemplo": {
+          "tipo": "sms",
+          "remitente": "Tu aerolínea",
+          "mensaje": "Tu vuelo ha cambiado. Paga el suplemento para mantener tu reserva."
+        },
+        "gancho_corto": "Ojo con este SMS",
+        "gancho": "Tu reserva de vuelo puede servir de cebo a estafadores.",
+        "empresa": "Amadeus",
+        "como_entraron": "Amadeus cita una vulnerabilidad; Cathay Pacific, credenciales de una cuenta.",
+        "datos": [
+          "DNI o pasaporte",
+          "Teléfono",
+          "Reservas"
+        ],
+        "estado": "sin confirmar",
+        "consejos": [
+          "Desconfía si citan tu reserva pidiendo pagos.",
+          "Comprueba los cambios en la web oficial.",
+          "Guarda el aviso y revisa contratos desconocidos."
+        ],
+        "texto_locucion": "Ojo con este SMS de vuelos.\n\nTu reserva de vuelo puede servir de cebo a estafadores.\n\nVarias aerolíneas avisan de un acceso no autorizado en Amadeus, su proveedor de reservas. Pudieron quedar expuestos DNI o pasaporte, teléfonos y reservas.\n\nSi te afecta, sigue estos pasos. Desconfía si citan tu reserva y piden pagos o claves. Comprueba los cambios en la web de la aerolínea. Guarda el aviso y revisa contratos que no pediste.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "textos_pantalla": [
+          "UNA RESERVA PUEDE SER EL CEBO",
+          "ANTES DE PAGAR, COMPRUEBA",
+          "ENTRA TÚ EN LA WEB"
+        ],
+        "hashtags": [
+          "#Ciberseguridad",
+          "#Amadeus",
+          "#Viajes",
+          "#Estafas",
+          "#BrechaDeDatos"
+        ]
+      },
+      "estado": "pendiente"
+    },
+    {
+      "mensajes": [
+        212
+      ],
+      "chat": [
+        {
+          "id": 208,
+          "tipo": "aviso",
+          "fecha": 1798549143
+        },
+        {
+          "id": 212,
+          "tipo": "guion",
+          "fecha": 1798549143
+        }
+      ],
+      "enlace": "https://brechas.es/brecha/kioskoymas-2026-12-29/",
+      "titulo": "Acceso a datos de suscriptores de Kiosko y Más, la plataforma de prensa digital",
+      "guion": {
+        "notificacion_ejemplo": {
+          "tipo": "correo",
+          "remitente": "Kiosko y Más",
+          "mensaje": "No hemos podido renovar tu suscripción. Actualiza tu tarjeta hoy."
+        },
+        "gancho_corto": "Ojo con este correo",
+        "gancho": "Renovar tu suscripción desde un mensaje puede costarte dinero.",
+        "empresa": "Kiosko y Más",
+        "como_entraron": "Alguien accedió sin autorización a sistemas con datos de suscriptores.",
+        "datos": [
+          "NIF",
+          "Dirección postal",
+          "Correo"
+        ],
+        "estado": "sin confirmar",
+        "consejos": [
+          "Desconfía si te piden pagos o tarjeta",
+          "Comprueba tu suscripción en la aplicación",
+          "Revisa si recibes contratos no solicitados"
+        ],
+        "texto_locucion": "Ojo con este correo falso.\n\nRenovar tu suscripción desde un mensaje puede costarte dinero.\n\nAlguien entró sin permiso en sistemas de Kiosko y Más. Pudieron quedar expuestos NIF, dirección postal y correo electrónico. No a todos les afectan los mismos datos.\n\nSi te afecta, desconfía de mensajes o llamadas que pidan pagar o tu tarjeta. Comprueba tu suscripción entrando tú en la aplicación. Y revisa si recibes algún contrato que no has solicitado.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "textos_pantalla": [
+          "TU SUSCRIPCIÓN PUEDE SER EL ANZUELO",
+          "ANTES DE PAGAR, COMPRUEBA",
+          "ENTRA TÚ EN LA APLICACIÓN"
+        ],
+        "hashtags": [
+          "#Ciberseguridad",
+          "#Phishing",
+          "#Estafas",
+          "#ProtecciónDeDatos",
+          "#KioskoYMás"
+        ]
+      },
+      "estado": "pendiente"
+    },
+    {
+      "mensajes": [
+        213
+      ],
+      "chat": [
+        {
+          "id": 209,
+          "tipo": "aviso",
+          "fecha": 1798549158
+        },
+        {
+          "id": 213,
+          "tipo": "guion",
+          "fecha": 1798549158
+        }
+      ],
+      "enlace": "https://brechas.es/brecha/fundingbox-2026-12-28/",
+      "titulo": "Posible robo de datos de FundingBox, gestora de ayudas europeas para empresas emergentes",
+      "guion": {
+        "notificacion_ejemplo": {
+          "tipo": "correo",
+          "remitente": "FundingBox",
+          "mensaje": "Para cobrar tu próximo pago, confirma tu nueva cuenta bancaria."
+        },
+        "gancho_corto": "Ojo con este correo",
+        "gancho": "Tu dinero puede peligrar si cambias una cuenta sin comprobarlo.",
+        "empresa": "FundingBox",
+        "como_entraron": "Posible acceso no autorizado a algunos de sus sistemas.",
+        "datos": [
+          "Cuentas bancarias",
+          "DNI o pasaporte",
+          "Direcciones"
+        ],
+        "estado": "sin confirmar",
+        "consejos": [
+          "Confirma por otra vía cualquier cambio bancario",
+          "Activa alertas de movimientos en tu cuenta",
+          "Revisa si aparecen contratos no solicitados"
+        ],
+        "texto_locucion": "Ten cuidado con este correo.\n\nTu dinero puede peligrar si cambias una cuenta sin comprobarlo.\n\nFundingBox, gestora de ayudas europeas, avisa de un posible acceso indebido. No descarta que copiaran datos. Podrían incluir cuentas bancarias, DNI o pasaporte y también direcciones.\n\nSi te afecta, confirma cualquier cambio bancario por otra vía. Activa en tu banco alertas de movimientos en tu cuenta. Y revisa si aparecen contratos que no has solicitado.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "textos_pantalla": [
+          "UN CORREO PUEDE COSTARTE DINERO",
+          "COMPRUEBA ANTES DE CAMBIAR CUENTAS",
+          "VIGILA TU CUENTA Y TUS CONTRATOS"
+        ],
+        "hashtags": [
+          "#ciberseguridad",
+          "#estafas",
+          "#phishing",
+          "#protecciondedatos",
+          "#FundingBox"
+        ]
+      },
+      "estado": "pendiente"
     }
   ]
 }
