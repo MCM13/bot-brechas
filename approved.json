@@ -349,5 +349,48 @@
         "#BrechaDeDatos"
       ]
     }
+  },
+  {
+    "enlace": "https://brechas.es/brecha/newskill-2026-12-28/",
+    "titulo": "Código malicioso en la antigua tienda en línea de Newskill",
+    "fecha": "2026-12-29T10:29:54+00:00",
+    "mensaje": 194,
+    "estado": "en_cola",
+    "intentos": 0,
+    "guion": {
+      "notificacion_ejemplo": {
+        "tipo": "sms",
+        "remitente": "Newskill",
+        "mensaje": "Tu pedido está retenido. Paga el envío para recibirlo."
+      },
+      "gancho_corto": "Ojo con este SMS",
+      "gancho": "Iniciar sesión en una tienda puede regalar tu contraseña.",
+      "empresa": "Newskill",
+      "como_entraron": "Alguien entró en su antigua tienda online e instaló código malicioso.",
+      "datos": [
+        "Contraseña",
+        "DNI o pasaporte",
+        "Dirección"
+      ],
+      "estado": "sin confirmar",
+      "consejos": [
+        "Cambia esa contraseña donde la repitas",
+        "Activa el segundo factor",
+        "Comprueba cualquier pago en la web oficial"
+      ],
+      "texto_locucion": "Iniciar sesión en una tienda puede regalar tu contraseña.\n\nLe ha pasado a Newskill, la marca española de accesorios gaming. Alguien metió código malicioso en su antigua tienda online, preparado para robar la contraseña y los datos de quien entraba: DNI, dirección y correo. Newskill dice que no le consta que salieran, y que su tienda actual no está afectada.\n\nSi tenías cuenta allí, cambia esa contraseña y cualquier otra igual, y activa el segundo factor. Y desconfía de mensajes sobre pedidos o garantías que te pidan pagos.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+      "textos_pantalla": [
+        "UNA CONTRASEÑA, UNA SOLA WEB",
+        "ANTES DE PAGAR, COMPRUEBA",
+        "AUNQUE SEPAN TU NOMBRE, DESCONFÍA"
+      ],
+      "hashtags": [
+        "#Ciberseguridad",
+        "#Newskill",
+        "#Contraseñas",
+        "#EstafaSMS",
+        "#BrechaDeDatos"
+      ]
+    }
   }
 ]

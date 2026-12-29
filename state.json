@@ -1,6 +1,6 @@
 {
-  "offset": 501363683,
-  "ultima_actividad": 1798540124,
+  "offset": 501363684,
+  "ultima_actividad": 1798540195,
   "guiones": [
     {
       "mensajes": [
@@ -1853,6 +1853,11 @@
           "id": 196,
           "tipo": "paso",
           "fecha": 1798540124
+        },
+        {
+          "id": 197,
+          "tipo": "paso",
+          "fecha": 1798540195
         }
       ],
       "enlace": "https://brechas.es/brecha/newskill-2026-12-28/",
@@ -1892,7 +1897,7 @@
           "#BrechaDeDatos"
         ]
       },
-      "estado": "pendiente"
+      "estado": "aprobado"
     }
   ]
 }
