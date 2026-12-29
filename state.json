@@ -2113,6 +2113,281 @@
         ]
       },
       "estado": "pendiente"
+    },
+    {
+      "mensajes": [
+        222
+      ],
+      "chat": [
+        {
+          "id": 214,
+          "tipo": "aviso",
+          "fecha": 1798576936
+        },
+        {
+          "id": 222,
+          "tipo": "guion",
+          "fecha": 1798576936
+        }
+      ],
+      "enlace": "https://brechas.es/brecha/agenciatributaria-2026-12-29/",
+      "titulo": "Nuevos accesos a domicilios y fechas de nacimiento en la web de la Agencia Tributaria",
+      "guion": {
+        "notificacion_ejemplo": {
+          "tipo": "sms",
+          "remitente": "Agencia Tributaria",
+          "mensaje": "Tiene una devolución pendiente. Indique su cuenta para recibirla."
+        },
+        "gancho_corto": "Ojo con este SMS",
+        "gancho": "Tu domicilio en una carta no prueba que sea Hacienda.",
+        "empresa": "Agencia Tributaria",
+        "como_entraron": "Con certificados válidos que, según Europa Press, Hacienda cree robados.",
+        "datos": [
+          "Nombre",
+          "Domicilio fiscal",
+          "Fecha de nacimiento"
+        ],
+        "estado": "confirmado",
+        "consejos": [
+          "Desconfía aunque la carta tenga tus datos.",
+          "Coteja el CSV entrando tú en la sede.",
+          "Llama al 017 si necesitas ayuda."
+        ],
+        "texto_locucion": "Ojo con este SMS falso.\n\nTu domicilio en una carta no prueba que sea Hacienda.\n\nHubo accesos no autorizados en la Agencia Tributaria. Vieron nombres, domicilios fiscales y fechas de nacimiento. Usaron certificados válidos. Según Europa Press, Hacienda cree que eran robados.\n\nSi te afecta, desconfía aunque la carta tenga tus datos. Antes de pagar, entra tú en la sede electrónica. Coteja allí el código CSV de la carta. Si necesitas ayuda, llama al cero diecisiete.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "textos_pantalla": [
+          "TUS DATOS NO PRUEBAN NADA",
+          "ANTES DE PAGAR, COMPRUEBA",
+          "ENTRA TÚ EN LA SEDE"
+        ],
+        "hashtags": [
+          "#Ciberseguridad",
+          "#AgenciaTributaria",
+          "#Hacienda",
+          "#Estafas",
+          "#ProtecciónDeDatos"
+        ]
+      },
+      "estado": "pendiente"
+    },
+    {
+      "mensajes": [
+        223
+      ],
+      "chat": [
+        {
+          "id": 215,
+          "tipo": "aviso",
+          "fecha": 1798576952
+        },
+        {
+          "id": 223,
+          "tipo": "guion",
+          "fecha": 1798576952
+        }
+      ],
+      "enlace": "https://brechas.es/brecha/sercotel-2026-10-29/",
+      "titulo": "Posible acceso a datos de clientes de Sercotel a través de su proveedor de reservas",
+      "guion": {
+        "notificacion_ejemplo": {
+          "tipo": "sms",
+          "remitente": "Sercotel",
+          "mensaje": "Confirma hoy tu tarjeta o cancelaremos tu reserva."
+        },
+        "gancho_corto": "Ojo con este SMS",
+        "gancho": "Tu DNI puede quedar expuesto al reservar un hotel.",
+        "empresa": "Sercotel",
+        "como_entraron": "Posible acceso a través del proveedor de reservas de su web.",
+        "datos": [
+          "DNI o pasaporte",
+          "Teléfonos",
+          "Reservas"
+        ],
+        "estado": "sin confirmar",
+        "consejos": [
+          "Desconfía de pagos que citen tu reserva",
+          "Llama al teléfono oficial del hotel",
+          "Revisa si recibes contratos no solicitados"
+        ],
+        "texto_locucion": "Cuidado si te llega este SMS.\n\nTu DNI puede quedar expuesto al reservar un hotel.\n\nSercotel avisó de un incidente en su proveedor de reservas. Pudieron quedar expuestos DNI o pasaporte, teléfonos y reservas. Dice que los bancarios no se han visto comprometidos.\n\nSi te afecta, desconfía de pagos que citen tu reserva. Ante la duda, llama al hotel al teléfono de su web oficial. Y revisa si recibes contratos que no has solicitado.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "textos_pantalla": [
+          "QUE CITEN TU RESERVA NO BASTA",
+          "ANTES DE PAGAR, COMPRUEBA",
+          "ANTE LA DUDA, LLAMA AL HOTEL"
+        ],
+        "hashtags": [
+          "#Ciberseguridad",
+          "#Sercotel",
+          "#Estafas",
+          "#ProtegeTusDatos",
+          "#Viajes"
+        ]
+      },
+      "estado": "pendiente"
+    },
+    {
+      "mensajes": [
+        224
+      ],
+      "chat": [
+        {
+          "id": 217,
+          "tipo": "aviso",
+          "fecha": 1798576967
+        },
+        {
+          "id": 224,
+          "tipo": "guion",
+          "fecha": 1798576967
+        }
+      ],
+      "enlace": "https://brechas.es/brecha/intelier-2026-12-29/",
+      "titulo": "Acceso a la base de datos de clientes de Intelier Hotels & Suites",
+      "guion": {
+        "notificacion_ejemplo": {
+          "tipo": "sms",
+          "remitente": "Intelier Hotels",
+          "mensaje": "Confirma tu reserva: introduce hoy tu tarjeta o se cancelará."
+        },
+        "gancho_corto": "Ojo con este SMS",
+        "gancho": "Tu dinero puede volar si un falso hotel pide tu tarjeta.",
+        "empresa": "Intelier Hotels & Suites",
+        "como_entraron": "Entraron en la base de clientes por la conexión de un proveedor.",
+        "datos": [
+          "DNI o pasaporte",
+          "Teléfono",
+          "Reservas"
+        ],
+        "estado": "sin confirmar",
+        "consejos": [
+          "No des tu tarjeta para confirmar reservas",
+          "Llama al teléfono de la web del hotel",
+          "Revisa si hay contratos a tu nombre"
+        ],
+        "texto_locucion": "Ojo con este SMS sobre reservas.\n\nTu dinero puede volar si un falso hotel pide tu tarjeta.\n\nEn Intelier Hotels, alguien entró en la base de clientes. Usó la conexión de un proveedor. Pudieron quedar expuestos DNI o pasaporte, teléfono y reservas.\n\nSi te afecta, no des tu tarjeta para confirmar reservas. Llama al hotel al teléfono que figura en su web. Y revisa si hay contratos a tu nombre que no pediste.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "textos_pantalla": [
+          "UN DATO REAL NO GARANTIZA NADA",
+          "ANTES DE PAGAR, LLAMA TÚ",
+          "TU TARJETA NO SE REGALA"
+        ],
+        "hashtags": [
+          "#Ciberseguridad",
+          "#Estafas",
+          "#Hoteles",
+          "#BrechaDeDatos",
+          "#ProtegeTusDatos"
+        ]
+      },
+      "estado": "pendiente"
+    },
+    {
+      "mensajes": [
+        225
+      ],
+      "chat": [
+        {
+          "id": 218,
+          "tipo": "aviso",
+          "fecha": 1798576987
+        },
+        {
+          "id": 225,
+          "tipo": "guion",
+          "fecha": 1798576987
+        }
+      ],
+      "enlace": "https://brechas.es/brecha/ruaabogados-2026-12-29/",
+      "titulo": "Accesos a la web de Rúa Abogados para reclamar a Dell",
+      "guion": {
+        "notificacion_ejemplo": {
+          "tipo": "sms",
+          "remitente": "Rúa Abogados",
+          "mensaje": "Tu reclamación a Dell avanza. Paga hoy la tasa pendiente."
+        },
+        "gancho_corto": "Ojo con este SMS",
+        "gancho": "Tu contraseña repetida podría poner en riesgo otras cuentas.",
+        "empresa": "Rúa Abogados",
+        "como_entraron": "Accesos no autorizados a su web para reclamar a Dell.",
+        "datos": [
+          "Contraseña",
+          "Copia del DNI",
+          "Justificantes de pago"
+        ],
+        "estado": "sin confirmar",
+        "consejos": [
+          "Cambia esa contraseña donde la repitas",
+          "Desconfía si piden datos o pagos",
+          "Vigila tu banco y altas a tu nombre"
+        ],
+        "texto_locucion": "Cuidado con un SMS así.\n\nTu contraseña repetida podría poner en riesgo otras cuentas.\n\nHubo accesos no autorizados a una web de reclamaciones de Rúa Abogados. Pudieron quedar expuestos contraseña, copia del DNI y justificantes de pago. Sin confirmar si los copiaron.\n\nSi te afecta y repetiste la contraseña, cámbiala en esos sitios. Desconfía si te piden datos o pagos por tu reclamación. Vigila tu banco y las altas a tu nombre.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "textos_pantalla": [
+          "SI LA REPITES, CÁMBIALA",
+          "ANTES DE PAGAR, COMPRUEBA",
+          "VIGILA LO QUE VA A TU NOMBRE"
+        ],
+        "hashtags": [
+          "#ciberseguridad",
+          "#contraseñas",
+          "#estafas",
+          "#brechadedatos",
+          "#privacidad"
+        ]
+      },
+      "estado": "pendiente"
+    },
+    {
+      "mensajes": [
+        226
+      ],
+      "chat": [
+        {
+          "id": 219,
+          "tipo": "aviso",
+          "fecha": 1798577001
+        },
+        {
+          "id": 226,
+          "tipo": "guion",
+          "fecha": 1798577001
+        }
+      ],
+      "enlace": "https://brechas.es/brecha/icam-2026-12-29/",
+      "titulo": "Ciberataque al servicio de impresión del Colegio de la Abogacía de Madrid",
+      "guion": {
+        "notificacion_ejemplo": {
+          "tipo": "correo",
+          "remitente": "Colegio Abogacía",
+          "mensaje": "Tras el ciberataque, confirme su clave del servicio de impresión."
+        },
+        "gancho_corto": "Ojo con este correo",
+        "gancho": "Tu dinero puede peligrar si un correo falso conoce tus datos.",
+        "empresa": "Colegio de la Abogacía de Madrid",
+        "como_entraron": "Ciberataque al servidor de impresión, gestionado con un proveedor externo.",
+        "datos": [
+          "Nombre y apellidos",
+          "Correo",
+          "Identificador de usuario"
+        ],
+        "estado": "sin confirmar",
+        "consejos": [
+          "Desconfía de correos que pidan claves o pagos",
+          "Confirma antes de responder o abrir archivos",
+          "Ante un pago, abre la web oficial"
+        ],
+        "texto_locucion": "Cuidado con un correo así.\n\nTu dinero puede peligrar si un correo falso conoce tus datos.\n\nEl Colegio de la Abogacía de Madrid sufrió un ciberataque. Fue en su impresión, con proveedor externo. Podrían estar expuestos nombres, correos e identificadores de usuario, sin confirmar.\n\nSi te afecta, desconfía de correos que pidan claves o pagos. Confírmalo por otra vía antes de responder o abrir archivos. Si piden un pago, abre tú la web oficial.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "textos_pantalla": [
+          "UN CORREO PUEDE SER UNA TRAMPA",
+          "ANTES DE PAGAR, COMPRUEBA",
+          "TUS CLAVES NO SE REGALAN"
+        ],
+        "hashtags": [
+          "#Ciberseguridad",
+          "#Phishing",
+          "#BrechaDeDatos",
+          "#EstafasOnline",
+          "#ProteccionDeDatos"
+        ]
+      },
+      "estado": "pendiente"
     }
   ]
 }
