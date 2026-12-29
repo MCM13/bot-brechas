@@ -1850,14 +1850,9 @@
           "fecha": 1798540112
         },
         {
-          "id": 196,
-          "tipo": "paso",
-          "fecha": 1798540124
-        },
-        {
-          "id": 197,
-          "tipo": "paso",
-          "fecha": 1798540195
+          "id": 198,
+          "tipo": "video",
+          "fecha": 1798540299
         }
       ],
       "enlace": "https://brechas.es/brecha/newskill-2026-12-28/",
@@ -1897,7 +1892,7 @@
           "#BrechaDeDatos"
         ]
       },
-      "estado": "aprobado"
+      "estado": "clip_enviado"
     }
   ]
 }
