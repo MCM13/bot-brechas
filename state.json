@@ -1,6 +1,6 @@
 {
-  "offset": 501363682,
-  "ultima_actividad": 1798378563,
+  "offset": 501363683,
+  "ultima_actividad": 1798540124,
   "guiones": [
     {
       "mensajes": [
@@ -1348,28 +1348,7 @@
         172,
         173
       ],
-      "chat": [
-        {
-          "id": 168,
-          "tipo": "aviso",
-          "fecha": 1798378396
-        },
-        {
-          "id": 170,
-          "tipo": "guion",
-          "fecha": 1798378396
-        },
-        {
-          "id": 172,
-          "tipo": "texto",
-          "fecha": 1798378456
-        },
-        {
-          "id": 175,
-          "tipo": "video",
-          "fecha": 1798378645
-        }
-      ],
+      "chat": [],
       "enlace": "https://brechas.es/brecha/adt-2026-12-27/",
       "titulo": "Posible acceso a datos y palabras clave de clientes de ADT",
       "guion": {
@@ -1850,7 +1829,9 @@
     },
     {
       "mensajes": [
-        194
+        194,
+        195,
+        196
       ],
       "chat": [
         {
@@ -1862,6 +1843,16 @@
           "id": 194,
           "tipo": "guion",
           "fecha": 1798497284
+        },
+        {
+          "id": 195,
+          "tipo": "texto",
+          "fecha": 1798540112
+        },
+        {
+          "id": 196,
+          "tipo": "paso",
+          "fecha": 1798540124
         }
       ],
       "enlace": "https://brechas.es/brecha/newskill-2026-12-28/",
@@ -1873,7 +1864,7 @@
           "mensaje": "Tu pedido está retenido. Paga el envío para recibirlo."
         },
         "gancho_corto": "Ojo con este SMS",
-        "gancho": "Repetir contraseña puede poner en riesgo tus otras cuentas.",
+        "gancho": "Iniciar sesión en una tienda puede regalar tu contraseña.",
         "empresa": "Newskill",
         "como_entraron": "Alguien entró en su antigua tienda online e instaló código malicioso.",
         "datos": [
@@ -1887,7 +1878,7 @@
           "Activa el segundo factor",
           "Comprueba cualquier pago en la web oficial"
         ],
-        "texto_locucion": "Cuidado con este SMS falso.\n\nRepetir contraseña puede poner en riesgo tus otras cuentas.\n\nNewskill avisa de que había código malicioso en su antigua tienda. Pudieron quedar expuestos contraseña, DNI o pasaporte y dirección. Dice que no le consta que salieran.\n\nSi tuviste cuenta allí, cambia esa contraseña donde también la uses. Y activa el segundo factor donde la cambies. Si te piden un pago, abre tú la web oficial y compruébalo.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "texto_locucion": "Iniciar sesión en una tienda puede regalar tu contraseña.\n\nLe ha pasado a Newskill, la marca española de accesorios gaming. Alguien metió código malicioso en su antigua tienda online, preparado para robar la contraseña y los datos de quien entraba: DNI, dirección y correo. Newskill dice que no le consta que salieran, y que su tienda actual no está afectada.\n\nSi tenías cuenta allí, cambia esa contraseña y cualquier otra igual, y activa el segundo factor. Y desconfía de mensajes sobre pedidos o garantías que te pidan pagos.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
         "textos_pantalla": [
           "UNA CONTRASEÑA, UNA SOLA WEB",
           "ANTES DE PAGAR, COMPRUEBA",
