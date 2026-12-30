@@ -392,5 +392,48 @@
         "#BrechaDeDatos"
       ]
     }
+  },
+  {
+    "enlace": "https://brechas.es/brecha/agenciatributaria-2026-12-29/",
+    "titulo": "Nuevos accesos a domicilios y fechas de nacimiento en la web de la Agencia Tributaria",
+    "fecha": "2026-12-30T18:25:49+00:00",
+    "mensaje": 222,
+    "estado": "en_cola",
+    "intentos": 0,
+    "guion": {
+      "notificacion_ejemplo": {
+        "tipo": "sms",
+        "remitente": "Agencia Tributaria",
+        "mensaje": "Tiene una devolución pendiente. Indique su cuenta para recibirla."
+      },
+      "gancho_corto": "Ojo con este SMS",
+      "gancho": "Segunda filtración en Hacienda, y ahora con tu dirección.",
+      "empresa": "Agencia Tributaria",
+      "como_entraron": "Con certificados válidos que, según Europa Press, Hacienda cree robados.",
+      "datos": [
+        "Nombre",
+        "Domicilio fiscal",
+        "Fecha de nacimiento"
+      ],
+      "estado": "confirmado",
+      "consejos": [
+        "Desconfía aunque la carta tenga tus datos.",
+        "Coteja el CSV entrando tú en la sede.",
+        "Llama al 017 si necesitas ayuda."
+      ],
+      "texto_locucion": "Segunda filtración en Hacienda, y ahora con tu dirección.\n\nEl 26 de diciembre, la Agencia Tributaria detectó nuevos accesos con certificados electrónicos válidos. Según Europa Press, Hacienda cree que son robados, como a principios de mes. Esta vez vieron nombre, domicilio fiscal y fecha de nacimiento. No dice a cuántas personas afecta.\n\nDesconfía de cartas, SMS o correos de Hacienda aunque tengan tus datos. Antes de pagar, entra tú en la sede electrónica y comprueba la carta con su código CSV. ¿Dudas? Llama gratis al 017.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+      "textos_pantalla": [
+        "TUS DATOS NO PRUEBAN NADA",
+        "ANTES DE PAGAR, COMPRUEBA",
+        "ENTRA TÚ EN LA SEDE"
+      ],
+      "hashtags": [
+        "#Ciberseguridad",
+        "#AgenciaTributaria",
+        "#Hacienda",
+        "#Estafas",
+        "#ProtecciónDeDatos"
+      ]
+    }
   }
 ]

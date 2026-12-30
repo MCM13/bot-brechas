@@ -1,6 +1,6 @@
 {
-  "offset": 501363686,
-  "ultima_actividad": 1798646238,
+  "offset": 501363687,
+  "ultima_actividad": 1798655150,
   "guiones": [
     {
       "mensajes": [
@@ -2130,6 +2130,11 @@
           "id": 237,
           "tipo": "paso",
           "fecha": 1798646238
+        },
+        {
+          "id": 239,
+          "tipo": "paso",
+          "fecha": 1798655150
         }
       ],
       "enlace": "https://brechas.es/brecha/agenciatributaria-2026-12-29/",
@@ -2169,7 +2174,7 @@
           "#ProtecciónDeDatos"
         ]
       },
-      "estado": "pendiente"
+      "estado": "aprobado"
     },
     {
       "mensajes": [
