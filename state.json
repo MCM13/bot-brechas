@@ -1,6 +1,6 @@
 {
-  "offset": 501363684,
-  "ultima_actividad": 1798540195,
+  "offset": 501363686,
+  "ultima_actividad": 1798646238,
   "guiones": [
     {
       "mensajes": [
@@ -1835,16 +1835,6 @@
       ],
       "chat": [
         {
-          "id": 189,
-          "tipo": "aviso",
-          "fecha": 1798497284
-        },
-        {
-          "id": 194,
-          "tipo": "guion",
-          "fecha": 1798497284
-        },
-        {
           "id": 195,
           "tipo": "texto",
           "fecha": 1798540112
@@ -2116,7 +2106,9 @@
     },
     {
       "mensajes": [
-        222
+        222,
+        227,
+        237
       ],
       "chat": [
         {
@@ -2128,6 +2120,16 @@
           "id": 222,
           "tipo": "guion",
           "fecha": 1798576936
+        },
+        {
+          "id": 227,
+          "tipo": "texto",
+          "fecha": 1798646153
+        },
+        {
+          "id": 237,
+          "tipo": "paso",
+          "fecha": 1798646238
         }
       ],
       "enlace": "https://brechas.es/brecha/agenciatributaria-2026-12-29/",
@@ -2139,7 +2141,7 @@
           "mensaje": "Tiene una devolución pendiente. Indique su cuenta para recibirla."
         },
         "gancho_corto": "Ojo con este SMS",
-        "gancho": "Tu domicilio en una carta no prueba que sea Hacienda.",
+        "gancho": "Segunda filtración en Hacienda, y ahora con tu dirección.",
         "empresa": "Agencia Tributaria",
         "como_entraron": "Con certificados válidos que, según Europa Press, Hacienda cree robados.",
         "datos": [
@@ -2153,7 +2155,7 @@
           "Coteja el CSV entrando tú en la sede.",
           "Llama al 017 si necesitas ayuda."
         ],
-        "texto_locucion": "Ojo con este SMS falso.\n\nTu domicilio en una carta no prueba que sea Hacienda.\n\nHubo accesos no autorizados en la Agencia Tributaria. Vieron nombres, domicilios fiscales y fechas de nacimiento. Usaron certificados válidos. Según Europa Press, Hacienda cree que eran robados.\n\nSi te afecta, desconfía aunque la carta tenga tus datos. Antes de pagar, entra tú en la sede electrónica. Coteja allí el código CSV de la carta. Si necesitas ayuda, llama al cero diecisiete.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "texto_locucion": "Segunda filtración en Hacienda, y ahora con tu dirección.\n\nEl 26 de diciembre, la Agencia Tributaria detectó nuevos accesos con certificados electrónicos válidos. Según Europa Press, Hacienda cree que son robados, como a principios de mes. Esta vez vieron nombre, domicilio fiscal y fecha de nacimiento. No dice a cuántas personas afecta.\n\nDesconfía de cartas, SMS o correos de Hacienda aunque tengan tus datos. Antes de pagar, entra tú en la sede electrónica y comprueba la carta con su código CSV. ¿Dudas? Llama gratis al 017.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
         "textos_pantalla": [
           "TUS DATOS NO PRUEBAN NADA",
           "ANTES DE PAGAR, COMPRUEBA",
@@ -2385,6 +2387,116 @@
           "#BrechaDeDatos",
           "#EstafasOnline",
           "#ProteccionDeDatos"
+        ]
+      },
+      "estado": "pendiente"
+    },
+    {
+      "mensajes": [
+        235
+      ],
+      "chat": [
+        {
+          "id": 229,
+          "tipo": "aviso",
+          "fecha": 1798646221
+        },
+        {
+          "id": 235,
+          "tipo": "guion",
+          "fecha": 1798646221
+        }
+      ],
+      "enlace": "https://brechas.es/brecha/coral-2026-12-29/",
+      "titulo": "Copia de la base de datos de donantes de Coral",
+      "guion": {
+        "notificacion_ejemplo": {
+          "tipo": "correo",
+          "remitente": "Coral",
+          "mensaje": "No pudimos cobrar tu donación de 30 euros. Repite el pago."
+        },
+        "gancho_corto": "Ojo con este correo",
+        "gancho": "Tu donación puede servir de anzuelo para pedirte otro pago.",
+        "empresa": "Coral",
+        "como_entraron": "Alguien aprovechó un fallo en una herramienta externa y copió datos.",
+        "datos": [
+          "DNI o pasaporte",
+          "Donaciones",
+          "Dirección"
+        ],
+        "estado": "confirmado",
+        "consejos": [
+          "Desconfía si piden otro pago o datos",
+          "Entra tú en la web de Coral",
+          "Si guardaste tu DNI, vigila contratos"
+        ],
+        "texto_locucion": "Ojo con un correo así.\n\nTu donación puede servir de anzuelo para pedirte otro pago.\n\nEn Coral, que recauda para causas sociales, alguien copió datos. Usó un fallo de una herramienta externa. Pudieron salir DNI o pasaporte, donaciones y dirección.\n\nSi donaste en Coral, desconfía de mensajes que pidan pagos o datos. Compruébalo entrando tú en la web de Coral. Si guardaste tu DNI, vigila contratos o altas a tu nombre.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "textos_pantalla": [
+          "TU SOLIDARIDAD PUEDE SER EL ANZUELO",
+          "ANTES DE PAGAR, COMPRUEBA",
+          "DONAR ANÓNIMO PUEDE NO OCULTARTE"
+        ],
+        "hashtags": [
+          "#Ciberseguridad",
+          "#Coral",
+          "#Donaciones",
+          "#Phishing",
+          "#ProtegeTusDatos"
+        ]
+      },
+      "estado": "pendiente"
+    },
+    {
+      "mensajes": [
+        236
+      ],
+      "chat": [
+        {
+          "id": 231,
+          "tipo": "aviso",
+          "fecha": 1798646237
+        },
+        {
+          "id": 236,
+          "tipo": "guion",
+          "fecha": 1798646237
+        }
+      ],
+      "enlace": "https://brechas.es/brecha/metricool-2026-12-30/",
+      "titulo": "Copia de datos de clientes y pagos de Metricool",
+      "guion": {
+        "notificacion_ejemplo": {
+          "tipo": "correo",
+          "remitente": "Metricool Pagos",
+          "mensaje": "El pago de tu suscripción ha fallado. Revisa tu tarjeta."
+        },
+        "gancho_corto": "Ojo con este correo",
+        "gancho": "Tu próximo aviso de pago podría ser una estafa.",
+        "empresa": "Metricool",
+        "como_entraron": "Alguien entró en su web de cursos, separada de la aplicación.",
+        "datos": [
+          "NIF",
+          "Dirección postal",
+          "Datos de pago"
+        ],
+        "estado": "confirmado",
+        "consejos": [
+          "Activa la verificación en dos pasos",
+          "Comprueba los pagos en la web oficial",
+          "Vigila contratos o altas a tu nombre"
+        ],
+        "texto_locucion": "Cuidado con este correo de pago.\n\nTu próximo aviso de pago podría ser una estafa.\n\nAlguien entró en la web de cursos de Metricool. Copió datos de clientes, como NIF, dirección postal y datos de pago.\n\nSi te afecta, activa la verificación en dos pasos. Hazlo en Metricool y tu correo. Comprueba los pagos entrando tú en la web oficial. Si diste NIF y dirección, vigila contratos a tu nombre.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "textos_pantalla": [
+          "UN RECIBO TAMBIÉN PUEDE SER CEBO",
+          "DATOS REALES, MENSAJE QUIZÁ FALSO",
+          "ANTES DE PAGAR, COMPRUEBA"
+        ],
+        "hashtags": [
+          "#Ciberseguridad",
+          "#Metricool",
+          "#Phishing",
+          "#BrechaDeDatos",
+          "#EstafasOnline"
         ]
       },
       "estado": "pendiente"
