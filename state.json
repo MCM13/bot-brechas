@@ -2500,6 +2500,116 @@
         ]
       },
       "estado": "pendiente"
+    },
+    {
+      "mensajes": [
+        250
+      ],
+      "chat": [
+        {
+          "id": 246,
+          "tipo": "aviso",
+          "fecha": 1798669553
+        },
+        {
+          "id": 250,
+          "tipo": "guion",
+          "fecha": 1798669553
+        }
+      ],
+      "enlace": "https://brechas.es/brecha/edelvives-2026-12-30/",
+      "titulo": "Acceso a una copia con datos de cuentas de Edelvives Digital+",
+      "guion": {
+        "notificacion_ejemplo": {
+          "tipo": "correo",
+          "remitente": "Edelvives Digital+",
+          "mensaje": "Por seguridad, responde con el código que acabas de recibir."
+        },
+        "gancho_corto": "Ojo con este correo",
+        "gancho": "Tu contraseña repetida puede abrir más de una cuenta.",
+        "empresa": "Edelvives",
+        "como_entraron": "Acceso sin permiso a una copia en sistemas de su proveedor.",
+        "datos": [
+          "Contraseñas protegidas",
+          "Nombres",
+          "Correos"
+        ],
+        "estado": "sin confirmar",
+        "consejos": [
+          "Cambia la contraseña entrando por tu cuenta",
+          "Cámbiala también donde uses la misma",
+          "No des códigos al supuesto centro o editorial"
+        ],
+        "texto_locucion": "Cuidado con este correo falso.\n\nTu contraseña repetida puede abrir más de una cuenta.\n\nAlguien entró sin permiso en una copia de Edelvives Digital Plus. Estaba en sistemas de OneClick, su proveedor, con datos reales. Pudieron exponerse contraseñas protegidas, nombres y correos.\n\nSi te afecta, cambia la contraseña entrando tú en la web. Cámbiala también en otros servicios donde uses la misma. No des códigos a quien diga ser tu centro o editorial.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "textos_pantalla": [
+          "REPETIR CONTRASEÑA PUEDE SALIR CARO",
+          "SABER TU NOMBRE NO DEMUESTRA NADA",
+          "TUS CÓDIGOS NO SE COMPARTEN"
+        ],
+        "hashtags": [
+          "#Ciberseguridad",
+          "#Contraseñas",
+          "#Phishing",
+          "#BrechaDeDatos",
+          "#Educación"
+        ]
+      },
+      "estado": "pendiente"
+    },
+    {
+      "mensajes": [
+        251
+      ],
+      "chat": [
+        {
+          "id": 247,
+          "tipo": "aviso",
+          "fecha": 1798669567
+        },
+        {
+          "id": 251,
+          "tipo": "guion",
+          "fecha": 1798669567
+        }
+      ],
+      "enlace": "https://brechas.es/brecha/olin-2026-12-30/",
+      "titulo": "Incidente de seguridad con datos de clientes de la operadora Olin",
+      "guion": {
+        "notificacion_ejemplo": {
+          "tipo": "llamada",
+          "remitente": "Tu operadora",
+          "mensaje": "Tenemos su IBAN. ¿Le cambiamos hoy a una tarifa mejor?"
+        },
+        "gancho_corto": "Ojo con esta llamada",
+        "gancho": "Tu IBAN en una llamada no garantiza que sea tu operadora.",
+        "empresa": "Olin",
+        "como_entraron": "Avisa de un incidente, pero no explica qué ocurrió.",
+        "datos": [
+          "Cuentas bancarias",
+          "DNI",
+          "Teléfonos"
+        ],
+        "estado": "sin confirmar",
+        "consejos": [
+          "Revisa los recibos de tu cuenta",
+          "Desconfía de llamadas que ofrezcan otra tarifa",
+          "Vigila contratos o altas a tu nombre"
+        ],
+        "texto_locucion": "Cuidado con esta llamada de tarifas.\n\nTu IBAN en una llamada no garantiza que sea tu operadora.\n\nOlin, operadora de fibra y móvil, ha avisado de un incidente. Pudo afectar a cuentas bancarias, DNI y teléfonos de clientes. No explica qué ocurrió.\n\nSi eres cliente, revisa los recibos de tu cuenta. Si ves uno no autorizado, reclámalo al banco. Desconfía de llamadas que ofrezcan cambiar de tarifa u operadora. Y vigila contratos o altas a tu nombre.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "textos_pantalla": [
+          "QUE SEPAN TU IBAN NO BASTA",
+          "ANTES DE CAMBIAR DE TARIFA, DESCONFÍA",
+          "UN RECIBO RARO SE RECLAMA"
+        ],
+        "hashtags": [
+          "#Ciberseguridad",
+          "#Olin",
+          "#BrechaDeDatos",
+          "#EstafaTelefonica",
+          "#ProtegeTusDatos"
+        ]
+      },
+      "estado": "pendiente"
     }
   ]
 }
