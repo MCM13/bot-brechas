@@ -2127,14 +2127,9 @@
           "fecha": 1798646153
         },
         {
-          "id": 237,
-          "tipo": "paso",
-          "fecha": 1798646238
-        },
-        {
-          "id": 239,
-          "tipo": "paso",
-          "fecha": 1798655150
+          "id": 240,
+          "tipo": "video",
+          "fecha": 1798655226
         }
       ],
       "enlace": "https://brechas.es/brecha/agenciatributaria-2026-12-29/",
@@ -2174,7 +2169,7 @@
           "#ProtecciónDeDatos"
         ]
       },
-      "estado": "aprobado"
+      "estado": "clip_enviado"
     },
     {
       "mensajes": [

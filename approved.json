@@ -398,8 +398,8 @@
     "titulo": "Nuevos accesos a domicilios y fechas de nacimiento en la web de la Agencia Tributaria",
     "fecha": "2026-12-30T18:25:49+00:00",
     "mensaje": 222,
-    "estado": "en_cola",
-    "intentos": 0,
+    "estado": "clip_enviado",
+    "intentos": 1,
     "guion": {
       "notificacion_ejemplo": {
         "tipo": "sms",
