@@ -8,7 +8,7 @@ import anthropic
 import requests
 from bs4 import BeautifulSoup
 
-# CIERRE DEL VÍDEO. Lo añade el programa, así sale siempre literal.
+# CIERRE DEL VÍDEO. Lo añade el programa, así sale siempre literal. El de /noticia está en noticia.py.
 # Mientras no haya vídeos en YouTube:
 CIERRE = "Sígueme para enterarte de cada brecha en España. Esto es Brechazo."
 # Cuando haya YouTube, comenta la línea de arriba y quita el «#» de esta:
@@ -184,7 +184,7 @@ def validate_notification(value):
     return problems
 
 
-def validate(data):
+def validate(data, can_be_empty=()):
     """Devuelve la lista de problemas del guion; vacía si se puede usar."""
     if not isinstance(data, dict):
         return ["la respuesta no es un objeto JSON"]
@@ -193,6 +193,8 @@ def validate(data):
         if kind is NOTIFICACION:
             continue
         value = data.get(field)
+        if value == [] and field in can_be_empty:
+            continue
         items = value if kind is LISTA else [value]
         if not isinstance(items, list) or not items or not all(isinstance(i, str) and i.strip() for i in items):
             problems.append(f"{field}: falta o está vacío")
@@ -226,23 +228,23 @@ def validate(data):
     return problems
 
 
-def with_closing(text):
+def with_closing(text, closing=CIERRE):
     """Añade el cierre a la locución, salvo que el texto ya termine nombrando el canal."""
     text = text.strip()
     last_sentence = re.split(r"(?<=[.!?…])\s+", text)[-1]
-    return text if "brechazo" in last_sentence.lower() else f"{text}\n\n{CIERRE}"
+    return text if "brechazo" in last_sentence.lower() else f"{text}\n\n{closing}"
 
 
-def call_claude(api_key, model, content):
+def call_claude(api_key, model, content, instructions, schema):
     """Hace la petición a Claude y devuelve el texto de la respuesta."""
     try:
         client = anthropic.Anthropic(api_key=api_key, timeout=API_TIMEOUT, max_retries=1)
         response = client.messages.create(
             model=model,
             max_tokens=MAX_TOKENS,
-            system=INSTRUCCIONES,
+            system=instructions,
             messages=[{"role": "user", "content": content}],
-            output_config={"effort": "medium", "format": {"type": "json_schema", "schema": ESQUEMA}},
+            output_config={"effort": "medium", "format": {"type": "json_schema", "schema": schema}},
         )
     except anthropic.APIStatusError as error:
         # El mensaje de la API ayuda a saber qué pasa; se tacha cualquier clave.
@@ -257,8 +259,10 @@ def call_claude(api_key, model, content):
     return "".join(block.text for block in response.content if block.type == "text")
 
 
-def ask_claude(api_key, model, ficha, previous=None):
+def ask_claude(ficha, previous=None, instructions=INSTRUCCIONES, schema=ESQUEMA, check=validate, closing=CIERRE):
     """Pide el guion a Claude, lo valida y lo devuelve. Si no es válido, reintenta una vez."""
+    api_key = os.getenv("ANTHROPIC_API_KEY", "").strip()
+    model = os.getenv("ANTHROPIC_MODEL", "").strip() or DEFAULT_MODEL
     content = f"<ficha>\n{ficha}\n</ficha>"
     if previous:
         content += (
@@ -270,13 +274,13 @@ def ask_claude(api_key, model, ficha, previous=None):
     problems, request = [], content
     for _ in range(2):
         try:
-            data = json.loads(call_claude(api_key, model, request))
+            data = json.loads(call_claude(api_key, model, request, instructions, schema))
         except ValueError:
             problems = ["la respuesta no es JSON válido"]
         else:
-            problems = validate(data)
+            problems = check(data)
             if not problems:
-                data["texto_locucion"] = with_closing(data["texto_locucion"])
+                data["texto_locucion"] = with_closing(data["texto_locucion"], closing)
                 return data
         request = f"{content}\n\nUn intento anterior no era válido. Evita estos fallos:\n- " + "\n- ".join(problems)
     raise RuntimeError(f"el guion de Claude no es válido tras dos intentos ({'; '.join(problems)})")
@@ -290,6 +294,12 @@ def format_script(data, title):
     screen_texts = "\n".join(f"• {text.upper()}" for text in data["textos_pantalla"])
     tips = "\n".join(f"{i}. {tip}" for i, tip in enumerate(data["consejos"], 1))
     hashtags = " ".join("#" + tag.lstrip("#").replace(" ", "") for tag in data["hashtags"])
+    facts = f"Datos: {', '.join(data['datos'])}" if data["datos"] else "Datos: el artículo no dice que haya datos afectados"
+    # Solo las noticias (ver noticia.py) llevan estos dos campos.
+    if data.get("no_afectado"):
+        facts += f"\nNo afectado, según la empresa: {', '.join(data['no_afectado'])}"
+    if data.get("fuente"):
+        facts += f"\nFuente en pantalla: {data['fuente']}"
     return f"""🎬 Guion TikTok: {title}
 
 1. ARRANQUE
@@ -314,7 +324,7 @@ Texto grande: {data["gancho_corto"].upper()}
 🖥️ FICHA DEL VÍDEO
 {data["empresa"]} ({data["estado"]})
 {data["como_entraron"]}
-Datos: {", ".join(data["datos"])}
+{facts}
 {tips}
 
 📱 TEXTOS EN PANTALLA
@@ -329,6 +339,4 @@ def has_api_key():
 
 def create_script(link, previous=None):
     """Descarga la ficha y devuelve el guion como diccionario."""
-    api_key = os.getenv("ANTHROPIC_API_KEY", "").strip()
-    model = os.getenv("ANTHROPIC_MODEL", "").strip() or DEFAULT_MODEL
-    return ask_claude(api_key, model, fetch_ficha(link), previous)
+    return ask_claude(fetch_ficha(link), previous)

@@ -41,6 +41,12 @@ const DIBUJOS: Record<string, ReactNode> = {
       <path d="m3.500 7 8.500 6 8.500-6" />
     </>
   ),
+  ok: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="m8 12.300 2.800 2.800 5.200-5.700" />
+    </>
+  ),
   sms: (
     <>
       <path d="M4 5h16v11h-9l-4 4v-4H4Z" />
@@ -77,6 +83,7 @@ const REGLAS: [RegExp, string][] = [
   [/iban|banc|cuenta/, "banco"],
   [/n[oó]mina|salari|sueldo|financ|inversi|pago|dinero/, "dinero"],
   [/dni|nie\b|pasaporte|identidad/, "identidad"],
+  [/^ok$/, "ok"],
   [/\bsms\b/, "sms"],
   [/llamada/, "llamada"],
   [/correo|email|mensaje/, "correo"],

@@ -9,6 +9,7 @@ from pathlib import Path
 import guion
 import limpieza
 import montaje
+import noticia
 import telegram_api
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -56,10 +57,13 @@ def load_approved():
     return json.loads(APPROVED_FILE.read_text(encoding="utf-8"))
 
 
-def send_script(token, chat_id, state, link, title, reply_to=None, previous=None, alert_id=None):
-    """Genera un guion, lo envía con botones y lo apunta en state.json. `alert_id` es el mensaje del aviso."""
-    script = guion.create_script(link, previous)
-    message = f"{guion.format_script(script, title)}\n\n⚠️ Contrástalo con la ficha antes de grabar: {link}"
+def send_script(token, chat_id, state, link, title, script, reply_to=None, alert_id=None, alert_date=None):
+    """Envía un guion con botones y lo apunta en state.json.
+
+    `alert_id` es el mensaje del que sale el guion: el aviso de la brecha o tu comando /noticia.
+    """
+    source = "el artículo" if noticia.is_news(script) else "la ficha"
+    message = f"{guion.format_script(script, title)}\n\n⚠️ Contrástalo con {source} antes de grabar: {link}"
     message_id = telegram_api.send_message(token, chat_id, message, reply_to, BUTTONS)
     record = {
         "mensajes": [message_id],  # los que sirven para encontrar el guion al pulsar o responder
@@ -70,7 +74,7 @@ def send_script(token, chat_id, state, link, title, reply_to=None, previous=None
         "estado": "pendiente",  # después: aprobado, sustituido, descartado o clip_enviado
     }
     if alert_id:
-        limpieza.track(record, alert_id, "aviso")
+        limpieza.track(record, alert_id, "aviso", alert_date)
     limpieza.track(record, message_id, "guion")
     state["guiones"] = (state["guiones"] + [record])[-MAX_RECORDS:]
     save_json(STATE_FILE, state)
@@ -214,11 +218,54 @@ def handle_button(token, chat_id, state, query, budget):
         answer_callback(token, query, "Generando otro guion…")
         previous = record["guion"]["texto_locucion"] if "guion" in record else None
         try:
-            send_script(token, chat_id, state, record["enlace"], record["titulo"], message_id, previous)
+            if noticia.is_news(record.get("guion")):
+                script = noticia.create_script(noticia.fetch_article(record["enlace"]), previous)
+            else:
+                script = guion.create_script(record["enlace"], previous)
+            send_script(token, chat_id, state, record["enlace"], record["titulo"], script, message_id)
             log.info("Guion nuevo enviado: %s", record["titulo"])
+        except noticia.ArticleError as error:
+            log.error("Artículo no disponible (%s): %s", record["enlace"], error)
+            reply(f"⚠️ {error}. Vuelve a pulsar el botón más tarde.")
         except Exception as error:
             log.error("No se pudo generar otro guion de '%s': %s", record["titulo"], error)
             reply("⚠️ No he podido generar otro guion. Vuelve a pulsar el botón más tarde.")
+    return budget
+
+
+def handle_news(token, chat_id, state, message, argument, budget):
+    """Atiende «/noticia <url>» y devuelve cuántos guiones se pueden generar todavía."""
+    message_id = message["message_id"]
+
+    def reply(text):
+        telegram_api.send_message(token, chat_id, text, reply_to=message_id)
+
+    url = noticia.clean_url(argument)
+    if url is None:
+        reply("Escribe el comando con el enlace del artículo:\n/noticia https://ejemplo.com/articulo")
+        return budget
+    if budget <= 0 or not guion.has_api_key():
+        reply("Ahora no puedo generar el guion (sin clave o límite alcanzado). Vuelve a enviar el comando más tarde.")
+        return budget
+
+    try:
+        article = noticia.fetch_article(url)
+    except noticia.ArticleError as error:
+        log.error("Artículo no disponible (%s): %s", url, error)
+        reply(f"⚠️ {error}.")
+        return budget
+
+    budget -= 1
+    try:
+        script = noticia.create_script(article)
+        send_script(
+            token, chat_id, state, url, article["titulo"], script, message_id,
+            alert_id=message_id, alert_date=message.get("date"),
+        )
+        log.info("Guion de noticia enviado: %s", article["titulo"])
+    except Exception as error:
+        log.error("No se pudo generar el guion de la noticia '%s': %s", article["titulo"], error)
+        reply("⚠️ He leído el artículo, pero no he podido generar el guion. Vuelve a enviar el comando más tarde.")
     return budget
 
 
@@ -246,15 +293,16 @@ def handle_reply(token, chat_id, state, message):
     if "guion" not in record:
         reply("Este guion es anterior a los clips automáticos. Pulsa 🔄 para generar uno nuevo.")
         return
+    narration = guion.with_closing(text, noticia.CIERRE if noticia.is_news(record["guion"]) else guion.CIERRE)
     try:
-        montaje.split_scenes(guion.with_closing(text))
+        montaje.split_scenes(narration)
     except RuntimeError as error:
         reply(f"No he cambiado el guion: {error}.")
         return
 
     item = approved_item(record)
     hook = montaje.first_sentence(text)
-    record["guion"] = {**record["guion"], "gancho": hook, "texto_locucion": guion.with_closing(text)}
+    record["guion"] = {**record["guion"], "gancho": hook, "texto_locucion": narration}
     record["mensajes"].append(message["message_id"])
     if item and item["estado"] == "en_cola":
         approve(state, record)
@@ -326,7 +374,9 @@ def process_updates(token, chat_id, budget):
                 log.info("Ignorado un mensaje de otro usuario")
             elif "callback_query" in update:
                 budget = handle_button(token, chat_id, state, update["callback_query"], budget)
-            elif "message" in update:
+            elif (argument := noticia.parse_command(update["message"].get("text", ""))) is not None:
+                budget = handle_news(token, chat_id, state, update["message"], argument, budget)
+            else:
                 handle_reply(token, chat_id, state, update["message"])
         except Exception as error:
             all_ok = False

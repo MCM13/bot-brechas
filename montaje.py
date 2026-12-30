@@ -138,6 +138,10 @@ def build_props(script, words, audio):
         "escenas": {"gancho": hook, "paso": happened, "hacer": tips, "cierre": closing},
         "notificacion": notification,
         "gancho_corto": script.get("gancho_corto", ""),
+        # Las noticias traen su etiqueta, su fuente y lo que no se vio afectado (ver noticia.py).
+        "etiqueta": script.get("etiqueta", "NUEVA BRECHA · ESPAÑA"),
+        "fuente": script.get("fuente", "brechas.es"),
+        "no_afectado": script.get("no_afectado", []),
         "gancho": script["gancho"],
         "empresa": script["empresa"],
         "como_entraron": script["como_entraron"],

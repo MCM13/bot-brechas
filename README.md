@@ -67,7 +67,7 @@ Para usarlo en GitHub Actions, añade también el Secret `ANTHROPIC_API_KEY`.
 
 **Arranque del vídeo:** los 2 primeros segundos muestran un móvil que recibe un SMS, un correo o una llamada falsos, con la etiqueta «EJEMPLO DE ESTAFA». El mensaje se lo inventa Claude (`notificacion_ejemplo`) y el bot rechaza los que lleven enlaces, correos o teléfonos. El texto grande es `gancho_corto`. Los guiones anteriores a este cambio no los tienen y empiezan en el gancho: pulsa 🔄 para generar uno nuevo.
 
-**Cierre del vídeo:** es la constante `CIERRE`, al principio de `guion.py`. Ahora invita a seguir a **Brechazo**; la versión para cuando haya vídeos en YouTube está comentada justo debajo.
+**Cierre del vídeo:** es la constante `CIERRE`, al principio de `guion.py` (los clips de `/noticia` tienen el suyo en `noticia.py`). Ahora invita a seguir a **Brechazo**; la versión para cuando haya vídeos en YouTube está comentada justo debajo.
 
 **Modelo:** por defecto `claude-sonnet-5-6`. Para cambiarlo, usa `ANTHROPIC_MODEL` en `.env`; en GitHub, créalo en **Settings → Secrets and variables → Actions → Variables**.
 
@@ -98,6 +98,14 @@ El bot solo hace caso al chat de `TELEGRAM_CHAT_ID`.
 - Los mensajes de brechas descartadas o con el clip enviado se borran al cumplir 40 horas (`HORAS_LIMPIEZA`), **incluido el vídeo: guárdalo antes**. Los de brechas pendientes o en cola no se tocan.
 - Telegram no deja borrar mensajes de más de 48 horas. Si pasa, queda en el log; en un guion descartado, además, se quitan los botones.
 - Los avisos sin guion (riesgo bajo o medio) no se borran.
+
+**Incidentes que no están en brechas.es:** envía `/noticia <url>` con el enlace de un artículo. Llega un guion con los mismos botones, escrito solo con los hechos del artículo. En el vídeo, la etiqueta es «NOTICIA» y la fuente, el medio. Si no hay datos de usuarios afectados, el guion trata del riesgo indirecto (por ejemplo, correos falsos) y muestra lo que la empresa dice que no se vio afectado. Si la web bloquea al bot o el artículo es de pago, te lo dice.
+
+Para probar un artículo en tu PC sin usar Telegram (gasta una llamada a Claude):
+
+```powershell
+.\.venv\Scripts\python.exe noticia.py https://ejemplo.com/articulo
+```
 
 **No es instantáneo.** Las pulsaciones se leen en cada ejecución: como pronto tardan hasta 15 minutos, y más si GitHub se retrasa. Pulsa una vez y espera el mensaje de respuesta. Telegram solo guarda las pulsaciones 24 horas.
 

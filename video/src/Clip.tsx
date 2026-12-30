@@ -107,7 +107,7 @@ const Cabecera = () => (
 );
 
 /** Sin animación de entrada: el primer fotograma ya lleva el gancho completo, y sirve de portada. */
-const Gancho = ({ texto }: { texto: string }) => {
+const Gancho = ({ texto, etiqueta }: { texto: string; etiqueta: string }) => {
   const { fontSize, lines } = ajustar({ texto: texto.toUpperCase(), alto: 850, maximo: 200, interlinea: 1 });
   const total = lines.join(" ").split(" ").length;
   const primeraEnAcento = total - (total <= 4 ? 1 : total <= 7 ? 2 : 3);
@@ -116,7 +116,7 @@ const Gancho = ({ texto }: { texto: string }) => {
   return (
     <>
       <div style={{ marginBottom: 44 }}>
-        <Etiqueta color={COLOR.acento}>NUEVA BRECHA · ESPAÑA</Etiqueta>
+        <Etiqueta color={COLOR.acento}>{etiqueta}</Etiqueta>
       </div>
       <div style={{ fontFamily: SANS, fontWeight: 700, fontSize, lineHeight: 1, letterSpacing: -1, color: COLOR.texto }}>
         {lines.map((linea, i) => (
@@ -135,8 +135,18 @@ const Gancho = ({ texto }: { texto: string }) => {
 };
 
 const QueHaPasado = ({ clip }: { clip: ClipProps }) => {
-  const empresa = ajustar({ texto: clip.empresa, alto: 220, maximo: 170 });
-  const entrada = ajustar({ texto: clip.como_entraron, alto: 230, maximo: 54, interlinea: 1.25, peso: 500 });
+  // Si no hay datos afectados, las tarjetas dicen, en verde, lo que la empresa da por no afectado.
+  const aSalvo = clip.datos.length === 0 && clip.no_afectado.length > 0;
+  const tarjetas = aSalvo ? clip.no_afectado : clip.datos;
+  const empresa = ajustar({ texto: clip.empresa, alto: aSalvo ? 170 : 220, maximo: 170 });
+  const entrada = ajustar({
+    texto: clip.como_entraron,
+    alto: aSalvo ? 180 : 230,
+    maximo: 54,
+    interlinea: 1.25,
+    peso: 500,
+  });
+  const fuente = ajustar({ texto: `Fuente: ${clip.fuente}`, alto: 50, maximo: 36, familia: MONO, peso: 500 });
 
   return (
     <>
@@ -163,17 +173,22 @@ const QueHaPasado = ({ clip }: { clip: ClipProps }) => {
       >
         <Lineas lines={entrada.lines} />
       </Entrada>
+      {aSalvo ? (
+        <Entrada desde={5} style={{ marginTop: 28 }}>
+          <Etiqueta color={COLOR.verde}>NO AFECTADO, SEGÚN LA EMPRESA</Etiqueta>
+        </Entrada>
+      ) : null}
       <div
         style={{
           flex: 1,
-          maxHeight: clip.datos.length * 200,
-          margin: "32px 0 24px",
+          maxHeight: tarjetas.length * 200,
+          margin: `${aSalvo ? 22 : 32}px 0 24px`,
           display: "flex",
           flexDirection: "column",
           gap: 18,
         }}
       >
-        {clip.datos.map((dato, i) => (
+        {tarjetas.map((dato, i) => (
           <Entrada
             key={i}
             desde={6 + i * ESCALON}
@@ -184,13 +199,16 @@ const QueHaPasado = ({ clip }: { clip: ClipProps }) => {
               fontSize: ajustar({ texto: dato, alto: 80, maximo: 64, ancho: ANCHO - 190 }).fontSize,
             }}
           >
-            <Icono texto={dato} color={COLOR.acento} />
+            <Icono texto={aSalvo ? "ok" : dato} color={aSalvo ? COLOR.verde : COLOR.acento} />
             {dato}
           </Entrada>
         ))}
       </div>
-      <Entrada desde={6} style={{ fontFamily: MONO, fontWeight: 500, fontSize: 36, color: COLOR.secundario }}>
-        Fuente: brechas.es
+      <Entrada
+        desde={6}
+        style={{ fontFamily: MONO, fontWeight: 500, fontSize: fuente.fontSize, color: COLOR.secundario }}
+      >
+        <Lineas lines={fuente.lines} />
       </Entrada>
     </>
   );
@@ -313,7 +331,7 @@ export const Clip = (clip: ClipProps) => {
   const { gancho, paso, hacer, cierre } = clip.escenas;
   const inicios = [gancho, paso, hacer, cierre];
   const escenas = [
-    <Gancho texto={clip.gancho} />,
+    <Gancho texto={clip.gancho} etiqueta={clip.etiqueta} />,
     <QueHaPasado clip={clip} />,
     <QueHacer clip={clip} />,
     <Cierre />,

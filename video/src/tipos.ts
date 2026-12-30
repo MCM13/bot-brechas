@@ -11,6 +11,10 @@ export type ClipProps = {
   // Los guiones antiguos no llevan notificación: el vídeo empieza en el gancho.
   notificacion: Notificacion | null;
   gancho_corto: string;
+  etiqueta: string;
+  fuente: string;
+  // Solo en noticias. Se muestra si no hay datos afectados.
+  no_afectado: string[];
   gancho: string;
   empresa: string;
   como_entraron: string;
