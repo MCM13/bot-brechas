@@ -2762,6 +2762,116 @@
         ]
       },
       "estado": "pendiente"
+    },
+    {
+      "mensajes": [
+        265
+      ],
+      "chat": [
+        {
+          "id": 262,
+          "tipo": "aviso",
+          "fecha": 1798712935
+        },
+        {
+          "id": 265,
+          "tipo": "guion",
+          "fecha": 1798712935
+        }
+      ],
+      "enlace": "https://brechas.es/brecha/odeonmulticines-2026-12-30/",
+      "titulo": "Posible copia de datos de clientes de los cines Odeon Multicines",
+      "guion": {
+        "notificacion_ejemplo": {
+          "tipo": "sms",
+          "remitente": "Odeon Multicines",
+          "mensaje": "Problema con el pago de tus entradas. Confirma tus datos bancarios."
+        },
+        "gancho_corto": "Ojo con este SMS",
+        "gancho": "Tus entradas de cine pueden servir de cebo para estafarte.",
+        "empresa": "Odeon Multicines",
+        "como_entraron": "Alguien entró en los servidores de su venta de entradas.",
+        "datos": [
+          "DNI o pasaporte",
+          "Teléfono",
+          "Compras"
+        ],
+        "estado": "sin confirmar",
+        "consejos": [
+          "Desconfía de correos, SMS y llamadas",
+          "No des claves ni datos bancarios",
+          "Comprueba cualquier pago en la web oficial"
+        ],
+        "texto_locucion": "Ojo con este SMS del cine.\n\nTus entradas de cine pueden servir de cebo para estafarte.\n\nEn Odeon Multicines, alguien entró en la venta de entradas. Cree probable que copiara datos de algunos cines. Pudieron quedar expuestos DNI o pasaporte, teléfono y compras.\n\nSi compraste o reservaste en esos cines, desconfía de correos, SMS y llamadas. No des claves ni datos bancarios. Si te piden un pago, compruébalo tú en la web oficial.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "textos_pantalla": [
+          "SABER TU SESIÓN NO LOS ACREDITA",
+          "TUS CLAVES NO SE DAN",
+          "ABRE TÚ LA WEB OFICIAL"
+        ],
+        "hashtags": [
+          "#Ciberseguridad",
+          "#Estafas",
+          "#OdeonMulticines",
+          "#BrechaDeDatos",
+          "#Cine"
+        ]
+      },
+      "estado": "pendiente"
+    },
+    {
+      "mensajes": [
+        266
+      ],
+      "chat": [
+        {
+          "id": 263,
+          "tipo": "aviso",
+          "fecha": 1798712952
+        },
+        {
+          "id": 266,
+          "tipo": "guion",
+          "fecha": 1798712952
+        }
+      ],
+      "enlace": "https://brechas.es/brecha/villarreal-2026-12-31/",
+      "titulo": "Descarga de datos de abonados del Villarreal CF",
+      "guion": {
+        "notificacion_ejemplo": {
+          "tipo": "sms",
+          "remitente": "Villarreal CF",
+          "mensaje": "Tienes una devolución del abono pendiente. Confirma hoy tu IBAN."
+        },
+        "gancho_corto": "Ojo con este SMS",
+        "gancho": "Repetir tu contraseña puede poner en riesgo otras cuentas.",
+        "empresa": "Villarreal CF",
+        "como_entraron": "Aprovecharon un fallo en la plataforma de devoluciones de abonos.",
+        "datos": [
+          "IBAN completo",
+          "PIN de acceso",
+          "Teléfono"
+        ],
+        "estado": "sin confirmar",
+        "consejos": [
+          "Cambia el PIN donde lo repitas",
+          "Revisa tus cargos y devuelve los desconocidos",
+          "Desconfía de llamadas o mensajes sobre devoluciones"
+        ],
+        "texto_locucion": "Ojo con un SMS así.\n\nRepetir tu contraseña puede poner en riesgo otras cuentas.\n\nEl Villarreal avisa de un ataque a su plataforma de devoluciones. Alguien descargó datos personales. Pudieron incluir IBAN completo, PIN de acceso y teléfono.\n\nSi te afecta, cambia el PIN en otros sitios donde lo uses. Revisa los cargos de tu cuenta y devuelve los que no reconozcas. Desconfía de llamadas o mensajes sobre devoluciones, aunque sepan tu IBAN.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "textos_pantalla": [
+          "UNA CLAVE REPETIDA ES UN RIESGO",
+          "QUE SEPAN TU IBAN NO BASTA",
+          "ANTES DE PULSAR, DESCONFÍA"
+        ],
+        "hashtags": [
+          "#Ciberseguridad",
+          "#VillarrealCF",
+          "#Phishing",
+          "#ProtegeTusDatos",
+          "#BrechaDeDatos"
+        ]
+      },
+      "estado": "pendiente"
     }
   ]
 }
