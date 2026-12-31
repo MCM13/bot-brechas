@@ -435,5 +435,52 @@
         "#ProtecciónDeDatos"
       ]
     }
+  },
+  {
+    "enlace": "https://www.eldiario.es/tecnologia/google-revela-sufrio-ciberataque-pasados-24-25-diciembre_1_13765220.html",
+    "titulo": "Google revela que sufrió un ciberataque los pasados 24 y 25 de diciembre",
+    "fecha": "2026-12-31T11:19:06+00:00",
+    "mensaje": 268,
+    "estado": "en_cola",
+    "intentos": 0,
+    "guion": {
+      "datos_afectados": false,
+      "no_afectado": [
+        "Datos de clientes",
+        "Datos de usuarios",
+        "Material de entrenamiento"
+      ],
+      "notificacion_ejemplo": {
+        "tipo": "correo",
+        "remitente": "Seguridad de Google",
+        "mensaje": "Tu cuenta de Gemini está en riesgo. Verifícala hoy."
+      },
+      "gancho_corto": "Ojo con este correo",
+      "gancho": "Han hackeado a Google en Navidad, y los estafadores ya tienen excusa.",
+      "empresa": "Google",
+      "como_entraron": "Según Google, por una vulnerabilidad relacionada con credenciales de un empleado.",
+      "datos": [],
+      "estado": "confirmado",
+      "consejos": [
+        "Desconfía de correos urgentes sobre Google",
+        "No pulses enlaces de avisos inesperados",
+        "Nunca compartas tu contraseña por correo"
+      ],
+      "texto_locucion": "Han hackeado a Google en Navidad, y los estafadores ya tienen excusa.\n\nEl 24 y el 25 de diciembre, alguien entró en un entorno de pruebas de Google aprovechando un fallo con las credenciales de un empleado. Se llevó copias del código de dos modelos de Gemini. Google dice que no accedieron a datos de usuarios, de clientes ni de entrenamiento.\n\nAun así, desconfía de correos de “Google” que te pidan verificar tu cuenta por este ataque. No pulses el enlace: entra tú en tu cuenta. Y activa la verificación en dos pasos.\n\nSígueme y te aviso de cada ciberataque que te puede afectar. Esto es Brechazo.",
+      "textos_pantalla": [
+        "LA PRISA PUEDE SER UNA TRAMPA",
+        "PIENSA ANTES DE PULSAR",
+        "TU CONTRASEÑA NO SE COMPARTE"
+      ],
+      "hashtags": [
+        "#Ciberseguridad",
+        "#Google",
+        "#Gemini",
+        "#Phishing",
+        "#SeguridadDigital"
+      ],
+      "fuente": "elDiario.es",
+      "etiqueta": "NOTICIA"
+    }
   }
 ]

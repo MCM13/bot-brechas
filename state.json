@@ -1,6 +1,6 @@
 {
-  "offset": 501363689,
-  "ultima_actividad": 1798715901,
+  "offset": 501363690,
+  "ultima_actividad": 1798715947,
   "guiones": [
     {
       "mensajes": [
@@ -2899,6 +2899,11 @@
           "id": 270,
           "tipo": "paso",
           "fecha": 1798715901
+        },
+        {
+          "id": 271,
+          "tipo": "paso",
+          "fecha": 1798715947
         }
       ],
       "enlace": "https://www.eldiario.es/tecnologia/google-revela-sufrio-ciberataque-pasados-24-25-diciembre_1_13765220.html",
@@ -2942,7 +2947,7 @@
         "fuente": "elDiario.es",
         "etiqueta": "NOTICIA"
       },
-      "estado": "pendiente"
+      "estado": "aprobado"
     }
   ]
 }
