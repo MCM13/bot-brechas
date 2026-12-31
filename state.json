@@ -3043,6 +3043,171 @@
         ]
       },
       "estado": "pendiente"
+    },
+    {
+      "mensajes": [
+        282
+      ],
+      "chat": [
+        {
+          "id": 278,
+          "tipo": "aviso",
+          "fecha": 1798759306
+        },
+        {
+          "id": 282,
+          "tipo": "guion",
+          "fecha": 1798759306
+        }
+      ],
+      "enlace": "https://brechas.es/brecha/farmaciasdirect-2026-12-31/",
+      "titulo": "Ciberataque a una aplicación interna de Farmaciasdirect",
+      "guion": {
+        "notificacion_ejemplo": {
+          "tipo": "sms",
+          "remitente": "Farmaciasdirect",
+          "mensaje": "Hay un problema con el pago de tu pedido. Confírmalo."
+        },
+        "gancho_corto": "Ojo con este SMS",
+        "gancho": "Tu DNI en malas manos podría acabar en contratos ajenos.",
+        "empresa": "Farmaciasdirect",
+        "como_entraron": "Ciberataque a una aplicación interna de la empresa.",
+        "datos": [
+          "DNI",
+          "Nombre",
+          "Dirección"
+        ],
+        "estado": "sin confirmar",
+        "consejos": [
+          "No des claves, códigos ni datos bancarios",
+          "Comprueba los pagos en la web oficial",
+          "Vigila que nadie contrate con tu DNI"
+        ],
+        "texto_locucion": "Cuidado con este SMS falso.\n\nTu DNI en malas manos podría acabar en contratos ajenos.\n\nLa farmacia online Farmaciasdirect, de Sevilla, sufrió un ciberataque. Según la empresa, pudieron acceder a datos. Entre ellos puede haber DNI, nombre y dirección.\n\nSi te afecta, no des claves, códigos ni datos bancarios. Si te piden un pago, compruébalo tú abriendo la web oficial. Y vigila que nadie contrate nada con tu DNI.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "textos_pantalla": [
+          "SABER TU DNI NO LOS ACREDITA",
+          "TUS CLAVES NO SE DAN",
+          "COMPRUEBA TÚ ANTES DE PAGAR"
+        ],
+        "hashtags": [
+          "#Ciberseguridad",
+          "#BrechaDeDatos",
+          "#Estafas",
+          "#Farmaciasdirect",
+          "#ProtegeTusDatos"
+        ]
+      },
+      "estado": "pendiente"
+    },
+    {
+      "mensajes": [
+        283
+      ],
+      "chat": [
+        {
+          "id": 279,
+          "tipo": "aviso",
+          "fecha": 1798759325
+        },
+        {
+          "id": 283,
+          "tipo": "guion",
+          "fecha": 1798759325
+        }
+      ],
+      "enlace": "https://brechas.es/brecha/skello-2026-12-31/",
+      "titulo": "Acceso a datos de trabajadores en Skello, un programa de turnos",
+      "guion": {
+        "notificacion_ejemplo": {
+          "tipo": "sms",
+          "remitente": "Recursos Humanos",
+          "mensaje": "Confirma hoy tu cuenta bancaria para poder cobrar la nómina."
+        },
+        "gancho_corto": "Ojo con este SMS",
+        "gancho": "Tu nómina puede ser el anzuelo de una estafa bancaria.",
+        "empresa": "Skello",
+        "como_entraron": "Acceso no autorizado a datos de trabajadores de empresas clientes.",
+        "datos": [
+          "Cuentas bancarias",
+          "Contraseñas cifradas",
+          "Seguridad Social"
+        ],
+        "estado": "sin confirmar",
+        "consejos": [
+          "Cambia la contraseña, también donde la repitas.",
+          "Desconfía de mensajes sobre tu nómina.",
+          "Revisa los recibos de tu cuenta."
+        ],
+        "texto_locucion": "Cuidado con este SMS sospechoso.\n\nTu nómina puede ser el anzuelo de una estafa bancaria.\n\nSkello, un programa de turnos y control horario, sufrió un acceso no autorizado. Pudieron quedar expuestas cuentas bancarias, contraseñas cifradas y números de Seguridad Social.\n\nSi usas Skello en tu trabajo, cambia ya la contraseña. Cámbiala también donde la repitas. Desconfía de mensajes sobre tu nómina, aunque sepan tu IBAN. Y revisa bien los recibos de tu cuenta.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "textos_pantalla": [
+          "TU NÓMINA PUEDE SER EL CEBO",
+          "AUNQUE SEPAN TU IBAN, DESCONFÍA",
+          "CONTRASEÑA REPETIDA, MÁS RIESGO"
+        ],
+        "hashtags": [
+          "#Ciberseguridad",
+          "#Skello",
+          "#Phishing",
+          "#Nómina",
+          "#ProtecciónDeDatos"
+        ]
+      },
+      "estado": "pendiente"
+    },
+    {
+      "mensajes": [
+        284
+      ],
+      "chat": [
+        {
+          "id": 280,
+          "tipo": "aviso",
+          "fecha": 1798759339
+        },
+        {
+          "id": 284,
+          "tipo": "guion",
+          "fecha": 1798759339
+        }
+      ],
+      "enlace": "https://brechas.es/brecha/synergym-2026-12-31/",
+      "titulo": "Acceso a cuentas de socios de Synergym probando contraseñas",
+      "guion": {
+        "notificacion_ejemplo": {
+          "tipo": "sms",
+          "remitente": "Synergym",
+          "mensaje": "Tu cuota está pendiente. Paga hoy para mantener tu acceso."
+        },
+        "gancho_corto": "Ojo con este SMS",
+        "gancho": "Tu contraseña repetida puede abrir más de una cuenta.",
+        "empresa": "Synergym",
+        "como_entraron": "Probando contraseñas de forma automática en el sistema de un proveedor.",
+        "datos": [
+          "DNI o pasaporte",
+          "Teléfono",
+          "Correo"
+        ],
+        "estado": "sin confirmar",
+        "consejos": [
+          "Cambia la contraseña donde la repitas",
+          "Vigila que nadie contrate con tu DNI",
+          "Comprueba cualquier pago en la web oficial"
+        ],
+        "texto_locucion": "Cuidado con este SMS falso.\n\nTu contraseña repetida puede abrir más de una cuenta.\n\nSynergym avisa de accesos no autorizados a algunas cuentas de socios. Alguien probó contraseñas de forma automática. Pudieron quedar expuestos DNI o pasaporte, teléfono y correo.\n\nSi te afecta, cambia esa contraseña donde la repitas. Usa una distinta en cada servicio. Vigila que nadie contrate con tu DNI. Si te piden un pago, entra tú en la web oficial.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "textos_pantalla": [
+          "UNA CLAVE REPETIDA PUEDE ABRIR PUERTAS",
+          "CADA CUENTA, SU PROPIA CONTRASEÑA",
+          "¿TE PIDEN PAGAR? COMPRUÉBALO TÚ"
+        ],
+        "hashtags": [
+          "#Ciberseguridad",
+          "#Contraseñas",
+          "#Synergym",
+          "#BrechaDeDatos",
+          "#Estafas"
+        ]
+      },
+      "estado": "pendiente"
     }
   ]
 }
