@@ -441,8 +441,8 @@
     "titulo": "Google revela que sufrió un ciberataque los pasados 24 y 25 de diciembre",
     "fecha": "2026-12-31T11:19:06+00:00",
     "mensaje": 268,
-    "estado": "en_cola",
-    "intentos": 0,
+    "estado": "clip_enviado",
+    "intentos": 1,
     "guion": {
       "datos_afectados": false,
       "no_afectado": [
