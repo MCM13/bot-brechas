@@ -1833,18 +1833,7 @@
         195,
         196
       ],
-      "chat": [
-        {
-          "id": 195,
-          "tipo": "texto",
-          "fecha": 1798540112
-        },
-        {
-          "id": 198,
-          "tipo": "video",
-          "fecha": 1798540299
-        }
-      ],
+      "chat": [],
       "enlace": "https://brechas.es/brecha/newskill-2026-12-28/",
       "titulo": "Código malicioso en la antigua tienda en línea de Newskill",
       "guion": {
@@ -2607,6 +2596,169 @@
           "#BrechaDeDatos",
           "#EstafaTelefonica",
           "#ProtegeTusDatos"
+        ]
+      },
+      "estado": "pendiente"
+    },
+    {
+      "mensajes": [
+        259
+      ],
+      "chat": [
+        {
+          "id": 252,
+          "tipo": "aviso",
+          "fecha": 1798685915
+        },
+        {
+          "id": 259,
+          "tipo": "guion",
+          "fecha": 1798685915
+        }
+      ],
+      "enlace": "https://brechas.es/brecha/amv-2026-12-25/",
+      "titulo": "Código malicioso en la web de la correduría de seguros AMV",
+      "guion": {
+        "notificacion_ejemplo": {
+          "tipo": "llamada",
+          "remitente": "Tu correduría",
+          "mensaje": "Hay un problema con su póliza. ¿Me confirma su IBAN?"
+        },
+        "gancho_corto": "Ojo con esta llamada",
+        "gancho": "Cuando pides un presupuesto online, podrían capturar lo que tecleas.",
+        "empresa": "AMV",
+        "como_entraron": "Acceso no autorizado a un servidor de su web.",
+        "datos": [
+          "DNI",
+          "Contraseñas",
+          "Cuentas bancarias"
+        ],
+        "estado": "sin confirmar",
+        "consejos": [
+          "Cambia la contraseña y donde la repitas",
+          "Revisa los cargos de tu cuenta",
+          "Cuelga y llama tú a la correduría"
+        ],
+        "texto_locucion": "Cuidado con esta llamada.\n\nCuando pides un presupuesto online, podrían capturar lo que tecleas.\n\nEn la web de AMV, seguros de moto, colocaron un código malicioso. Pudieron quedar expuestos DNI, contraseñas y cuentas bancarias. No se sabe si salieron del servidor.\n\nSi te afecta, cambia la contraseña, también donde la repitas. Revisa los cargos de tu cuenta y devuelve los desconocidos. Si te llaman por tu póliza, desconfía. Cuelga y llama tú a la correduría.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "textos_pantalla": [
+          "LO QUE TECLEAS PODRÍAN CAPTURARLO",
+          "SABER TU MATRÍCULA NO DEMUESTRA NADA",
+          "ANTE LA DUDA, CUELGA"
+        ],
+        "hashtags": [
+          "#ciberseguridad",
+          "#estafas",
+          "#contraseñas",
+          "#brechadedatos",
+          "#seguridadonline"
+        ]
+      },
+      "estado": "pendiente"
+    },
+    {
+      "mensajes": [
+        260
+      ],
+      "chat": [
+        {
+          "id": 253,
+          "tipo": "aviso",
+          "fecha": 1798685942
+        },
+        {
+          "id": 260,
+          "tipo": "guion",
+          "fecha": 1798685942
+        }
+      ],
+      "enlace": "https://brechas.es/brecha/cofrm-2026-12-22/",
+      "titulo": "Ransomware en un servidor del Colegio de Farmacéuticos de la Región de Murcia",
+      "guion": {
+        "notificacion_ejemplo": {
+          "tipo": "llamada",
+          "remitente": "Colegio Farmacéutico",
+          "mensaje": "Llamamos del Colegio. Confirme sus claves para proteger su DNI."
+        },
+        "gancho_corto": "Ojo con esta llamada",
+        "gancho": "Tu DNI podría usarse en contratos que no has pedido.",
+        "empresa": "Colegio de Farmacéuticos de Murcia",
+        "como_entraron": "Un programa de tipo ransomware cifró un servidor del Colegio.",
+        "datos": [
+          "Número de DNI"
+        ],
+        "estado": "sin confirmar",
+        "consejos": [
+          "Vigila contratos o altas a tu nombre",
+          "Desconfía si piden datos, claves o pagos",
+          "Cuelga y llama tú al Colegio"
+        ],
+        "texto_locucion": "Cuidado con esta llamada falsa.\n\nTu DNI podría usarse en contratos que no has pedido.\n\nUn ransomware cifró un servidor del Colegio de Farmacéuticos de Murcia. Guardaba el número de DNI de colegiados. Al Colegio no le consta que se copiaran.\n\nSi te afecta, vigila contratos o altas a tu nombre. Desconfía de mensajes o llamadas que pidan datos, claves o pagos. Si hablan en nombre del Colegio, cuelga y llámalo tú.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "textos_pantalla": [
+          "REVISA LOS CONTRATOS A TU NOMBRE",
+          "DESCONFÍA SI CITAN TU DNI",
+          "CUELGA Y LLAMA TÚ"
+        ],
+        "hashtags": [
+          "#Ciberseguridad",
+          "#DNI",
+          "#Ransomware",
+          "#Estafas",
+          "#Murcia"
+        ]
+      },
+      "estado": "pendiente"
+    },
+    {
+      "mensajes": [
+        261
+      ],
+      "chat": [
+        {
+          "id": 258,
+          "tipo": "aviso",
+          "fecha": 1798685958
+        },
+        {
+          "id": 261,
+          "tipo": "guion",
+          "fecha": 1798685958
+        }
+      ],
+      "enlace": "https://brechas.es/brecha/gameria-2026-12-30/",
+      "titulo": "Pagos desviados a una página falsa en la tienda online Gameria",
+      "guion": {
+        "notificacion_ejemplo": {
+          "tipo": "sms",
+          "remitente": "Gameria",
+          "mensaje": "Tu pedido está retenido. Repite el pago para enviarlo."
+        },
+        "gancho_corto": "Ojo con este SMS",
+        "gancho": "Tu tarjeta puede acabar en una web casi idéntica.",
+        "empresa": "Gameria",
+        "como_entraron": "Código malicioso en su web; algunos pagos pudieron desviarse.",
+        "datos": [
+          "Tarjeta bancaria",
+          "Contraseña cifrada",
+          "Dirección postal"
+        ],
+        "estado": "sin confirmar",
+        "consejos": [
+          "Revisa los movimientos de tu cuenta",
+          "Si dudas, pide al banco anular tarjeta",
+          "Cambia tu contraseña, también donde la repitas"
+        ],
+        "texto_locucion": "Cuidado con este SMS falso.\n\nTu tarjeta puede acabar en una web casi idéntica.\n\nGameria, tienda online de juegos, detectó código malicioso en su web. Algunos pagos pudieron desviarse a una página falsa. Pudieron exponerse tarjeta, contraseña cifrada y dirección postal.\n\n¿Pagaste allí o lo intentaste el 27 o 28 de diciembre? Revisa los movimientos de tu cuenta. Si dudas de tu tarjeta, pide al banco anularla. Cambia tu contraseña, también donde la repitas.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "textos_pantalla": [
+          "CASI IGUAL NO ES IGUAL",
+          "UNA LETRA PUEDE COSTARTE CARO",
+          "¿PIDEN UN PAGO? COMPRUÉBALO TÚ"
+        ],
+        "hashtags": [
+          "#Ciberseguridad",
+          "#EstafasOnline",
+          "#ComprasOnline",
+          "#Phishing",
+          "#Gameria"
         ]
       },
       "estado": "pendiente"
