@@ -1,6 +1,6 @@
 {
-  "offset": 501363688,
-  "ultima_actividad": 1798715814,
+  "offset": 501363689,
+  "ultima_actividad": 1798715901,
   "guiones": [
     {
       "mensajes": [
@@ -2875,7 +2875,9 @@
     },
     {
       "mensajes": [
-        268
+        268,
+        269,
+        270
       ],
       "chat": [
         {
@@ -2887,6 +2889,16 @@
           "id": 268,
           "tipo": "guion",
           "fecha": 1798715814
+        },
+        {
+          "id": 269,
+          "tipo": "texto",
+          "fecha": 1798715872
+        },
+        {
+          "id": 270,
+          "tipo": "paso",
+          "fecha": 1798715901
         }
       ],
       "enlace": "https://www.eldiario.es/tecnologia/google-revela-sufrio-ciberataque-pasados-24-25-diciembre_1_13765220.html",
@@ -2904,7 +2916,7 @@
           "mensaje": "Tu cuenta de Gemini está en riesgo. Verifícala hoy."
         },
         "gancho_corto": "Ojo con este correo",
-        "gancho": "Tu contraseña podría caer con un falso aviso de Google.",
+        "gancho": "Han hackeado a Google en Navidad, y los estafadores ya tienen excusa.",
         "empresa": "Google",
         "como_entraron": "Según Google, por una vulnerabilidad relacionada con credenciales de un empleado.",
         "datos": [],
@@ -2914,7 +2926,7 @@
           "No pulses enlaces de avisos inesperados",
           "Nunca compartas tu contraseña por correo"
         ],
-        "texto_locucion": "Cuidado con un correo como este.\n\nTu contraseña podría caer con un falso aviso de Google.\n\nGoogle informa de una intrusión en un entorno de pruebas. Según la empresa, copiaron código de dos modelos de Gemini. Google dice que no tocaron datos de clientes, usuarios ni entrenamiento.\n\nAlguien podría aprovechar esta noticia para intentar engañarte. Desconfía de correos urgentes sobre Google. No pulses enlaces de avisos inesperados. Nunca compartas tu contraseña por correo.\n\nSígueme y te aviso de cada ciberataque que te puede afectar. Esto es Brechazo.",
+        "texto_locucion": "Han hackeado a Google en Navidad, y los estafadores ya tienen excusa.\n\nEl 24 y el 25 de diciembre, alguien entró en un entorno de pruebas de Google aprovechando un fallo con las credenciales de un empleado. Se llevó copias del código de dos modelos de Gemini. Google dice que no accedieron a datos de usuarios, de clientes ni de entrenamiento.\n\nAun así, desconfía de correos de “Google” que te pidan verificar tu cuenta por este ataque. No pulses el enlace: entra tú en tu cuenta. Y activa la verificación en dos pasos.\n\nSígueme y te aviso de cada ciberataque que te puede afectar. Esto es Brechazo.",
         "textos_pantalla": [
           "LA PRISA PUEDE SER UNA TRAMPA",
           "PIENSA ANTES DE PULSAR",
