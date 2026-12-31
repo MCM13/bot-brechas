@@ -1,6 +1,6 @@
 {
-  "offset": 501363687,
-  "ultima_actividad": 1798655150,
+  "offset": 501363688,
+  "ultima_actividad": 1798715814,
   "guiones": [
     {
       "mensajes": [
@@ -2870,6 +2870,65 @@
           "#ProtegeTusDatos",
           "#BrechaDeDatos"
         ]
+      },
+      "estado": "pendiente"
+    },
+    {
+      "mensajes": [
+        268
+      ],
+      "chat": [
+        {
+          "id": 267,
+          "tipo": "aviso",
+          "fecha": 1798715742
+        },
+        {
+          "id": 268,
+          "tipo": "guion",
+          "fecha": 1798715814
+        }
+      ],
+      "enlace": "https://www.eldiario.es/tecnologia/google-revela-sufrio-ciberataque-pasados-24-25-diciembre_1_13765220.html",
+      "titulo": "Google revela que sufrió un ciberataque los pasados 24 y 25 de diciembre",
+      "guion": {
+        "datos_afectados": false,
+        "no_afectado": [
+          "Datos de clientes",
+          "Datos de usuarios",
+          "Material de entrenamiento"
+        ],
+        "notificacion_ejemplo": {
+          "tipo": "correo",
+          "remitente": "Seguridad de Google",
+          "mensaje": "Tu cuenta de Gemini está en riesgo. Verifícala hoy."
+        },
+        "gancho_corto": "Ojo con este correo",
+        "gancho": "Tu contraseña podría caer con un falso aviso de Google.",
+        "empresa": "Google",
+        "como_entraron": "Según Google, por una vulnerabilidad relacionada con credenciales de un empleado.",
+        "datos": [],
+        "estado": "confirmado",
+        "consejos": [
+          "Desconfía de correos urgentes sobre Google",
+          "No pulses enlaces de avisos inesperados",
+          "Nunca compartas tu contraseña por correo"
+        ],
+        "texto_locucion": "Cuidado con un correo como este.\n\nTu contraseña podría caer con un falso aviso de Google.\n\nGoogle informa de una intrusión en un entorno de pruebas. Según la empresa, copiaron código de dos modelos de Gemini. Google dice que no tocaron datos de clientes, usuarios ni entrenamiento.\n\nAlguien podría aprovechar esta noticia para intentar engañarte. Desconfía de correos urgentes sobre Google. No pulses enlaces de avisos inesperados. Nunca compartas tu contraseña por correo.\n\nSígueme y te aviso de cada ciberataque que te puede afectar. Esto es Brechazo.",
+        "textos_pantalla": [
+          "LA PRISA PUEDE SER UNA TRAMPA",
+          "PIENSA ANTES DE PULSAR",
+          "TU CONTRASEÑA NO SE COMPARTE"
+        ],
+        "hashtags": [
+          "#Ciberseguridad",
+          "#Google",
+          "#Gemini",
+          "#Phishing",
+          "#SeguridadDigital"
+        ],
+        "fuente": "elDiario.es",
+        "etiqueta": "NOTICIA"
       },
       "estado": "pendiente"
     }
