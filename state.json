@@ -2101,16 +2101,6 @@
       ],
       "chat": [
         {
-          "id": 214,
-          "tipo": "aviso",
-          "fecha": 1798576936
-        },
-        {
-          "id": 222,
-          "tipo": "guion",
-          "fecha": 1798576936
-        },
-        {
           "id": 227,
           "tipo": "texto",
           "fecha": 1798646153
@@ -2943,6 +2933,116 @@
         "etiqueta": "NOTICIA"
       },
       "estado": "clip_enviado"
+    },
+    {
+      "mensajes": [
+        276
+      ],
+      "chat": [
+        {
+          "id": 273,
+          "tipo": "aviso",
+          "fecha": 1798740148
+        },
+        {
+          "id": 276,
+          "tipo": "guion",
+          "fecha": 1798740148
+        }
+      ],
+      "enlace": "https://brechas.es/brecha/properstar-2026-12-30/",
+      "titulo": "Dos accesos no autorizados a datos de usuarios de Properstar",
+      "guion": {
+        "notificacion_ejemplo": {
+          "tipo": "sms",
+          "remitente": "Reservas Pisos",
+          "mensaje": "¿Sigues interesado en el piso? Paga hoy la reserva."
+        },
+        "gancho_corto": "Ojo con este SMS",
+        "gancho": "Al buscar piso, un mensaje falso podría costarte dinero.",
+        "empresa": "Properstar",
+        "como_entraron": "Alguien entró sin autorización en algunos de sus sistemas.",
+        "datos": [
+          "Contraseña",
+          "Teléfono",
+          "Consultas de pisos"
+        ],
+        "estado": "sin confirmar",
+        "consejos": [
+          "Cambia esa contraseña donde la hayas reutilizado.",
+          "Comprueba quién pide dinero o tu DNI.",
+          "No des a nadie tu código de acceso."
+        ],
+        "texto_locucion": "Cuidado con este SMS.\n\nAl buscar piso, un mensaje falso podría costarte dinero.\n\nAlguien entró sin permiso en el portal inmobiliario Properstar. Pudieron acceder a contraseñas, teléfonos y consultas sobre pisos. La empresa no dice si llegaron a copiarlos.\n\nSi te afecta, cambia esa contraseña donde la hayas reutilizado. Antes de pagar o enviar tu DNI, comprueba quién lo pide. Aunque sepan qué piso consultaste. Y no des a nadie tu código de acceso.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "textos_pantalla": [
+          "QUE CONOZCAN EL PISO NO BASTA",
+          "PRIMERO COMPRUEBA, DESPUÉS PAGA",
+          "TU CÓDIGO NO SE COMPARTE"
+        ],
+        "hashtags": [
+          "#Ciberseguridad",
+          "#Estafas",
+          "#BuscarPiso",
+          "#Contraseñas",
+          "#Properstar"
+        ]
+      },
+      "estado": "pendiente"
+    },
+    {
+      "mensajes": [
+        277
+      ],
+      "chat": [
+        {
+          "id": 274,
+          "tipo": "aviso",
+          "fecha": 1798740164
+        },
+        {
+          "id": 277,
+          "tipo": "guion",
+          "fecha": 1798740164
+        }
+      ],
+      "enlace": "https://brechas.es/brecha/microfusa-2026-12-31/",
+      "titulo": "Acceso a sistemas de Microfusa con datos de clientes",
+      "guion": {
+        "notificacion_ejemplo": {
+          "tipo": "llamada",
+          "remitente": "Tu banco",
+          "mensaje": "Llamo de su banco. Dígame el código que acaba de recibir."
+        },
+        "gancho_corto": "Ojo con esta llamada",
+        "gancho": "Tu IBAN en una llamada no demuestra que sea tu banco.",
+        "empresa": "Microfusa",
+        "como_entraron": "Acceso no autorizado mediante una vulnerabilidad publicada el día anterior.",
+        "datos": [
+          "DNI",
+          "Teléfono",
+          "Cuentas bancarias"
+        ],
+        "estado": "sin confirmar",
+        "consejos": [
+          "No des claves ni códigos",
+          "Revisa tus recibos y avisa al banco",
+          "Llama antes de pagar a cuentas nuevas"
+        ],
+        "texto_locucion": "Cuidado con esta llamada del banco.\n\nTu IBAN en una llamada no demuestra que sea tu banco.\n\nMicrofusa, tienda y escuela de música de Barcelona, sufrió un acceso no autorizado. Pudieron quedar expuestos DNI y teléfonos. En algunos casos, también cuentas bancarias.\n\nSi te afecta, no des claves ni códigos a quien llame. Revisa tus recibos y avisa al banco si desconoces alguno. Factura con cuenta nueva: llama a la tienda antes de pagar.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "textos_pantalla": [
+          "SABER TU IBAN NO DEMUESTRA NADA",
+          "TUS CLAVES NO SE DAN",
+          "ANTES DE PAGAR, COMPRUEBA"
+        ],
+        "hashtags": [
+          "#Ciberseguridad",
+          "#Estafas",
+          "#BrechaDeDatos",
+          "#Microfusa",
+          "#FraudeBancario"
+        ]
+      },
+      "estado": "pendiente"
     }
   ]
 }
