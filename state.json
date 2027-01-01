@@ -2099,18 +2099,7 @@
         227,
         237
       ],
-      "chat": [
-        {
-          "id": 227,
-          "tipo": "texto",
-          "fecha": 1798646153
-        },
-        {
-          "id": 240,
-          "tipo": "video",
-          "fecha": 1798655226
-        }
-      ],
+      "chat": [],
       "enlace": "https://brechas.es/brecha/agenciatributaria-2026-12-29/",
       "titulo": "Nuevos accesos a domicilios y fechas de nacimiento en la web de la Agencia Tributaria",
       "guion": {
@@ -3260,6 +3249,116 @@
           "#Plaud",
           "#BrechaDeDatos",
           "#InteligenciaArtificial"
+        ]
+      },
+      "estado": "pendiente"
+    },
+    {
+      "mensajes": [
+        293
+      ],
+      "chat": [
+        {
+          "id": 288,
+          "tipo": "aviso",
+          "fecha": 1798804491
+        },
+        {
+          "id": 293,
+          "tipo": "guion",
+          "fecha": 1798804491
+        }
+      ],
+      "enlace": "https://brechas.es/brecha/zoho-2026-12-30/",
+      "titulo": "Copian datos de contacto y facturación de clientes de Zoho",
+      "guion": {
+        "notificacion_ejemplo": {
+          "tipo": "correo",
+          "remitente": "Facturación Zoho",
+          "mensaje": "Tu renovación sigue pendiente. Haz el pago a nuestra nueva cuenta."
+        },
+        "gancho_corto": "Ojo con este correo",
+        "gancho": "Tu dinero puede irse con una factura que parece real.",
+        "empresa": "Zoho",
+        "como_entraron": "Engañaron a dos empleados de Zoho para conseguir sus claves.",
+        "datos": [
+          "Contacto",
+          "Facturas y pagos",
+          "Contratos"
+        ],
+        "estado": "confirmado",
+        "consejos": [
+          "Avisa a quien paga las facturas.",
+          "Confirma cualquier cuenta nueva antes de pagar.",
+          "No des contraseñas ni códigos."
+        ],
+        "texto_locucion": "Cuidado con este correo de pago.\n\nTu dinero puede irse con una factura que parece real.\n\nAlguien engañó a dos empleados de Zoho y consiguió sus claves. Copió datos de clientes: contacto, facturas, pagos y contratos.\n\nSi eres cliente, avisa a quien paga facturas. Confirma cualquier cuenta nueva por un canal conocido antes de pagar. No des contraseñas ni códigos por teléfono o correo. Zoho dice que nunca los pide así.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "textos_pantalla": [
+          "UN DATO REAL PUEDE ENGAÑARTE",
+          "¿CUENTA NUEVA? CONFIRMA ANTES DE PAGAR",
+          "TUS CLAVES NO SE DICTAN"
+        ],
+        "hashtags": [
+          "#Ciberseguridad",
+          "#Zoho",
+          "#Estafas",
+          "#Phishing",
+          "#BrechaDeDatos"
+        ]
+      },
+      "estado": "pendiente"
+    },
+    {
+      "mensajes": [
+        294
+      ],
+      "chat": [
+        {
+          "id": 292,
+          "tipo": "aviso",
+          "fecha": 1798804504
+        },
+        {
+          "id": 294,
+          "tipo": "guion",
+          "fecha": 1798804504
+        }
+      ],
+      "enlace": "https://brechas.es/brecha/joyeriassanchez-2027-01-01/",
+      "titulo": "Acceso a las cuentas de clientes de la tienda online de Joyerías Sánchez",
+      "guion": {
+        "notificacion_ejemplo": {
+          "tipo": "sms",
+          "remitente": "Joyerías Sánchez",
+          "mensaje": "Para tramitar la garantía de tu compra, abona el envío."
+        },
+        "gancho_corto": "Ojo con este SMS",
+        "gancho": "Repetir tu contraseña puede poner en riesgo tus otras cuentas.",
+        "empresa": "Joyerías Sánchez",
+        "como_entraron": "Por un fallo de seguridad en un componente de su tienda online.",
+        "datos": [
+          "Contraseña cifrada",
+          "Dirección",
+          "Historial de pedidos"
+        ],
+        "estado": "sin confirmar",
+        "consejos": [
+          "Cambia tu contraseña allí y donde la repitas",
+          "Desconfía de mensajes que pidan pagos o tarjeta",
+          "Entra en su web sin usar enlaces recibidos"
+        ],
+        "texto_locucion": "Ojo con un SMS así.\n\nRepetir tu contraseña puede poner en riesgo tus otras cuentas.\n\nAlguien entró en la tienda online de Joyerías Sánchez. Pudo consultar contraseñas cifradas, direcciones e historial de pedidos de clientes. La empresa no descarta que copiaran datos.\n\nSi eres cliente, cambia esa contraseña allí y donde la repitas. Desconfía de mensajes que pidan pagos o datos de tu tarjeta. Si dudas, entra en su web sin usar enlaces recibidos.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "textos_pantalla": [
+          "UNA CLAVE REPETIDA ES UN RIESGO",
+          "UNA COMPRA REAL NO LO GARANTIZA",
+          "ANTES DE PAGAR, COMPRUEBA"
+        ],
+        "hashtags": [
+          "#Ciberseguridad",
+          "#Contraseñas",
+          "#Phishing",
+          "#BrechaDeDatos",
+          "#ComprasOnline"
         ]
       },
       "estado": "pendiente"
