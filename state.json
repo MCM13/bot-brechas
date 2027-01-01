@@ -3362,6 +3362,281 @@
         ]
       },
       "estado": "pendiente"
+    },
+    {
+      "mensajes": [
+        307
+      ],
+      "chat": [
+        {
+          "id": 295,
+          "tipo": "aviso",
+          "fecha": 1798832483
+        },
+        {
+          "id": 307,
+          "tipo": "guion",
+          "fecha": 1798832483
+        }
+      ],
+      "enlace": "https://brechas.es/brecha/m3globalresearch-2026-12-18/",
+      "titulo": "Copian datos de participantes en los estudios médicos de M3 Global Research",
+      "guion": {
+        "notificacion_ejemplo": {
+          "tipo": "correo",
+          "remitente": "M3 Global Research",
+          "mensaje": "Tienes un pago pendiente. Confirma tus datos bancarios para cobrarlo."
+        },
+        "gancho_corto": "Ojo con este correo",
+        "gancho": "Tu cuenta bancaria puede peligrar por un falso pago pendiente.",
+        "empresa": "M3 Global Research",
+        "como_entraron": "Alguien entró en los sistemas de sus filiales de estudios.",
+        "datos": [
+          "Datos personales",
+          "Cuentas bancarias",
+          "Datos de salud"
+        ],
+        "estado": "sin confirmar",
+        "consejos": [
+          "Revisa los movimientos de tu cuenta",
+          "Avisa al banco si no reconoces alguno",
+          "Desconfía de mensajes que pidan datos bancarios"
+        ],
+        "texto_locucion": "Ojo con un correo así.\n\nTu cuenta bancaria puede peligrar por un falso pago pendiente.\n\nAlguien entró en sistemas de estudios de mercado de M3 Global Research. Se llevaron datos personales de participantes. Podrían incluir cuentas bancarias y datos de salud.\n\nSi participaste en sus estudios, revisa los movimientos de tu cuenta. Avisa a tu banco si no reconoces alguno. Y desconfía de mensajes que pidan claves, códigos o datos bancarios. Aunque parezcan de M3.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "textos_pantalla": [
+          "¿PAGO PENDIENTE? DESCONFÍA",
+          "TUS CLAVES NO SE REGALAN",
+          "PARECER DE M3 NO BASTA"
+        ],
+        "hashtags": [
+          "#Ciberseguridad",
+          "#Estafas",
+          "#Phishing",
+          "#BrechaDeDatos",
+          "#ProtegeTusDatos"
+        ]
+      },
+      "estado": "pendiente"
+    },
+    {
+      "mensajes": [
+        308
+      ],
+      "chat": [
+        {
+          "id": 296,
+          "tipo": "aviso",
+          "fecha": 1798832500
+        },
+        {
+          "id": 308,
+          "tipo": "guion",
+          "fecha": 1798832500
+        }
+      ],
+      "enlace": "https://brechas.es/brecha/benitatxell-2026-12-30/",
+      "titulo": "Acceso al proveedor informático de la Policía Local de Benitatxell",
+      "guion": {
+        "notificacion_ejemplo": {
+          "tipo": "sms",
+          "remitente": "Policía Local",
+          "mensaje": "Tiene una multa pendiente. Pague hoy para evitar recargo."
+        },
+        "gancho_corto": "Ojo con este SMS",
+        "gancho": "Tu próxima multa por SMS podría ser una estafa.",
+        "empresa": "Ayuntamiento de Benitatxell",
+        "como_entraron": "Acceso no autorizado al proveedor informático de su Policía Local",
+        "datos": [
+          "Identificación",
+          "Denuncias",
+          "Sanciones"
+        ],
+        "estado": "sin confirmar",
+        "consejos": [
+          "Desconfía de mensajes en nombre policial",
+          "No pagues multas desde enlaces",
+          "No des claves ni datos bancarios"
+        ],
+        "texto_locucion": "Cuidado con este SMS falso.\n\nTu próxima multa por SMS podría ser una estafa.\n\nEn Benitatxell, Alicante, hubo un acceso no autorizado. Afectó al proveedor informático de su Policía Local. Pudieron exponerse identificaciones, denuncias y sanciones, sin confirmar.\n\nSi te afecta, desconfía de mensajes en nombre de la Policía. Desconfía incluso si incluyen tus datos reales. No pagues ninguna multa desde un enlace. Y no des nunca claves ni datos bancarios.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "textos_pantalla": [
+          "ANTES DE PAGAR, DESCONFÍA",
+          "UN SMS PUEDE ENGAÑARTE",
+          "TUS CLAVES NO SE DAN"
+        ],
+        "hashtags": [
+          "#Ciberseguridad",
+          "#Estafas",
+          "#SMSFraudulento",
+          "#ProtecciónDeDatos",
+          "#Benitatxell"
+        ]
+      },
+      "estado": "pendiente"
+    },
+    {
+      "mensajes": [
+        309
+      ],
+      "chat": [
+        {
+          "id": 297,
+          "tipo": "aviso",
+          "fecha": 1798832517
+        },
+        {
+          "id": 309,
+          "tipo": "guion",
+          "fecha": 1798832517
+        }
+      ],
+      "enlace": "https://brechas.es/brecha/villena-2026-12-31/",
+      "titulo": "Acceso a una empresa que da servicio informático a la Policía Local de Villena",
+      "guion": {
+        "notificacion_ejemplo": {
+          "tipo": "sms",
+          "remitente": "Policía Local",
+          "mensaje": "Tiene una multa pendiente. Páguela hoy desde este enlace."
+        },
+        "gancho_corto": "Ojo con este SMS",
+        "gancho": "Pagar una multa desde un enlace puede costarte dinero.",
+        "empresa": "Ayuntamiento de Villena",
+        "como_entraron": "Acceso no autorizado a una empresa informática externa",
+        "datos": [
+          "Datos identificativos",
+          "Datos de contacto",
+          "Gestiones policiales"
+        ],
+        "estado": "sin confirmar",
+        "consejos": [
+          "Desconfía de avisos de Policía o Ayuntamiento",
+          "No pagues multas desde enlaces",
+          "No des contraseñas, códigos ni datos bancarios"
+        ],
+        "texto_locucion": "Ojo con este SMS de multa.\n\nPagar una multa desde un enlace puede costarte dinero.\n\nEl Ayuntamiento de Villena avisa de un acceso no autorizado. Fue en un proveedor informático de policías locales. Podría haber datos identificativos, de contacto y de gestiones policiales.\n\nSi te afecta, actúa así. Desconfía de llamadas o mensajes de Policía o Ayuntamiento. Aunque acierten tus datos. No pagues multas desde enlaces. No des contraseñas, códigos ni datos bancarios.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "textos_pantalla": [
+          "QUE ACIERTEN TUS DATOS NO BASTA",
+          "ESA MULTA PUEDE SER FALSA",
+          "ANTES DE PAGAR, DESCONFÍA"
+        ],
+        "hashtags": [
+          "#Ciberseguridad",
+          "#Estafas",
+          "#MultaFalsa",
+          "#Villena",
+          "#ProtegeTusDatos"
+        ]
+      },
+      "estado": "pendiente"
+    },
+    {
+      "mensajes": [
+        310
+      ],
+      "chat": [
+        {
+          "id": 298,
+          "tipo": "aviso",
+          "fecha": 1798832534
+        },
+        {
+          "id": 310,
+          "tipo": "guion",
+          "fecha": 1798832534
+        }
+      ],
+      "enlace": "https://brechas.es/brecha/paiporta-2026-12-31/",
+      "titulo": "Copian datos de VinfoPOL, el programa que usa la Policía Local de Paiporta",
+      "guion": {
+        "notificacion_ejemplo": {
+          "tipo": "sms",
+          "remitente": "Policía Local",
+          "mensaje": "Tiene una multa pendiente. Pague hoy para evitar recargo."
+        },
+        "gancho_corto": "Ojo con este SMS",
+        "gancho": "Tu dinero puede acabar pagando una multa falsa.",
+        "empresa": "Ayuntamiento de Paiporta",
+        "como_entraron": "Alguien entró en los sistemas de su proveedor, VinfoPOL.",
+        "datos": [
+          "Documentos de identidad",
+          "Domicilios",
+          "Denuncias"
+        ],
+        "estado": "sin confirmar",
+        "consejos": [
+          "Desconfía de mensajes sobre multas",
+          "No pagues desde enlaces ni des claves",
+          "Compruébalo antes en la sede electrónica"
+        ],
+        "texto_locucion": "Cuidado con este SMS.\n\nTu dinero puede acabar pagando una multa falsa.\n\nAlguien entró en el proveedor de la Policía Local de Paiporta. Se llevó parte de la información. Podría incluir documentos de identidad, domicilios y denuncias. Está sin confirmar.\n\nSi has tratado con esa Policía, desconfía de mensajes sobre multas. Desconfía aunque citen tus datos reales. No pagues desde enlaces ni des claves. Compruébalo antes en la sede electrónica del Ayuntamiento.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "textos_pantalla": [
+          "UNA MULTA PUEDE SER FALSA",
+          "DATOS REALES NO GARANTIZAN NADA",
+          "COMPRUEBA ANTES DE PAGAR"
+        ],
+        "hashtags": [
+          "#Ciberseguridad",
+          "#Estafas",
+          "#Phishing",
+          "#Paiporta",
+          "#ProtegeTusDatos"
+        ]
+      },
+      "estado": "pendiente"
+    },
+    {
+      "mensajes": [
+        311
+      ],
+      "chat": [
+        {
+          "id": 301,
+          "tipo": "aviso",
+          "fecha": 1798832553
+        },
+        {
+          "id": 311,
+          "tipo": "guion",
+          "fecha": 1798832553
+        }
+      ],
+      "enlace": "https://brechas.es/brecha/thingsboard-2027-01-01/",
+      "titulo": "Roban datos de clientes de ThingsBoard Cloud en Estados Unidos",
+      "guion": {
+        "notificacion_ejemplo": {
+          "tipo": "correo",
+          "remitente": "ThingsBoard",
+          "mensaje": "Tu cuenta está en riesgo. Confirma tu contraseña ahora."
+        },
+        "gancho_corto": "Ojo con este correo",
+        "gancho": "Tus claves guardadas en la nube pueden acabar robadas.",
+        "empresa": "ThingsBoard",
+        "como_entraron": "Alguien entró en su servicio en la nube y robó datos.",
+        "datos": [
+          "Claves de servicios",
+          "Contraseñas cifradas",
+          "Correos"
+        ],
+        "estado": "sin confirmar",
+        "consejos": [
+          "Crea claves nuevas y anula las antiguas",
+          "Cambia tu contraseña, también donde la repitas",
+          "Reconfigura la verificación en dos pasos"
+        ],
+        "texto_locucion": "Ojo con este correo sospechoso.\n\nTus claves guardadas en la nube pueden acabar robadas.\n\nThingsBoard gestiona aparatos conectados. Alguien entró en su nube de Estados Unidos. Se llevó claves de otros servicios. También pudo leer contraseñas cifradas y correos.\n\nSi tu cuenta es de allí, crea claves nuevas en cada servicio. Y anula en ellos las antiguas. Cambia tu contraseña, también donde la repitas. Por último, reconfigura la verificación en dos pasos.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "textos_pantalla": [
+          "CAMBIARLAS EN UN SITIO NO BASTA",
+          "ANULA LAS CLAVES ANTIGUAS",
+          "CONTRASEÑA REPETIDA, CONTRASEÑA QUE CAMBIAR"
+        ],
+        "hashtags": [
+          "#Ciberseguridad",
+          "#BrechaDeDatos",
+          "#Contraseñas",
+          "#ThingsBoard",
+          "#SeguridadDigital"
+        ]
+      },
+      "estado": "pendiente"
     }
   ]
 }
