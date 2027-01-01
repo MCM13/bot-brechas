@@ -3208,6 +3208,61 @@
         ]
       },
       "estado": "pendiente"
+    },
+    {
+      "mensajes": [
+        287
+      ],
+      "chat": [
+        {
+          "id": 286,
+          "tipo": "aviso",
+          "fecha": 1798775522
+        },
+        {
+          "id": 287,
+          "tipo": "guion",
+          "fecha": 1798775522
+        }
+      ],
+      "enlace": "https://brechas.es/brecha/plaud-2026-12-31/",
+      "titulo": "Acceso a grabaciones y transcripciones de clientes de Plaud",
+      "guion": {
+        "notificacion_ejemplo": {
+          "tipo": "correo",
+          "remitente": "Soporte Plaud",
+          "mensaje": "Tus grabaciones están expuestas. Inicia sesión ahora para protegerlas."
+        },
+        "gancho_corto": "Ojo con este correo",
+        "gancho": "Tu voz grabada por otra persona puede quedar expuesta.",
+        "empresa": "Plaud",
+        "como_entraron": "Alguien entró sin permiso en parte de su nube de Amazon.",
+        "datos": [
+          "Grabaciones",
+          "Transcripciones",
+          "Resúmenes"
+        ],
+        "estado": "sin confirmar",
+        "consejos": [
+          "Entra en tu cuenta sin enlaces recibidos",
+          "Cambia las claves dichas en voz alta",
+          "Avisa a participantes de conversaciones delicadas"
+        ],
+        "texto_locucion": "Cuidado con este correo falso.\n\nTu voz grabada por otra persona puede quedar expuesta.\n\nPlaud vende grabadoras con inteligencia artificial. Alguien entró sin permiso en parte de su nube de Amazon. Pudieron quedar expuestas grabaciones, transcripciones y resúmenes de algunos clientes.\n\nSi te afecta, entra en tu cuenta sin usar los enlaces recibidos. Si alguien dijo una clave en voz alta, cámbiala. Y si hubo conversaciones delicadas, avisa a quienes participaron en ellas.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "textos_pantalla": [
+          "TU VOZ TAMBIÉN ES PRIVADA",
+          "UNA CONVERSACIÓN PUEDE QUEDAR EXPUESTA",
+          "NO ENTRES DESDE ENLACES RECIBIDOS"
+        ],
+        "hashtags": [
+          "#Ciberseguridad",
+          "#Privacidad",
+          "#Plaud",
+          "#BrechaDeDatos",
+          "#InteligenciaArtificial"
+        ]
+      },
+      "estado": "pendiente"
     }
   ]
 }
