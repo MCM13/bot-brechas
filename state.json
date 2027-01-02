@@ -3640,14 +3640,9 @@
           "fecha": 1798883267
         },
         {
-          "id": 321,
-          "tipo": "paso",
-          "fecha": 1798883316
-        },
-        {
-          "id": 322,
-          "tipo": "paso",
-          "fecha": 1798883726
+          "id": 323,
+          "tipo": "video",
+          "fecha": 1798883801
         }
       ],
       "enlace": "https://brechas.es/brecha/allianz-2027-01-01/",
@@ -3687,7 +3682,7 @@
           "#Seguros"
         ]
       },
-      "estado": "aprobado"
+      "estado": "clip_enviado"
     },
     {
       "mensajes": [
