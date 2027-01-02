@@ -1,6 +1,6 @@
 {
-  "offset": 501363690,
-  "ultima_actividad": 1798715947,
+  "offset": 501363691,
+  "ultima_actividad": 1798883316,
   "guiones": [
     {
       "mensajes": [
@@ -3619,7 +3619,9 @@
     },
     {
       "mensajes": [
-        316
+        316,
+        318,
+        321
       ],
       "chat": [
         {
@@ -3631,6 +3633,16 @@
           "id": 316,
           "tipo": "guion",
           "fecha": 1798851435
+        },
+        {
+          "id": 318,
+          "tipo": "texto",
+          "fecha": 1798883267
+        },
+        {
+          "id": 321,
+          "tipo": "paso",
+          "fecha": 1798883316
         }
       ],
       "enlace": "https://brechas.es/brecha/allianz-2027-01-01/",
@@ -3642,7 +3654,7 @@
           "mensaje": "Llamo por la póliza de su coche. Necesito un código."
         },
         "gancho_corto": "Ojo con esta llamada",
-        "gancho": "Tu dinero puede peligrar aunque quien llame conozca tu póliza.",
+        "gancho": "Si te llama Allianz sabiendo tu póliza, puede ser una estafa.",
         "empresa": "Allianz",
         "como_entraron": "No se ha explicado cómo se produjo el acceso.",
         "datos": [
@@ -3656,7 +3668,7 @@
           "No des claves, códigos ni datos bancarios",
           "Vigila si contratan usando tu documento"
         ],
-        "texto_locucion": "Cuidado con esta llamada.\n\nTu dinero puede peligrar aunque quien llame conozca tu póliza.\n\nAllianz avisa de un incidente con datos de clientes. Pudieron exponerse DNI o pasaporte, pólizas, teléfono o dirección. No explica cómo se produjo el acceso.\n\nSi te afecta, desconfía de llamadas, correos y SMS. Hazlo aunque citen tu póliza o tu matrícula. No des claves, códigos ni datos bancarios. Y vigila si alguien usa tu documento para contratar.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "texto_locucion": "Si te llama Allianz sabiendo tu póliza, puede ser una estafa.\n\nAllianz ha avisado por correo a sus clientes de un acceso a sus sistemas el 25 de diciembre. Se vieron nombre, DNI o pasaporte, teléfono o dirección y datos de la póliza, incluso la matrícula. Allianz dice que no hay datos bancarios afectados. No explica cómo entraron.\n\nDesconfía aunque citen tu póliza o tu matrícula: cuelga y llama tú a Allianz. No des claves, códigos ni datos bancarios. Y vigila si alguien usa tu DNI para contratar algo.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
         "textos_pantalla": [
           "CITAR TU PÓLIZA NO DEMUESTRA NADA",
           "TUS CLAVES NO SE DAN",
