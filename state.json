@@ -3637,6 +3637,116 @@
         ]
       },
       "estado": "pendiente"
+    },
+    {
+      "mensajes": [
+        316
+      ],
+      "chat": [
+        {
+          "id": 312,
+          "tipo": "aviso",
+          "fecha": 1798851435
+        },
+        {
+          "id": 316,
+          "tipo": "guion",
+          "fecha": 1798851435
+        }
+      ],
+      "enlace": "https://brechas.es/brecha/allianz-2027-01-01/",
+      "titulo": "Allianz avisa de un incidente que expuso datos de clientes y pólizas",
+      "guion": {
+        "notificacion_ejemplo": {
+          "tipo": "llamada",
+          "remitente": "Allianz",
+          "mensaje": "Llamo por la póliza de su coche. Necesito un código."
+        },
+        "gancho_corto": "Ojo con esta llamada",
+        "gancho": "Tu dinero puede peligrar aunque quien llame conozca tu póliza.",
+        "empresa": "Allianz",
+        "como_entraron": "No se ha explicado cómo se produjo el acceso.",
+        "datos": [
+          "DNI o pasaporte",
+          "Pólizas",
+          "Teléfono o dirección"
+        ],
+        "estado": "sin confirmar",
+        "consejos": [
+          "Desconfía aunque citen tu póliza o matrícula",
+          "No des claves, códigos ni datos bancarios",
+          "Vigila si contratan usando tu documento"
+        ],
+        "texto_locucion": "Cuidado con esta llamada.\n\nTu dinero puede peligrar aunque quien llame conozca tu póliza.\n\nAllianz avisa de un incidente con datos de clientes. Pudieron exponerse DNI o pasaporte, pólizas, teléfono o dirección. No explica cómo se produjo el acceso.\n\nSi te afecta, desconfía de llamadas, correos y SMS. Hazlo aunque citen tu póliza o tu matrícula. No des claves, códigos ni datos bancarios. Y vigila si alguien usa tu documento para contratar.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "textos_pantalla": [
+          "CITAR TU PÓLIZA NO DEMUESTRA NADA",
+          "TUS CLAVES NO SE DAN",
+          "SI DUDAS, LLAMA TÚ"
+        ],
+        "hashtags": [
+          "#Ciberseguridad",
+          "#Estafas",
+          "#Allianz",
+          "#ProtecciónDeDatos",
+          "#Seguros"
+        ]
+      },
+      "estado": "pendiente"
+    },
+    {
+      "mensajes": [
+        317
+      ],
+      "chat": [
+        {
+          "id": 313,
+          "tipo": "aviso",
+          "fecha": 1798851450
+        },
+        {
+          "id": 317,
+          "tipo": "guion",
+          "fecha": 1798851450
+        }
+      ],
+      "enlace": "https://brechas.es/brecha/costaserra-2027-01-01/",
+      "titulo": "Costa Serra: copian datos de clientes en un proveedor tecnológico",
+      "guion": {
+        "notificacion_ejemplo": {
+          "tipo": "llamada",
+          "remitente": "Tu aseguradora",
+          "mensaje": "Le llamo por su póliza. ¿Me confirma su número de cuenta?"
+        },
+        "gancho_corto": "Ojo con esta llamada",
+        "gancho": "Tu dinero puede peligrar si das tu cuenta por teléfono.",
+        "empresa": "Costa Serra",
+        "como_entraron": "Un tercero accedió sin autorización a un proveedor tecnológico.",
+        "datos": [
+          "DNI",
+          "Teléfonos",
+          "Cuentas bancarias"
+        ],
+        "estado": "confirmado",
+        "consejos": [
+          "Desconfía de llamadas y mensajes de tu aseguradora",
+          "No des claves, códigos ni datos bancarios",
+          "Revisa los movimientos de tu banco"
+        ],
+        "texto_locucion": "Ojo con esta llamada.\n\nTu dinero puede peligrar si das tu cuenta por teléfono.\n\nUn tercero accedió sin permiso a un proveedor de Costa Serra. Es una correduría de seguros. Copió datos como DNI y teléfonos. De algunos, también cuentas bancarias.\n\nSi te afecta, desconfía de llamadas o mensajes de tu aseguradora. Desconfía aunque sepan datos tuyos. No des claves, códigos SMS ni datos bancarios. Y revisa los movimientos de tu banco.\n\nSígueme para enterarte de cada brecha en España. Esto es Brechazo.",
+        "textos_pantalla": [
+          "QUE SEPAN TUS DATOS NO BASTA",
+          "TU CUENTA NO SE DICTA",
+          "ANTE LA DUDA, NO DES DATOS"
+        ],
+        "hashtags": [
+          "#Ciberseguridad",
+          "#Estafas",
+          "#Seguros",
+          "#ProtegeTusDatos",
+          "#CostaSerra"
+        ]
+      },
+      "estado": "pendiente"
     }
   ]
 }
