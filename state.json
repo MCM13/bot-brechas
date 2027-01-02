@@ -2858,28 +2858,7 @@
         269,
         270
       ],
-      "chat": [
-        {
-          "id": 267,
-          "tipo": "aviso",
-          "fecha": 1798715742
-        },
-        {
-          "id": 268,
-          "tipo": "guion",
-          "fecha": 1798715814
-        },
-        {
-          "id": 269,
-          "tipo": "texto",
-          "fecha": 1798715872
-        },
-        {
-          "id": 272,
-          "tipo": "video",
-          "fecha": 1798716034
-        }
-      ],
+      "chat": [],
       "enlace": "https://www.eldiario.es/tecnologia/google-revela-sufrio-ciberataque-pasados-24-25-diciembre_1_13765220.html",
       "titulo": "Google revela que sufrió un ciberataque los pasados 24 y 25 de diciembre",
       "guion": {
