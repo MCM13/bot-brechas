@@ -1,6 +1,6 @@
 {
-  "offset": 501363691,
-  "ultima_actividad": 1798883316,
+  "offset": 501363692,
+  "ultima_actividad": 1798883726,
   "guiones": [
     {
       "mensajes": [
@@ -3643,6 +3643,11 @@
           "id": 321,
           "tipo": "paso",
           "fecha": 1798883316
+        },
+        {
+          "id": 322,
+          "tipo": "paso",
+          "fecha": 1798883726
         }
       ],
       "enlace": "https://brechas.es/brecha/allianz-2027-01-01/",
@@ -3682,7 +3687,7 @@
           "#Seguros"
         ]
       },
-      "estado": "pendiente"
+      "estado": "aprobado"
     },
     {
       "mensajes": [
